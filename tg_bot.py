@@ -12,6 +12,7 @@ os.environ.setdefault("PYTHONIOENCODING", "utf-8:replace")
 import re
 import json
 import time
+import queue
 import threading
 import subprocess
 import requests
@@ -79,7 +80,7 @@ def get_updates(offset: int) -> list:
     try:
         resp = requests.get(
             f"{TELEGRAM_API}/getUpdates",
-            params={"offset": offset, "timeout": 30, "limit": 10},
+            params={"offset": offset, "timeout": 30, "limit": 15},
             timeout=35,
             proxies=TG_PROXIES
         )
@@ -325,14 +326,42 @@ def process_message(message: dict):
 
     parsed = parse_baidu_link(text)
     if parsed:
-        send_tg(chat_id,
-            f"✅ 已收到，开始处理\n"
-            f"🔗 `{parsed['url']}`\n"
-            f"🔑 提取码: `{parsed['password']}`"
-        )
-        threading.Thread(target=do_transfer, args=(parsed, chat_id), daemon=True).start()
+        queue_size = TASK_QUEUE.qsize()
+        TASK_QUEUE.put((parsed, chat_id))
+        if queue_size == 0:
+            send_tg(chat_id,
+                f"✅ 已收到，开始处理\n"
+                f"🔗 `{parsed['url']}`\n"
+                f"🔑 提取码: `{parsed['password']}`"
+            )
+        else:
+            send_tg(chat_id,
+                f"📋 已加入队列（第{queue_size + 1}个）\n"
+                f"🔗 `{parsed['url']}`\n"
+                f"🔑 提取码: `{parsed['password']}`"
+            )
     else:
         send_tg(chat_id, "❌ 未识别到百度网盘链接\n发送 /help 查看格式")
+
+
+# ---------- 任务队列 ----------
+
+TASK_QUEUE: queue.Queue = queue.Queue()
+
+
+def queue_worker():
+    """串行处理队列中的任务，一条完成再处理下一条"""
+    while True:
+        parsed, chat_id = TASK_QUEUE.get()
+        try:
+            do_transfer(parsed, chat_id)
+        except Exception as e:
+            print(f"[队列] 任务异常: {e}")
+        finally:
+            TASK_QUEUE.task_done()
+            remaining = TASK_QUEUE.qsize()
+            if remaining > 0:
+                print(f"[队列] 剩余 {remaining} 个任务待处理")
 
 
 # ---------- 主循环 ----------
@@ -355,6 +384,9 @@ def main():
                      proxies=TG_PROXIES)
     except Exception:
         pass
+
+    # 启动串行任务处理线程
+    threading.Thread(target=queue_worker, daemon=True).start()
 
     last_update_id = load_state()
 
