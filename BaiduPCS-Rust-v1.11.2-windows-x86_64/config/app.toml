@@ -33,7 +33,7 @@ skip_hidden_files = false
 [transfer]
 default_behavior = "transfer_only"
 recent_save_fs_id = 0
-recent_save_path = "/通知测试"
+recent_save_path = "/TG自动转存"
 
 [filesystem]
 allowed_paths = []
