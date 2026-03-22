@@ -320,7 +320,7 @@ def do_transfer(parsed: dict, chat_id: int):
                     download_task_id = raw_id.split(":", 1)[-1] if ":" in raw_id else raw_id
                     is_group = ":" in raw_id
                     print(f"   下载任务ID: {download_task_id[:8]}... (group={is_group})")
-                    update_task(tid, status="下载中", downloading=True, notify_downloading=True)
+                    update_task(tid, status="下载中", downloading=True, notify_downloading=True, _dl_task_id=download_task_id)
                     notify(
                         f"⏬ {file_name} 正在下载",
                         f"保存到: {local_path}\n时间: {start_time}"
@@ -485,6 +485,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .empty { text-align: center; padding: 60px; color: #475569; font-size: 14px; }
   .queue-badge { background: #2d1f52; color: #a78bfa; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
   .time-info { font-size: 11px; color: #475569; margin-top: 4px; }
+  .progress-wrap { margin-top: 12px; padding-top: 12px; border-top: 1px solid #2d3148; }
+  .progress-bar-bg { background: #2d3148; border-radius: 4px; height: 8px; overflow: hidden; margin-bottom: 8px; }
+  .progress-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #3b82f6, #60a5fa); transition: width .5s ease; }
+  .progress-bar-fill.done { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .progress-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; color: #94a3b8; }
+  .progress-meta .speed { color: #22c55e; font-weight: 600; }
+  .progress-meta .pct { color: #e2e8f0; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -522,9 +529,42 @@ function badgeClass(s) {
 function chk(ok, label) {
   return `<div class="check ${ok?'ok':'ng'}"><span class="icon">${ok?'✅':'⬜'}</span>${label}</div>`;
 }
+function fmtSize(bytes) {
+  if (bytes === 0) return '0 B';
+  const units = ['B','KB','MB','GB','TB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(1024));
+  return (bytes / Math.pow(1024, i)).toFixed(2) + ' ' + units[i];
+}
+function fmtSpeed(bps) {
+  if (bps <= 0) return '0 B/s';
+  return fmtSize(bps) + '/s';
+}
+function fmtRemaining(sec) {
+  if (sec <= 0) return '-';
+  if (sec < 60) return sec + '秒';
+  if (sec < 3600) return Math.floor(sec/60) + '分' + (sec%60) + '秒';
+  return Math.floor(sec/3600) + '时' + Math.floor((sec%3600)/60) + '分';
+}
+function renderProgress(p) {
+  if (!p) return '';
+  const pct = p.percent;
+  const isDone = pct >= 100;
+  return `<div class="progress-wrap">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill${isDone?' done':''}" style="width:${Math.min(pct,100)}%"></div>
+    </div>
+    <div class="progress-meta">
+      <span class="pct">${pct}%</span>
+      <span>已下载: <b>${fmtSize(p.downloaded)}</b></span>
+      <span>总大小: <b>${fmtSize(p.total)}</b></span>
+      <span class="speed">速度: ${fmtSpeed(p.speed)}</span>
+      ${!isDone && p.remaining_sec > 0 ? `<span>剩余时间: <b>${fmtRemaining(p.remaining_sec)}</b></span>` : ''}
+      <span style="color:#475569">共 ${p.file_count} 个文件</span>
+    </div>
+  </div>`;
+}
 function renderTask(t) {
   const sc = statusClass(t.status);
-  const fname = t.file_name || t.url.split('/').pop() || t.url;
   return `<div class="task-card status-${sc}">
     <div class="task-header">
       <div>
@@ -541,6 +581,7 @@ function renderTask(t) {
       <div class="info-row"><span class="info-label">本地保存目录</span><span class="info-val">${t.local_path}</span></div>
       <div class="info-row"><span class="info-label">转存状态</span><span class="info-val">${t.transfer_status||'-'}</span></div>
     </div>
+    ${renderProgress(t.progress)}
     <div class="checks">
       ${chk(t.bot_received,       'Bot已收到')}
       ${chk(t.downloading,        '正在下载')}
@@ -588,7 +629,59 @@ def dashboard():
 @flask_app.route("/api/tasks")
 def api_tasks():
     with TASKS_LOCK:
-        tasks_list = list(TASKS.values())
+        tasks_list = [dict(t) for t in TASKS.values()]
+
+    # 拉取后端下载列表，聚合进度到每个任务
+    try:
+        dl_resp = requests.get(f"{BACKEND_URL}/api/v1/downloads", timeout=5)
+        dl_list = dl_resp.json().get("data", []) if dl_resp.status_code == 200 else []
+    except Exception:
+        dl_list = []
+
+    # 建立 group_id -> [tasks] 和 id -> task 的索引
+    dl_by_group: dict = {}
+    dl_by_id: dict = {}
+    for item in dl_list:
+        gid = item.get("group_id")
+        iid = item.get("id")
+        if gid:
+            dl_by_group.setdefault(gid, []).append(item)
+        if iid:
+            dl_by_id[iid] = item
+
+    for task in tasks_list:
+        # 从 TASKS 里存的 download_task_id 找不到，改为在 do_transfer 里存；
+        # 这里直接通过文件名或保存路径无法精确匹配，
+        # 改用 task 里存的 _dl_task_id 字段（下面会在 do_transfer 里写入）
+        dl_id = task.get("_dl_task_id", "")
+        matched = []
+        if dl_id:
+            if dl_id in dl_by_group:
+                matched = dl_by_group[dl_id]
+            elif dl_id in dl_by_id:
+                matched = [dl_by_id[dl_id]]
+
+        if matched:
+            total = sum(t.get("total_size", 0) for t in matched)
+            downloaded = sum(t.get("downloaded_size", 0) for t in matched)
+            speed = sum(t.get("speed", 0) for t in matched)
+            pct = round(downloaded / total * 100, 1) if total > 0 else 0
+            # 剩余时间
+            if speed > 0 and downloaded < total:
+                remaining_sec = int((total - downloaded) / speed)
+            else:
+                remaining_sec = 0
+            task["progress"] = {
+                "total": total,
+                "downloaded": downloaded,
+                "speed": speed,
+                "percent": pct,
+                "remaining_sec": remaining_sec,
+                "file_count": len(matched),
+            }
+        else:
+            task["progress"] = None
+
     return jsonify({"tasks": tasks_list, "queue_size": TASK_QUEUE.qsize()})
 
 
