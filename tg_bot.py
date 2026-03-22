@@ -42,6 +42,7 @@ TG_PROXIES = {
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CLI_TOOL   = os.path.join(SCRIPT_DIR, "cli_transfer.exe")
 STATE_FILE = os.path.join(SCRIPT_DIR, ".tg_bot_state.json")
+TASKS_FILE = os.path.join(SCRIPT_DIR, ".tg_bot_tasks.json")
 
 TELEGRAM_API  = f"https://api.telegram.org/bot{BOT_TOKEN}"
 DASHBOARD_PORT = 5000
@@ -52,6 +53,29 @@ DASHBOARD_PORT = 5000
 
 TASKS: dict = {}          # task_id -> task_dict
 TASKS_LOCK = threading.Lock()
+
+
+def _save_tasks_file():
+    """调用方需已持有 TASKS_LOCK，或在锁外复制后调用"""
+    try:
+        with open(TASKS_FILE, "w", encoding="utf-8") as f:
+            json.dump(TASKS, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"[任务持久化] 写入失败: {e}")
+
+
+def load_tasks():
+    """启动时从文件加载历史任务"""
+    if not os.path.exists(TASKS_FILE):
+        return
+    try:
+        with open(TASKS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        with TASKS_LOCK:
+            TASKS.update(data)
+        print(f"[任务持久化] 已加载 {len(data)} 条历史任务")
+    except Exception as e:
+        print(f"[任务持久化] 加载失败: {e}")
 
 
 def new_task(url: str, password: str, extract_code: str, save_path: str, local_path: str) -> str:
@@ -74,9 +98,10 @@ def new_task(url: str, password: str, extract_code: str, save_path: str, local_p
             "notify_done":     False,
             "error":           "",
             "elapsed":         "",
-            "created_at":      datetime.now().strftime("%H:%M:%S"),
-            "updated_at":      datetime.now().strftime("%H:%M:%S"),
+            "created_at":      datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "updated_at":      datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         }
+        _save_tasks_file()
     return tid
 
 
@@ -84,7 +109,8 @@ def update_task(tid: str, **kwargs):
     with TASKS_LOCK:
         if tid in TASKS:
             TASKS[tid].update(kwargs)
-            TASKS[tid]["updated_at"] = datetime.now().strftime("%H:%M:%S")
+            TASKS[tid]["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            _save_tasks_file()
 
 
 # ---------- 状态持久化 ----------
@@ -695,6 +721,8 @@ def start_dashboard():
 # ---------- 主循环 ----------
 
 def main():
+    load_tasks()
+
     print("=" * 50)
     print("百度网盘 TG Bot 启动")
     print("=" * 50)

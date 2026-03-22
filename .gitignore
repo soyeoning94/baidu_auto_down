@@ -6,6 +6,7 @@ BaiduPCS-Rust-v1.11.2-windows-x86_64/config/baidu-pcs.db-wal
 
 # Bot状态文件（本地offset记录，不需要提交）
 .tg_bot_state.json
+.tg_bot_tasks.json
 
 # Python缓存
 __pycache__/
