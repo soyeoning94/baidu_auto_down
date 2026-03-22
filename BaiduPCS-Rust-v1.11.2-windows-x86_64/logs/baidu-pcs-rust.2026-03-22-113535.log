@@ -1,0 +1,1479 @@
+2026-03-22 11:35:35.115  INFO baidu_netdisk_rust::logging: 日志系统初始化完成: 目录="logs", 保留天数=7, 级别=info, 单文件最大=50.0MB
+2026-03-22 11:35:35.116  INFO baidu_netdisk_rust: Baidu Netdisk Rust v1.3.0 启动中...
+2026-03-22 11:35:35.116  INFO baidu_netdisk_rust::config: 配置文件加载成功: config/app.toml
+2026-03-22 11:35:35.119  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:35:35.119  INFO baidu_netdisk_rust::persistence::manager: 历史数据库初始化成功: ".\\config/baidu-pcs.db"
+2026-03-22 11:35:35.119  INFO baidu_netdisk_rust::persistence::manager: 持久化管理器已创建，WAL 目录: ".\\wal"
+2026-03-22 11:35:35.120  INFO baidu_netdisk_rust::persistence::manager: 后台刷写任务已启动，刷写间隔: 200ms
+2026-03-22 11:35:35.120  INFO baidu_netdisk_rust::persistence::manager: 后台清理任务已启动，保留天数: 7 天
+2026-03-22 11:35:35.120  INFO baidu_netdisk_rust::persistence::manager: 后台归档任务已启动，归档时间: 02:00
+2026-03-22 11:35:35.120  INFO baidu_netdisk_rust::server::state: 持久化管理器已启动
+2026-03-22 11:35:35.120  INFO baidu_netdisk_rust::server::state: WebSocket 管理器已创建
+2026-03-22 11:35:35.123  INFO baidu_netdisk_rust::server::state: 快照管理器已创建
+2026-03-22 11:35:35.124  INFO baidu_netdisk_rust::server::state: 内存监控器已创建
+2026-03-22 11:35:35.125  INFO baidu_netdisk_rust: Web 认证状态初始化完成 (模式: None)
+2026-03-22 11:35:35.125  INFO baidu_netdisk_rust: ✓ 找到前端资源目录: "\\\\?\\D:\\SoftwareDevelopment\\Project\\baidu_atuo_down\\BaiduPCS-Rust-v1.11.2-windows-x86_64\\frontend"
+2026-03-22 11:35:35.126  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-03-22 11:35:35.126  INFO baidu_netdisk_rust::auth::session: 会话加载成功: UID=1100191572925
+2026-03-22 11:35:35.126  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端,启用自动 Cookie 管理
+2026-03-22 11:35:35.127  INFO baidu_netdisk_rust::netdisk::client: 手动添加 BDUSS/PTOKEN
+2026-03-22 11:35:35.127  INFO baidu_netdisk_rust::netdisk::client: 初始化后的 Cookie:
+2026-03-22 11:35:35.127  INFO baidu_netdisk_rust::netdisk::client:   已添加: PTOKEN
+2026-03-22 11:35:35.127  INFO baidu_netdisk_rust::netdisk::client:   已添加: BAIDUID
+2026-03-22 11:35:35.127  INFO baidu_netdisk_rust::netdisk::client:   已添加: csrfToken
+2026-03-22 11:35:35.127  INFO baidu_netdisk_rust::netdisk::client:   已添加: BDUSS
+2026-03-22 11:35:35.127  INFO baidu_netdisk_rust::netdisk::client:   已添加: PANPSC
+2026-03-22 11:35:35.128  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端成功, UID=1100191572925, PTOKEN=已设置
+2026-03-22 11:35:35.128  INFO baidu_netdisk_rust::server::state: 检测到已有预热 Cookie(111秒前预热),跳过预热
+2026-03-22 11:35:35.128  INFO baidu_netdisk_rust::downloader::scheduler: 创建全局分片调度器: 全局线程数=10, 最大并发任务数=5
+2026-03-22 11:35:35.128  INFO baidu_netdisk_rust::downloader::scheduler: 解密并发数: 8 (可用并行度: 32)
+2026-03-22 11:35:35.128  INFO baidu_netdisk_rust::downloader::scheduler: 🚀 全局分片调度循环已启动
+2026-03-22 11:35:35.128  INFO baidu_netdisk_rust::downloader::manager: 创建下载管理器: 下载目录="D:\\SoftwareDevelopment\\Project\\baidu_atuo_down\\BaiduPCS-Rust-v1.11.2-windows-x86_64\\downloads", 全局线程数=10, 最大同时下载数=5 (分片大小自适应)
+2026-03-22 11:35:35.129  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端,启用自动 Cookie 管理
+2026-03-22 11:35:35.129  INFO baidu_netdisk_rust::netdisk::client: 手动添加 BDUSS/PTOKEN
+2026-03-22 11:35:35.129  INFO baidu_netdisk_rust::netdisk::client: 初始化后的 Cookie:
+2026-03-22 11:35:35.129  INFO baidu_netdisk_rust::netdisk::client:   已添加: PTOKEN
+2026-03-22 11:35:35.129  INFO baidu_netdisk_rust::netdisk::client:   已添加: PANPSC
+2026-03-22 11:35:35.129  INFO baidu_netdisk_rust::netdisk::client:   已添加: BDUSS
+2026-03-22 11:35:35.129  INFO baidu_netdisk_rust::netdisk::client:   已添加: BAIDUID
+2026-03-22 11:35:35.130  INFO baidu_netdisk_rust::netdisk::client:   已添加: csrfToken
+2026-03-22 11:35:35.130  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端成功, UID=1100191572925, PTOKEN=已设置
+2026-03-22 11:35:35.130  INFO baidu_netdisk_rust::task_slot_pool: 创建任务位池，最大槽位数: 5
+2026-03-22 11:35:35.130  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置槽位超时释放处理器
+2026-03-22 11:35:35.130  INFO baidu_netdisk_rust::task_slot_pool: 启动槽位清理后台任务（托管模式），间隔: 30s
+2026-03-22 11:35:35.131  INFO baidu_netdisk_rust::task_slot_pool: 已设置槽位超时释放通知处理器
+2026-03-22 11:35:35.131  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置持久化管理器
+2026-03-22 11:35:35.131  INFO baidu_netdisk_rust::downloader::scheduler: 等待队列触发器已设置（0延迟启动）
+2026-03-22 11:35:35.131  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置 WebSocket 管理器
+2026-03-22 11:35:35.131  INFO baidu_netdisk_rust::downloader::scheduler: 任务完成通知 channel 已设置
+2026-03-22 11:35:35.131  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置文件夹进度通知发送器
+2026-03-22 11:35:35.131  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置下载管理器，任务完成监听和进度监听器已启动
+2026-03-22 11:35:35.131  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置持久化管理器
+2026-03-22 11:35:35.132  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置 WebSocket 管理器
+2026-03-22 11:35:35.132  INFO baidu_netdisk_rust::uploader::manager: 上传管理器使用调度器模式: 全局线程数=10, 最大任务数=5, 最大重试=3
+2026-03-22 11:35:35.132  INFO baidu_netdisk_rust::uploader::scheduler: 创建全局上传分片调度器: 全局线程数=10, 最大并发任务数=5, 最大重试次数=3
+2026-03-22 11:35:35.132  INFO baidu_netdisk_rust::uploader::scheduler: 🚀 全局上传分片调度循环已启动
+2026-03-22 11:35:35.132  INFO baidu_netdisk_rust::task_slot_pool: 创建任务位池，最大槽位数: 5
+2026-03-22 11:35:35.132  INFO baidu_netdisk_rust::task_slot_pool: 启动槽位清理后台任务（托管模式），间隔: 30s
+2026-03-22 11:35:35.132  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置槽位超时释放处理器
+2026-03-22 11:35:35.133  INFO baidu_netdisk_rust::task_slot_pool: 已设置槽位超时释放通知处理器
+2026-03-22 11:35:35.133  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置持久化管理器
+2026-03-22 11:35:35.133  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置 WebSocket 管理器
+2026-03-22 11:35:35.133  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置备份记录管理器
+2026-03-22 11:35:35.133  INFO baidu_netdisk_rust::server::state: 扫描管理器初始化完成
+2026-03-22 11:35:35.133  INFO baidu_netdisk_rust::transfer::manager: 创建转存管理器
+2026-03-22 11:35:35.133  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置下载管理器
+2026-03-22 11:35:35.133  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置文件夹下载管理器
+2026-03-22 11:35:35.134  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置持久化管理器
+2026-03-22 11:35:35.134  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置 WebSocket 管理器
+2026-03-22 11:35:35.134  INFO baidu_netdisk_rust::server::state: 转存管理器初始化完成
+2026-03-22 11:35:35.134  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置 WebSocket 管理器
+2026-03-22 11:35:35.134  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置数据库路径
+2026-03-22 11:35:35.134  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置下载管理器
+2026-03-22 11:35:35.134  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置文件夹下载管理器
+2026-03-22 11:35:35.135  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:35:35.136  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条待触发的离线下载自动下载配置
+2026-03-22 11:35:35.136  INFO baidu_netdisk_rust::server::state: 离线下载监听服务初始化完成
+2026-03-22 11:35:35.136  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已启动
+2026-03-22 11:35:35.136  INFO baidu_netdisk_rust::server::state: 开始扫描可恢复的任务...
+2026-03-22 11:35:35.136  INFO baidu_netdisk_rust::persistence::recovery: 开始扫描可恢复的任务: ".\\wal"
+2026-03-22 11:35:35.137  INFO baidu_netdisk_rust::persistence::recovery: 未找到可恢复的任务
+2026-03-22 11:35:35.137  INFO baidu_netdisk_rust::server::state: 扫描完成: 0 个下载任务, 0 个上传任务, 0 个转存任务, 0 个已完成, 0 个无效
+2026-03-22 11:35:35.137  INFO baidu_netdisk_rust::downloader::folder_manager: 没有需要恢复的文件夹任务
+2026-03-22 11:35:35.137  INFO baidu_netdisk_rust::server::state: 文件夹任务恢复完成: 恢复 0 个, 跳过 0 个
+2026-03-22 11:35:35.137  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:35:35.137  INFO baidu_netdisk_rust::transfer::manager: 启动时清理孤立临时目录已禁用
+2026-03-22 11:35:35.138  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 批量发送器已启动
+2026-03-22 11:35:35.138  INFO baidu_netdisk_rust::server::state: WebSocket 批量发送器已启动
+2026-03-22 11:35:35.138  INFO baidu_netdisk_rust::server::state: 内存监控器已启动
+2026-03-22 11:35:35.138  INFO baidu_netdisk_rust::common::memory_monitor: 内存监控器启动，采样间隔: 30s，异常阈值: 500 MB，绝对阈值: 2048 MB
+2026-03-22 11:35:35.138  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 0 MB -> 18 MB
+2026-03-22 11:35:35.138  INFO baidu_netdisk_rust::autobackup::manager: 未找到已保存的加密密钥
+2026-03-22 11:35:35.139  INFO baidu_netdisk_rust::autobackup::persistence: 备份任务数据库表初始化完成
+2026-03-22 11:35:35.139  INFO baidu_netdisk_rust::autobackup::manager: 备份任务持久化管理器已创建
+2026-03-22 11:35:35.141  INFO baidu_netdisk_rust::autobackup::scan_cache: scan_cache 表初始化完成
+2026-03-22 11:35:35.141  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复的备份任务
+2026-03-22 11:35:35.142  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:35:35.143  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置 WebSocket 管理器（Weak 引用）
+2026-03-22 11:35:35.143  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置上传管理器（Weak 引用）
+2026-03-22 11:35:35.143  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置下载管理器（Weak 引用）
+2026-03-22 11:35:35.143  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置代理配置
+2026-03-22 11:35:35.143  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置快照管理器
+2026-03-22 11:35:35.143  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置加密配置存储
+2026-03-22 11:35:35.143  INFO baidu_netdisk_rust::server::state: 已将 snapshot_manager 和 encryption_config_store 注入到下载管理器
+2026-03-22 11:35:35.144  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置加密快照管理器
+2026-03-22 11:35:35.144  INFO baidu_netdisk_rust::server::state: 已将 snapshot_manager 注入到上传管理器
+2026-03-22 11:35:35.144  INFO baidu_netdisk_rust::autobackup::manager: 更新自动备份全局触发配置
+2026-03-22 11:35:35.144  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_interval
+2026-03-22 11:35:35.144  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传间隔轮询: 每 30 分钟
+2026-03-22 11:35:35.144  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_scheduled
+2026-03-22 11:35:35.144  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传指定时间轮询: 02:00
+2026-03-22 11:35:35.144  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_download_scheduled
+2026-03-22 11:35:35.145  INFO baidu_netdisk_rust::autobackup::manager: 已创建下载指定时间轮询: 02:00
+2026-03-22 11:35:35.145  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询配置更新完成，当前活跃轮询数: 3
+2026-03-22 11:35:35.145  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复执行的 Queued 任务
+2026-03-22 11:35:35.145  INFO baidu_netdisk_rust::uploader::scheduler: 备份上传任务统一通知 channel 已设置
+2026-03-22 11:35:35.145  INFO baidu_netdisk_rust::autobackup::manager: 自动备份事件消费循环已启动（使用 TaskController 并发控制）
+2026-03-22 11:35:35.145  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置备份任务统一通知发送器
+2026-03-22 11:35:35.145  INFO baidu_netdisk_rust::autobackup::manager: 已设置上传备份任务统一通知监听器
+2026-03-22 11:35:35.146  INFO baidu_netdisk_rust::downloader::scheduler: 备份下载任务统一通知 channel 已设置
+2026-03-22 11:35:35.146  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置备份任务统一通知发送器
+2026-03-22 11:35:35.146  INFO baidu_netdisk_rust::autobackup::manager: 已设置下载备份任务统一通知监听器
+2026-03-22 11:35:35.146  INFO baidu_netdisk_rust::server::state: 自动备份管理器初始化完成
+2026-03-22 11:35:35.146  INFO baidu_netdisk_rust::autobackup::manager: 🚀 备份任务统一通知监听循环已启动
+2026-03-22 11:35:35.146  INFO baidu_netdisk_rust: 应用状态初始化完成
+2026-03-22 11:35:35.150  INFO baidu_netdisk_rust: 服务器启动在: http://127.0.0.1:18888
+2026-03-22 11:35:35.150  INFO baidu_netdisk_rust: API 基础路径: http://127.0.0.1:18888/api/v1
+2026-03-22 11:35:35.150  INFO baidu_netdisk_rust: WebSocket: ws://127.0.0.1:18888/api/v1/ws
+2026-03-22 11:35:35.150  INFO baidu_netdisk_rust: 健康检查: http://127.0.0.1:18888/health
+2026-03-22 11:35:35.150  INFO baidu_netdisk_rust: 前端页面: http://127.0.0.1:18888/
+2026-03-22 11:35:36.107  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-03-22 11:35:36.107  INFO baidu_netdisk_rust::server::handlers::auth: ✅ 找到会话: UID=1100191572925, 用户名=思弦66
+2026-03-22 11:35:36.107  INFO baidu_netdisk_rust::auth::qrcode: 验证BDUSS是否有效
+2026-03-22 11:35:36.107  INFO baidu_netdisk_rust::auth::qrcode: 获取用户信息
+2026-03-22 11:35:36.379  INFO baidu_netdisk_rust::auth::qrcode: 网盘API返回: {
+  "error_code": 0,
+  "error_msg": "success",
+  "request_id": 8784158385773992930,
+  "user_info": {
+    "assets_get": 0,
+    "expid": "",
+    "isAutoRenew": 0,
+    "isConversionVipAutoRenew": 0,
+    "isListeningNotesVipAutoRenew": 0,
+    "isNasAutoRenew": 0,
+    "isScanVipAutoRenew": 0,
+    "isVipV2AutoRenew": 0,
+    "isVolumeAutoRenew": 0,
+    "is_first_charge": 0,
+    "is_first_charge_svip": 0,
+    "is_mvip": 0,
+    "is_plus_buy": 1,
+    "is_scan_vip": 0,
+    "is_svip": 1,
+    "is_vip": 1,
+    "is_vip_v2": 0,
+    "is_vip_v2_new": 0,
+    "loginstate": 1,
+    "mobileModel": "",
+    "mvipAutoRenewStatus": 0,
+    "phone": "190*****838",
+    "photo": "https://ss0.bdstatic.com/7Ls0a8Sm1A5BphGlnYG/sys/portrait/item/public.1.bfd36158.2nhes8P0owlU-0-Bkz0AkQ.jpg",
+    "plus_buy_hit": 0,
+    "privilegeCardAutoRenew": {
+      "privilegecard_audio_visual": 0,
+      "privilegecard_life": 0,
+      "privilegecard_work": 0
+    },
+    "show_varyprice": 0,
+    "uk": 1100191572925,
+    "username": "思弦66",
+    "vipsid": 0
+  }
+}
+2026-03-22 11:35:36.379  INFO baidu_netdisk_rust::auth::qrcode: 获取到用户信息 - 用户名: 思弦66, 昵称: Some("思弦66"), UID: 1100191572925, VIP: Some(2)
+2026-03-22 11:35:36.379  INFO baidu_netdisk_rust::auth::qrcode: BDUSS有效，用户: 思弦66, UID: 1100191572925
+2026-03-22 11:35:36.379  INFO baidu_netdisk_rust::server::handlers::auth: BDUSS 验证通过
+2026-03-22 11:36:03.560  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-03-22 11:36:03.560  INFO baidu_netdisk_rust::server::handlers::auth: ✅ 找到会话: UID=1100191572925, 用户名=思弦66
+2026-03-22 11:36:03.560  INFO baidu_netdisk_rust::auth::qrcode: 验证BDUSS是否有效
+2026-03-22 11:36:03.560  INFO baidu_netdisk_rust::auth::qrcode: 获取用户信息
+2026-03-22 11:36:03.742  INFO baidu_netdisk_rust::auth::qrcode: 网盘API返回: {
+  "error_code": 0,
+  "error_msg": "success",
+  "request_id": 8784165721290424369,
+  "user_info": {
+    "assets_get": 0,
+    "expid": "",
+    "isAutoRenew": 0,
+    "isConversionVipAutoRenew": 0,
+    "isListeningNotesVipAutoRenew": 0,
+    "isNasAutoRenew": 0,
+    "isScanVipAutoRenew": 0,
+    "isVipV2AutoRenew": 0,
+    "isVolumeAutoRenew": 0,
+    "is_first_charge": 0,
+    "is_first_charge_svip": 0,
+    "is_mvip": 0,
+    "is_plus_buy": 1,
+    "is_scan_vip": 0,
+    "is_svip": 1,
+    "is_vip": 1,
+    "is_vip_v2": 0,
+    "is_vip_v2_new": 0,
+    "loginstate": 1,
+    "mobileModel": "",
+    "mvipAutoRenewStatus": 0,
+    "phone": "190*****838",
+    "photo": "https://ss0.bdstatic.com/7Ls0a8Sm1A5BphGlnYG/sys/portrait/item/public.1.bfd36158.2nhes8P0owlU-0-Bkz0AkQ.jpg",
+    "plus_buy_hit": 0,
+    "privilegeCardAutoRenew": {
+      "privilegecard_audio_visual": 0,
+      "privilegecard_life": 0,
+      "privilegecard_work": 0
+    },
+    "show_varyprice": 0,
+    "uk": 1100191572925,
+    "username": "思弦66",
+    "vipsid": 0
+  }
+}
+2026-03-22 11:36:03.743  INFO baidu_netdisk_rust::auth::qrcode: 获取到用户信息 - 用户名: 思弦66, 昵称: Some("思弦66"), UID: 1100191572925, VIP: Some(2)
+2026-03-22 11:36:03.743  INFO baidu_netdisk_rust::auth::qrcode: BDUSS有效，用户: 思弦66, UID: 1100191572925
+2026-03-22 11:36:03.743  INFO baidu_netdisk_rust::server::handlers::auth: BDUSS 验证通过
+2026-03-22 11:36:03.839  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:36:03.839  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:36:04.169  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 33 个文件/文件夹, has_more=false
+2026-03-22 11:36:05.145  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 18 MB -> 24 MB
+2026-03-22 11:36:06.987  INFO baidu_netdisk_rust::transfer::manager: 创建转存任务: url=https://pan.baidu.com/s/1j5S_7HxFrKU8jg3tBdZzrg, is_share_direct_download=false
+2026-03-22 11:36:06.988  INFO baidu_netdisk_rust::netdisk::client: 解析分享链接成功: short_key=1j5S_7HxFrKU8jg3tBdZzrg, has_password=false
+2026-03-22 11:36:06.988  INFO baidu_netdisk_rust::netdisk::client: 访问分享页面: https://pan.baidu.com/s/1j5S_7HxFrKU8jg3tBdZzrg
+2026-03-22 11:36:08.660  INFO baidu_netdisk_rust::netdisk::client: 提取分享信息成功: shareid=13077537295, uk=
+2026-03-22 11:36:08.660  INFO baidu_netdisk_rust::netdisk::client: 验证提取码: shareid=13077537295
+2026-03-22 11:36:08.744  INFO baidu_netdisk_rust::netdisk::client: 提取码验证成功，获取到randsk: mdh5KBge1sH%2BQh9iJP...
+2026-03-22 11:36:08.744  INFO baidu_netdisk_rust::netdisk::client: ✅ 已将 randsk 保存到 Cookie
+2026-03-22 11:36:08.744  INFO baidu_netdisk_rust::netdisk::client: ✅ 验证：Cookie中已包含randsk
+2026-03-22 11:36:08.744  INFO baidu_netdisk_rust::transfer::manager: 提取码验证成功
+2026-03-22 11:36:08.745  INFO baidu_netdisk_rust::server::handlers::transfer: 转存任务创建成功: task_id=Some("dcffaec3-c190-4061-9c1e-6d424dedcda9")
+2026-03-22 11:36:08.745  INFO baidu_netdisk_rust::netdisk::client: 获取分享文件列表(根目录): short_key=1j5S_7HxFrKU8jg3tBdZzrg, page=1, num=100
+2026-03-22 11:36:09.318  INFO baidu_netdisk_rust::netdisk::client: 文件列表响应: {"errno":0,"request_id":8784167114110069735,"server_time":1774150568,"cfrom_id":0,"hitrisk":0,"appeal_status":0,"is_zombie":0,"vip_point":2468,"vip_level":2,"svip10_id":"","vip_type":2,"sharetype":0,"view_visited":0,"view_limit":0,"expired_type":0,"title":"\/\u7535\u5f71\/\u7535\u5f7113\/Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","list":[{"category":"6","extent_int8":"0","fs_id":"588884222196909","isdir":"1","local_ctime":"1727628388","local_mtime":"1727628388","md5":"","path":"\/\u7535\u5f71\/\u7535\u5f7113\/Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","server_ctime":"1727628388","server_filename":"Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","server_mtime":"1766147829","size":"0"}],"share_id":13077537295,"uk":3160834229,"show_msg":"success"}
+2026-03-22 11:36:09.318  INFO baidu_netdisk_rust::netdisk::client: 根目录响应: uk=3160834229, share_id=13077537295
+2026-03-22 11:36:09.318  INFO baidu_netdisk_rust::netdisk::client: 解析文件: fs_id=588884222196909, name=Z 志愿军：雄兵出击（2023）4K 60帧&120帧, is_dir=true
+2026-03-22 11:36:09.318  INFO baidu_netdisk_rust::transfer::manager: 获取到 1 个文件
+2026-03-22 11:36:09.321  INFO baidu_netdisk_rust::transfer::manager: 转存参数: save_path=/测试转存, is_share_direct_download=false
+2026-03-22 11:36:09.321  INFO baidu_netdisk_rust::transfer::manager: 转存请求摘要: internal_task_id=dcffaec3-c190-4061-9c1e-6d424dedcda9, share_key=1j5S_7HxFrKU8jg3tBdZzrg, save_path=/测试转存, is_share_direct_download=false, selected_fs_ids_count=0, selected_files_count=0, filtered_file_list_count=1, fs_ids_count=1, unique_fs_ids=1, dup_fs_ids=0, dup_basenames=[]
+2026-03-22 11:36:09.321  INFO baidu_netdisk_rust::transfer::manager: 🔍 诊断：真实选择集无跨目录同名文件 (task_id=dcffaec3-c190-4061-9c1e-6d424dedcda9)
+2026-03-22 11:36:09.548  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"errno":2,"newno":"","request_id":2843266633349894937,"show_msg":"转存路径不存在"}
+2026-03-22 11:36:09.549  WARN baidu_netdisk_rust::transfer::manager: 转存路径不存在，尝试创建目录后重试: /测试转存
+2026-03-22 11:36:09.549  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹: path=/测试转存
+2026-03-22 11:36:09.549  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹前]:
+2026-03-22 11:36:09.549  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14292642179097105655%3AN%2BPEInrc9NUbJtCPf2...
+2026-03-22 11:36:09.549  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:36:09.549  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=mdh5KBge1sH%2BQh9iJPBBtYNKQXAFZlzuPun8eHTJr...
+2026-03-22 11:36:09.549  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:36:09.550  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=19A9FF6389EBAB9427CF9ADB8C34643C:FG=1
+2026-03-22 11:36:09.550  INFO baidu_netdisk_rust::netdisk::client:   randsk=mdh5KBge1sH%2BQh9iJPBBtYNKQXAFZlzuPun8eHTJr...
+2026-03-22 11:36:09.550  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:36:09.550  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:36:09.550  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:36:09.550  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:36:09.550  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹: 使用 bdstoken 参数
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹前]:
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14292642179097105655%3AN%2BPEInrc9NUbJtCPf2...
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=mdh5KBge1sH%2BQh9iJPBBtYNKQXAFZlzuPun8eHTJr...
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=19A9FF6389EBAB9427CF9ADB8C34643C:FG=1
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   randsk=mdh5KBge1sH%2BQh9iJPBBtYNKQXAFZlzuPun8eHTJr...
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:36:09.551  INFO baidu_netdisk_rust::netdisk::client: 发送创建文件夹请求...
+2026-03-22 11:36:09.860  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹响应: status=200 OK, body={"ctime":1774150569,"fs_id":362411673259018,"isdir":1,"mtime":1774150569,"path":"\/\u6d4b\u8bd5\u8f6c\u5b58","status":0,"errno":0,"name":"\/\u6d4b\u8bd5\u8f6c\u5b58","category":6}
+2026-03-22 11:36:09.860  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹成功: path=/测试转存
+2026-03-22 11:36:09.860  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹成功 Cookie 状态]:
+2026-03-22 11:36:09.860  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14292642179097105655%3AN%2BPEInrc9NUbJtCPf2...
+2026-03-22 11:36:09.860  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:36:09.860  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=mdh5KBge1sH%2BQh9iJPBBtYNKQXAFZlzuPun8eHTJr...
+2026-03-22 11:36:09.860  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:36:09.861  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=19A9FF6389EBAB9427CF9ADB8C34643C:FG=1
+2026-03-22 11:36:09.861  INFO baidu_netdisk_rust::netdisk::client:   randsk=mdh5KBge1sH%2BQh9iJPBBtYNKQXAFZlzuPun8eHTJr...
+2026-03-22 11:36:09.861  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:36:09.861  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:36:09.861  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:36:09.861  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:36:09.861  INFO baidu_netdisk_rust::transfer::manager: 重试转存: 1 个文件 -> /测试转存
+2026-03-22 11:36:10.587  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"errno":0,"extra":{"list":[{"from":"/Z 志愿军：雄兵出击（2023）4K 60帧\u0026120帧","from_fs_id":588884222196909,"to":"/测试转存/Z 志愿军：雄兵出击（2023）4K 60帧\u0026120帧","to_fs_id":131847703885565}]},"info":[{"errno":0,"fsid":588884222196909,"path":"/Z 志愿军：雄兵出击（2023）4K 60帧\u0026120帧"}],"newno":"","request_id":2843723907523511406,"show_msg":"","task_id":0}
+2026-03-22 11:36:10.587  INFO baidu_netdisk_rust::transfer::manager: 转存成功: 1 个文件
+2026-03-22 11:36:10.589  INFO baidu_netdisk_rust::config: ✓ 配置已保存: config/app.toml
+2026-03-22 11:36:10.592  INFO baidu_netdisk_rust::persistence::manager: 任务完成，已标记为已完成并添加到历史数据库: task_id=dcffaec3-c190-4061-9c1e-6d424dedcda9
+2026-03-22 11:36:10.592  INFO baidu_netdisk_rust::transfer::manager: 转存任务已标记完成，等待归档任务写入 history: task_id=dcffaec3-c190-4061-9c1e-6d424dedcda9
+2026-03-22 11:36:23.910  INFO baidu_netdisk_rust::server::websocket::handler: 新的 WebSocket 连接: aaae5624-71c3-43e0-8c6f-d87787bdba5b
+2026-03-22 11:36:23.910  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 连接已注册: aaae5624-71c3-43e0-8c6f-d87787bdba5b
+2026-03-22 11:36:23.916  INFO baidu_netdisk_rust::server::websocket::manager: 连接 aaae5624-71c3-43e0-8c6f-d87787bdba5b 订阅更新: {"backup:*"}
+2026-03-22 11:36:23.930  INFO baidu_netdisk_rust::server::websocket::manager: 连接 aaae5624-71c3-43e0-8c6f-d87787bdba5b 取消订阅，剩余: {}
+2026-03-22 11:36:23.982  INFO baidu_netdisk_rust::server::websocket::manager: 连接 aaae5624-71c3-43e0-8c6f-d87787bdba5b 订阅更新: {"transfer:*"}
+2026-03-22 11:36:26.658  INFO baidu_netdisk_rust::server::websocket::manager: 连接 aaae5624-71c3-43e0-8c6f-d87787bdba5b 取消订阅，剩余: {}
+2026-03-22 11:36:26.873  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:36:26.873  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:36:27.150  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:36:32.139  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:36:32.139  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:36:32.146  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=2
+2026-03-22 11:36:32.146  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=2
+2026-03-22 11:36:32.287  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:36:32.307  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 0 个文件/文件夹, has_more=false
+2026-03-22 11:36:35.153  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 24 MB -> 27 MB
+2026-03-22 11:36:35.439  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试/逐丨玉40集完结, page=1
+2026-03-22 11:36:35.439  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试/逐丨玉40集完结, page=1
+2026-03-22 11:36:35.694  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 32 个文件/文件夹, has_more=false
+2026-03-22 11:36:36.770  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:36:36.771  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:36:36.918  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:36:44.063  INFO baidu_netdisk_rust::transfer::manager: 创建转存任务: url=https://pan.baidu.com/s/1j5S_7HxFrKU8jg3tBdZzrg, is_share_direct_download=false
+2026-03-22 11:36:44.064  INFO baidu_netdisk_rust::netdisk::client: 解析分享链接成功: short_key=1j5S_7HxFrKU8jg3tBdZzrg, has_password=false
+2026-03-22 11:36:44.064  INFO baidu_netdisk_rust::netdisk::client: 访问分享页面: https://pan.baidu.com/s/1j5S_7HxFrKU8jg3tBdZzrg
+2026-03-22 11:36:44.714  INFO baidu_netdisk_rust::netdisk::client: 提取分享信息成功: shareid=13077537295, uk=
+2026-03-22 11:36:44.714  INFO baidu_netdisk_rust::netdisk::client: 验证提取码: shareid=13077537295
+2026-03-22 11:36:44.809  INFO baidu_netdisk_rust::netdisk::client: 提取码验证成功，获取到randsk: mdh5KBge1sH%2BQh9iJP...
+2026-03-22 11:36:44.810  INFO baidu_netdisk_rust::netdisk::client: ✅ 已将 randsk 保存到 Cookie
+2026-03-22 11:36:44.810  INFO baidu_netdisk_rust::netdisk::client: ✅ 验证：Cookie中已包含randsk
+2026-03-22 11:36:44.810  INFO baidu_netdisk_rust::transfer::manager: 提取码验证成功
+2026-03-22 11:36:44.811  INFO baidu_netdisk_rust::server::handlers::transfer: 转存任务创建成功: task_id=Some("c7a7cf0a-b6db-4510-8ff4-f767dbef90e3")
+2026-03-22 11:36:44.811  INFO baidu_netdisk_rust::netdisk::client: 获取分享文件列表(根目录): short_key=1j5S_7HxFrKU8jg3tBdZzrg, page=1, num=100
+2026-03-22 11:36:45.249  INFO baidu_netdisk_rust::netdisk::client: 文件列表响应: {"errno":0,"request_id":8784176792379610104,"server_time":1774150604,"cfrom_id":0,"hitrisk":0,"appeal_status":0,"is_zombie":0,"vip_point":2468,"vip_level":2,"svip10_id":"","vip_type":2,"sharetype":0,"view_visited":0,"view_limit":0,"expired_type":0,"title":"\/\u7535\u5f71\/\u7535\u5f7113\/Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","list":[{"category":"6","extent_int8":"0","fs_id":"588884222196909","isdir":"1","local_ctime":"1727628388","local_mtime":"1727628388","md5":"","path":"\/\u7535\u5f71\/\u7535\u5f7113\/Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","server_ctime":"1727628388","server_filename":"Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","server_mtime":"1766147829","size":"0"}],"share_id":13077537295,"uk":3160834229,"show_msg":"success"}
+2026-03-22 11:36:45.250  INFO baidu_netdisk_rust::netdisk::client: 根目录响应: uk=3160834229, share_id=13077537295
+2026-03-22 11:36:45.250  INFO baidu_netdisk_rust::netdisk::client: 解析文件: fs_id=588884222196909, name=Z 志愿军：雄兵出击（2023）4K 60帧&120帧, is_dir=true
+2026-03-22 11:36:45.250  INFO baidu_netdisk_rust::transfer::manager: 获取到 1 个文件
+2026-03-22 11:36:45.253  INFO baidu_netdisk_rust::transfer::manager: 转存参数: save_path=/测试转存, is_share_direct_download=false
+2026-03-22 11:36:45.253  INFO baidu_netdisk_rust::transfer::manager: 转存请求摘要: internal_task_id=c7a7cf0a-b6db-4510-8ff4-f767dbef90e3, share_key=1j5S_7HxFrKU8jg3tBdZzrg, save_path=/测试转存, is_share_direct_download=false, selected_fs_ids_count=0, selected_files_count=0, filtered_file_list_count=1, fs_ids_count=1, unique_fs_ids=1, dup_fs_ids=0, dup_basenames=[]
+2026-03-22 11:36:45.253  INFO baidu_netdisk_rust::transfer::manager: 🔍 诊断：真实选择集无跨目录同名文件 (task_id=c7a7cf0a-b6db-4510-8ff4-f767dbef90e3)
+2026-03-22 11:36:45.428  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"duplicated":{"list":[{"Category":6,"extent_int8":0,"from_type":15,"fs_id":131847703885565,"isdir":1,"local_ctime":1727628388,"local_mtime":1727628388,"parent_path":"/测试转存","path":"/测试转存/Z 志愿军：雄兵出击（2023）4K 60帧\u0026120帧","server_ctime":1727628388,"server_filename":"Z 志愿军：雄兵出击（2023）4K 60帧\u0026120帧","server_mtime":1774150570}],"total":1},"errno":4,"newno":"4","request_id":2846720679975595084,"show_msg":"请求超时，请稍后再试"}
+2026-03-22 11:37:05.157  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 27 MB -> 27 MB
+2026-03-22 11:37:19.627  INFO baidu_netdisk_rust::transfer::manager: 创建转存任务: url=https://pan.baidu.com/s/1j5S_7HxFrKU8jg3tBdZzrg, is_share_direct_download=false
+2026-03-22 11:37:19.628  INFO baidu_netdisk_rust::netdisk::client: 解析分享链接成功: short_key=1j5S_7HxFrKU8jg3tBdZzrg, has_password=false
+2026-03-22 11:37:19.628  INFO baidu_netdisk_rust::netdisk::client: 访问分享页面: https://pan.baidu.com/s/1j5S_7HxFrKU8jg3tBdZzrg
+2026-03-22 11:37:20.275  INFO baidu_netdisk_rust::netdisk::client: 提取分享信息成功: shareid=13077537295, uk=
+2026-03-22 11:37:20.275  INFO baidu_netdisk_rust::netdisk::client: 验证提取码: shareid=13077537295
+2026-03-22 11:37:20.373  INFO baidu_netdisk_rust::netdisk::client: 提取码验证成功，获取到randsk: mdh5KBge1sH%2BQh9iJP...
+2026-03-22 11:37:20.373  INFO baidu_netdisk_rust::netdisk::client: ✅ 已将 randsk 保存到 Cookie
+2026-03-22 11:37:20.373  INFO baidu_netdisk_rust::netdisk::client: ✅ 验证：Cookie中已包含randsk
+2026-03-22 11:37:20.374  INFO baidu_netdisk_rust::transfer::manager: 提取码验证成功
+2026-03-22 11:37:20.375  INFO baidu_netdisk_rust::server::handlers::transfer: 转存任务创建成功: task_id=Some("e2b46310-6c47-43ba-a5fd-6a599099de3d")
+2026-03-22 11:37:20.375  INFO baidu_netdisk_rust::netdisk::client: 获取分享文件列表(根目录): short_key=1j5S_7HxFrKU8jg3tBdZzrg, page=1, num=100
+2026-03-22 11:37:20.749  INFO baidu_netdisk_rust::netdisk::client: 文件列表响应: {"errno":0,"request_id":8784186338547586384,"server_time":1774150640,"cfrom_id":0,"hitrisk":0,"appeal_status":0,"is_zombie":0,"vip_point":2468,"vip_level":2,"svip10_id":"","vip_type":2,"sharetype":0,"view_visited":0,"view_limit":0,"expired_type":0,"title":"\/\u7535\u5f71\/\u7535\u5f7113\/Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","list":[{"category":"6","extent_int8":"0","fs_id":"588884222196909","isdir":"1","local_ctime":"1727628388","local_mtime":"1727628388","md5":"","path":"\/\u7535\u5f71\/\u7535\u5f7113\/Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","server_ctime":"1727628388","server_filename":"Z \u5fd7\u613f\u519b\uff1a\u96c4\u5175\u51fa\u51fb\uff082023\uff094K 60\u5e27&120\u5e27","server_mtime":"1766147829","size":"0"}],"share_id":13077537295,"uk":3160834229,"show_msg":"success"}
+2026-03-22 11:37:20.750  INFO baidu_netdisk_rust::netdisk::client: 根目录响应: uk=3160834229, share_id=13077537295
+2026-03-22 11:37:20.750  INFO baidu_netdisk_rust::netdisk::client: 解析文件: fs_id=588884222196909, name=Z 志愿军：雄兵出击（2023）4K 60帧&120帧, is_dir=true
+2026-03-22 11:37:20.750  INFO baidu_netdisk_rust::transfer::manager: 获取到 1 个文件
+2026-03-22 11:37:20.753  INFO baidu_netdisk_rust::transfer::manager: 转存参数: save_path=/测试转存, is_share_direct_download=false
+2026-03-22 11:37:20.753  INFO baidu_netdisk_rust::transfer::manager: 转存请求摘要: internal_task_id=e2b46310-6c47-43ba-a5fd-6a599099de3d, share_key=1j5S_7HxFrKU8jg3tBdZzrg, save_path=/测试转存, is_share_direct_download=false, selected_fs_ids_count=0, selected_files_count=0, filtered_file_list_count=1, fs_ids_count=1, unique_fs_ids=1, dup_fs_ids=0, dup_basenames=[]
+2026-03-22 11:37:20.753  INFO baidu_netdisk_rust::transfer::manager: 🔍 诊断：真实选择集无跨目录同名文件 (task_id=e2b46310-6c47-43ba-a5fd-6a599099de3d)
+2026-03-22 11:37:20.966  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"duplicated":{"list":[{"Category":6,"extent_int8":0,"from_type":15,"fs_id":131847703885565,"isdir":1,"local_ctime":1727628388,"local_mtime":1727628388,"parent_path":"/测试转存","path":"/测试转存/Z 志愿军：雄兵出击（2023）4K 60帧\u0026120帧","server_ctime":1727628388,"server_filename":"Z 志愿军：雄兵出击（2023）4K 60帧\u0026120帧","server_mtime":1774150570}],"total":1},"errno":4,"newno":"4","request_id":2850725295515753769,"show_msg":"请求超时，请稍后再试"}
+2026-03-22 11:37:31.662  INFO baidu_netdisk_rust::server::websocket::manager: 连接 aaae5624-71c3-43e0-8c6f-d87787bdba5b 订阅更新: {"transfer:*"}
+2026-03-22 11:37:35.163  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 27 MB -> 27 MB
+2026-03-22 11:37:35.939  INFO baidu_netdisk_rust::server::websocket::manager: 连接 aaae5624-71c3-43e0-8c6f-d87787bdba5b 取消订阅，剩余: {}
+2026-03-22 11:37:36.158  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:37:36.158  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:37:36.573  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:37:45.487  INFO baidu_netdisk_rust::server::websocket::manager: 连接 aaae5624-71c3-43e0-8c6f-d87787bdba5b 订阅更新: {"transfer:*"}
+2026-03-22 11:37:46.709  INFO baidu_netdisk_rust::server::websocket::manager: 连接 aaae5624-71c3-43e0-8c6f-d87787bdba5b 取消订阅，剩余: {}
+2026-03-22 11:37:46.927  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:37:46.927  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:37:47.129  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:37:50.572  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:37:50.572  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:37:50.742  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:37:52.737  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试/逐丨玉40集完结, page=1
+2026-03-22 11:37:52.737  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试/逐丨玉40集完结, page=1
+2026-03-22 11:37:52.957  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 32 个文件/文件夹, has_more=false
+2026-03-22 11:37:54.058  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:37:54.058  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:37:54.231  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:38:05.174  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 27 MB -> 28 MB
+2026-03-22 11:38:29.387  INFO baidu_netdisk_rust::transfer::manager: 创建转存任务: url=https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ, is_share_direct_download=false
+2026-03-22 11:38:29.388  INFO baidu_netdisk_rust::netdisk::client: 解析分享链接成功: short_key=15jFku8hXQBX4llrJbNIsSQ, has_password=false
+2026-03-22 11:38:29.388  INFO baidu_netdisk_rust::netdisk::client: 访问分享页面: https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ
+2026-03-22 11:38:30.663  INFO baidu_netdisk_rust::netdisk::client: 提取分享信息成功: shareid=15006094081, uk=
+2026-03-22 11:38:30.663  INFO baidu_netdisk_rust::netdisk::client: 验证提取码: shareid=15006094081
+2026-03-22 11:38:30.847  INFO baidu_netdisk_rust::netdisk::client: 提取码验证成功，获取到randsk: 9jGRIzx6iS0sImdgha9b...
+2026-03-22 11:38:30.847  INFO baidu_netdisk_rust::netdisk::client: ✅ 已将 randsk 保存到 Cookie
+2026-03-22 11:38:30.848  INFO baidu_netdisk_rust::netdisk::client: ✅ 验证：Cookie中已包含randsk
+2026-03-22 11:38:30.848  INFO baidu_netdisk_rust::transfer::manager: 提取码验证成功
+2026-03-22 11:38:30.849  INFO baidu_netdisk_rust::server::handlers::transfer: 转存任务创建成功: task_id=Some("85e0c170-8dde-48fe-8a1a-d3016b5bf873")
+2026-03-22 11:38:30.849  INFO baidu_netdisk_rust::netdisk::client: 获取分享文件列表(根目录): short_key=15jFku8hXQBX4llrJbNIsSQ, page=1, num=100
+2026-03-22 11:38:31.690  INFO baidu_netdisk_rust::netdisk::client: 文件列表响应: {"errno":0,"request_id":8784205257956731996,"server_time":1774150710,"cfrom_id":0,"hitrisk":0,"appeal_status":0,"is_zombie":0,"vip_point":5,"vip_level":1,"svip10_id":"","vip_type":2,"sharetype":0,"view_visited":0,"view_limit":0,"expired_type":0,"title":"\/\u5408\u96c6\/50w\u7c89","list":[{"category":"6","extent_int8":"0","fs_id":"272264313655509","isdir":"1","local_ctime":"1773930403","local_mtime":"1773930403","md5":"","path":"\/\u5408\u96c6\/50w\u7c89","server_ctime":"1773930403","server_filename":"50w\u7c89","server_mtime":"1773930645","size":"0"}],"share_id":15006094081,"uk":1101583556766,"show_msg":"success"}
+2026-03-22 11:38:31.690  INFO baidu_netdisk_rust::netdisk::client: 根目录响应: uk=1101583556766, share_id=15006094081
+2026-03-22 11:38:31.691  INFO baidu_netdisk_rust::netdisk::client: 解析文件: fs_id=272264313655509, name=50w粉, is_dir=true
+2026-03-22 11:38:31.691  INFO baidu_netdisk_rust::transfer::manager: 获取到 1 个文件
+2026-03-22 11:38:31.693  INFO baidu_netdisk_rust::transfer::manager: 转存参数: save_path=/测试转存, is_share_direct_download=false
+2026-03-22 11:38:31.694  INFO baidu_netdisk_rust::transfer::manager: 转存请求摘要: internal_task_id=85e0c170-8dde-48fe-8a1a-d3016b5bf873, share_key=15jFku8hXQBX4llrJbNIsSQ, save_path=/测试转存, is_share_direct_download=false, selected_fs_ids_count=0, selected_files_count=0, filtered_file_list_count=1, fs_ids_count=1, unique_fs_ids=1, dup_fs_ids=0, dup_basenames=[]
+2026-03-22 11:38:31.694  INFO baidu_netdisk_rust::transfer::manager: 🔍 诊断：真实选择集无跨目录同名文件 (task_id=85e0c170-8dde-48fe-8a1a-d3016b5bf873)
+2026-03-22 11:38:32.585  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"errno":0,"extra":{"list":[{"from":"/50w粉","from_fs_id":272264313655509,"to":"/测试转存/50w粉","to_fs_id":610617147104422}]},"info":[{"errno":0,"fsid":272264313655509,"path":"/50w粉"}],"newno":"","request_id":2857756635313325100,"show_msg":"","task_id":0}
+2026-03-22 11:38:32.585  INFO baidu_netdisk_rust::transfer::manager: 转存成功: 1 个文件
+2026-03-22 11:38:32.587  INFO baidu_netdisk_rust::config: ✓ 配置已保存: config/app.toml
+2026-03-22 11:38:32.591  INFO baidu_netdisk_rust::persistence::manager: 任务完成，已标记为已完成并添加到历史数据库: task_id=85e0c170-8dde-48fe-8a1a-d3016b5bf873
+2026-03-22 11:38:32.591  INFO baidu_netdisk_rust::transfer::manager: 转存任务已标记完成，等待归档任务写入 history: task_id=85e0c170-8dde-48fe-8a1a-d3016b5bf873
+2026-03-22 11:38:35.169  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:38:35.169  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:38:35.180  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 28 MB -> 28 MB
+2026-03-22 11:38:35.384  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:38:38.126  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:38:38.126  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:38:38.132  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=2
+2026-03-22 11:38:38.132  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=2
+2026-03-22 11:38:38.263  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:38:38.537  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 0 个文件/文件夹, has_more=false
+2026-03-22 11:38:40.411  INFO baidu_netdisk_rust::server::websocket::handler: 收到关闭消息: aaae5624-71c3-43e0-8c6f-d87787bdba5b
+2026-03-22 11:38:40.411  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 连接已移除并清理: aaae5624-71c3-43e0-8c6f-d87787bdba5b
+2026-03-22 11:38:40.412  INFO baidu_netdisk_rust::server::websocket::handler: WebSocket 连接已关闭: aaae5624-71c3-43e0-8c6f-d87787bdba5b
+2026-03-22 11:38:40.519  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-03-22 11:38:40.519  INFO baidu_netdisk_rust::server::handlers::auth: ✅ 找到会话: UID=1100191572925, 用户名=思弦66
+2026-03-22 11:38:40.519  INFO baidu_netdisk_rust::auth::qrcode: 验证BDUSS是否有效
+2026-03-22 11:38:40.519  INFO baidu_netdisk_rust::auth::qrcode: 获取用户信息
+2026-03-22 11:38:40.789  INFO baidu_netdisk_rust::auth::qrcode: 网盘API返回: {
+  "error_code": 0,
+  "error_msg": "success",
+  "request_id": 8784207868286927326,
+  "user_info": {
+    "assets_get": 0,
+    "expid": "",
+    "isAutoRenew": 0,
+    "isConversionVipAutoRenew": 0,
+    "isListeningNotesVipAutoRenew": 0,
+    "isNasAutoRenew": 0,
+    "isScanVipAutoRenew": 0,
+    "isVipV2AutoRenew": 0,
+    "isVolumeAutoRenew": 0,
+    "is_first_charge": 0,
+    "is_first_charge_svip": 0,
+    "is_mvip": 0,
+    "is_plus_buy": 1,
+    "is_scan_vip": 0,
+    "is_svip": 1,
+    "is_vip": 1,
+    "is_vip_v2": 0,
+    "is_vip_v2_new": 0,
+    "loginstate": 1,
+    "mobileModel": "",
+    "mvipAutoRenewStatus": 0,
+    "phone": "190*****838",
+    "photo": "https://ss0.bdstatic.com/7Ls0a8Sm1A5BphGlnYG/sys/portrait/item/public.1.bfd36158.2nhes8P0owlU-0-Bkz0AkQ.jpg",
+    "plus_buy_hit": 0,
+    "privilegeCardAutoRenew": {
+      "privilegecard_audio_visual": 0,
+      "privilegecard_life": 0,
+      "privilegecard_work": 0
+    },
+    "show_varyprice": 0,
+    "uk": 1100191572925,
+    "username": "思弦66",
+    "vipsid": 0
+  }
+}
+2026-03-22 11:38:40.790  INFO baidu_netdisk_rust::auth::qrcode: 获取到用户信息 - 用户名: 思弦66, 昵称: Some("思弦66"), UID: 1100191572925, VIP: Some(2)
+2026-03-22 11:38:40.790  INFO baidu_netdisk_rust::auth::qrcode: BDUSS有效，用户: 思弦66, UID: 1100191572925
+2026-03-22 11:38:40.790  INFO baidu_netdisk_rust::server::handlers::auth: BDUSS 验证通过
+2026-03-22 11:38:40.865  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:38:40.865  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:38:41.074  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:38:45.703  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/测试转存, page=1
+2026-03-22 11:38:45.703  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/测试转存, page=1
+2026-03-22 11:38:45.867  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:38:52.914  INFO baidu_netdisk_rust::server::websocket::handler: 新的 WebSocket 连接: a393708d-e0d3-4133-9a2b-383ccd7a7c0a
+2026-03-22 11:38:52.914  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 连接已注册: a393708d-e0d3-4133-9a2b-383ccd7a7c0a
+2026-03-22 11:38:52.919  INFO baidu_netdisk_rust::server::websocket::manager: 连接 a393708d-e0d3-4133-9a2b-383ccd7a7c0a 订阅更新: {"transfer:*"}
+2026-03-22 11:38:58.570  INFO baidu_netdisk_rust::server::websocket::manager: 连接 a393708d-e0d3-4133-9a2b-383ccd7a7c0a 取消订阅，剩余: {}
+2026-03-22 11:38:58.781  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:38:58.781  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:38:59.051  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:39:02.104  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:39:02.104  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:39:02.108  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=2
+2026-03-22 11:39:02.109  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=2
+2026-03-22 11:39:02.239  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 0 个文件/文件夹, has_more=false
+2026-03-22 11:39:02.247  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:39:05.185  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 28 MB -> 28 MB
+2026-03-22 11:39:06.316  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:39:06.316  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:39:06.580  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:39:08.596  INFO baidu_netdisk_rust::server::websocket::handler: 收到关闭消息: a393708d-e0d3-4133-9a2b-383ccd7a7c0a
+2026-03-22 11:39:08.596  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 连接已移除并清理: a393708d-e0d3-4133-9a2b-383ccd7a7c0a
+2026-03-22 11:39:08.596  INFO baidu_netdisk_rust::server::websocket::handler: WebSocket 连接已关闭: a393708d-e0d3-4133-9a2b-383ccd7a7c0a
+2026-03-22 11:39:08.630  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-03-22 11:39:08.631  INFO baidu_netdisk_rust::server::handlers::auth: ✅ 找到会话: UID=1100191572925, 用户名=思弦66
+2026-03-22 11:39:08.631  INFO baidu_netdisk_rust::auth::qrcode: 验证BDUSS是否有效
+2026-03-22 11:39:08.631  INFO baidu_netdisk_rust::auth::qrcode: 获取用户信息
+2026-03-22 11:39:08.817  INFO baidu_netdisk_rust::auth::qrcode: 网盘API返回: {
+  "error_code": 0,
+  "error_msg": "success",
+  "request_id": 8784215400419157255,
+  "user_info": {
+    "assets_get": 0,
+    "expid": "",
+    "isAutoRenew": 0,
+    "isConversionVipAutoRenew": 0,
+    "isListeningNotesVipAutoRenew": 0,
+    "isNasAutoRenew": 0,
+    "isScanVipAutoRenew": 0,
+    "isVipV2AutoRenew": 0,
+    "isVolumeAutoRenew": 0,
+    "is_first_charge": 0,
+    "is_first_charge_svip": 0,
+    "is_mvip": 0,
+    "is_plus_buy": 1,
+    "is_scan_vip": 0,
+    "is_svip": 1,
+    "is_vip": 1,
+    "is_vip_v2": 0,
+    "is_vip_v2_new": 0,
+    "loginstate": 1,
+    "mobileModel": "",
+    "mvipAutoRenewStatus": 0,
+    "phone": "190*****838",
+    "photo": "https://ss0.bdstatic.com/7Ls0a8Sm1A5BphGlnYG/sys/portrait/item/public.1.bfd36158.2nhes8P0owlU-0-Bkz0AkQ.jpg",
+    "plus_buy_hit": 0,
+    "privilegeCardAutoRenew": {
+      "privilegecard_audio_visual": 0,
+      "privilegecard_life": 0,
+      "privilegecard_work": 0
+    },
+    "show_varyprice": 0,
+    "uk": 1100191572925,
+    "username": "思弦66",
+    "vipsid": 0
+  }
+}
+2026-03-22 11:39:08.817  INFO baidu_netdisk_rust::auth::qrcode: 获取到用户信息 - 用户名: 思弦66, 昵称: Some("思弦66"), UID: 1100191572925, VIP: Some(2)
+2026-03-22 11:39:08.817  INFO baidu_netdisk_rust::auth::qrcode: BDUSS有效，用户: 思弦66, UID: 1100191572925
+2026-03-22 11:39:08.817  INFO baidu_netdisk_rust::server::handlers::auth: BDUSS 验证通过
+2026-03-22 11:39:08.864  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:39:08.864  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:39:09.087  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:39:10.801  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:39:10.801  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:39:10.805  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=2
+2026-03-22 11:39:10.805  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=2
+2026-03-22 11:39:10.930  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 0 个文件/文件夹, has_more=false
+2026-03-22 11:39:10.951  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:39:12.762  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:39:12.762  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:39:12.918  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:39:13.289  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:39:13.289  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:39:13.412  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:39:13.472  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:39:13.472  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:39:13.646  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:39:13.652  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:39:13.652  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:39:13.812  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:39:13.828  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/转存测试, page=1
+2026-03-22 11:39:13.828  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/转存测试, page=1
+2026-03-22 11:39:14.531  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:39:16.193  INFO baidu_netdisk_rust::server::websocket::handler: 新的 WebSocket 连接: f19f5c7a-b1f8-47df-b343-4e268aa3851e
+2026-03-22 11:39:16.193  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 连接已注册: f19f5c7a-b1f8-47df-b343-4e268aa3851e
+2026-03-22 11:39:16.197  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 订阅更新: {"transfer:*"}
+2026-03-22 11:39:20.440  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 取消订阅，剩余: {}
+2026-03-22 11:39:20.655  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:39:20.655  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:39:20.878  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:39:30.880  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:39:30.880  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:39:31.165  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:39:31.165  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:39:31.165  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:39:31.355  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:39:31.356  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/, page=1
+2026-03-22 11:39:31.356  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/, page=1
+2026-03-22 11:39:31.529  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 34 个文件/文件夹, has_more=false
+2026-03-22 11:39:33.921  INFO baidu_netdisk_rust::server::handlers::file: API: 获取文件列表 dir=/测试转存, page=1
+2026-03-22 11:39:33.921  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/测试转存, page=1
+2026-03-22 11:39:34.073  INFO baidu_netdisk_rust::server::handlers::file: 成功获取 2 个文件/文件夹, has_more=false
+2026-03-22 11:40:35.200  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 28 MB -> 28 MB
+2026-03-22 11:40:58.767  INFO baidu_netdisk_rust::transfer::manager: 创建转存任务: url=https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ, is_share_direct_download=false
+2026-03-22 11:40:58.767  INFO baidu_netdisk_rust::netdisk::client: 解析分享链接成功: short_key=15jFku8hXQBX4llrJbNIsSQ, has_password=false
+2026-03-22 11:40:58.767  INFO baidu_netdisk_rust::netdisk::client: 访问分享页面: https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ
+2026-03-22 11:40:59.536  INFO baidu_netdisk_rust::netdisk::client: 提取分享信息成功: shareid=15006094081, uk=
+2026-03-22 11:40:59.536  INFO baidu_netdisk_rust::netdisk::client: 验证提取码: shareid=15006094081
+2026-03-22 11:40:59.621  INFO baidu_netdisk_rust::netdisk::client: 提取码验证成功，获取到randsk: 9jGRIzx6iS0sImdgha9b...
+2026-03-22 11:40:59.621  INFO baidu_netdisk_rust::netdisk::client: ✅ 已将 randsk 保存到 Cookie
+2026-03-22 11:40:59.621  INFO baidu_netdisk_rust::netdisk::client: ✅ 验证：Cookie中已包含randsk
+2026-03-22 11:40:59.621  INFO baidu_netdisk_rust::transfer::manager: 提取码验证成功
+2026-03-22 11:40:59.622  INFO baidu_netdisk_rust::server::handlers::transfer: 转存任务创建成功: task_id=Some("0f783256-ec78-404b-a4c3-59742a752370")
+2026-03-22 11:40:59.623  INFO baidu_netdisk_rust::netdisk::client: 获取分享文件列表(根目录): short_key=15jFku8hXQBX4llrJbNIsSQ, page=1, num=100
+2026-03-22 11:41:00.052  INFO baidu_netdisk_rust::netdisk::client: 文件列表响应: {"errno":0,"request_id":8784245193204909532,"server_time":1774150859,"cfrom_id":0,"hitrisk":0,"appeal_status":0,"is_zombie":0,"vip_point":5,"vip_level":1,"svip10_id":"","vip_type":2,"sharetype":0,"view_visited":0,"view_limit":0,"expired_type":0,"title":"\/\u5408\u96c6\/50w\u7c89","list":[{"category":"6","extent_int8":"0","fs_id":"272264313655509","isdir":"1","local_ctime":"1773930403","local_mtime":"1773930403","md5":"","path":"\/\u5408\u96c6\/50w\u7c89","server_ctime":"1773930403","server_filename":"50w\u7c89","server_mtime":"1773930645","size":"0"}],"share_id":15006094081,"uk":1101583556766,"show_msg":"success"}
+2026-03-22 11:41:00.052  INFO baidu_netdisk_rust::netdisk::client: 根目录响应: uk=1101583556766, share_id=15006094081
+2026-03-22 11:41:00.052  INFO baidu_netdisk_rust::netdisk::client: 解析文件: fs_id=272264313655509, name=50w粉, is_dir=true
+2026-03-22 11:41:00.052  INFO baidu_netdisk_rust::transfer::manager: 获取到 1 个文件
+2026-03-22 11:41:00.054  INFO baidu_netdisk_rust::transfer::manager: 转存参数: save_path=/自动下载测试, is_share_direct_download=false
+2026-03-22 11:41:00.054  INFO baidu_netdisk_rust::transfer::manager: 转存请求摘要: internal_task_id=0f783256-ec78-404b-a4c3-59742a752370, share_key=15jFku8hXQBX4llrJbNIsSQ, save_path=/自动下载测试, is_share_direct_download=false, selected_fs_ids_count=0, selected_files_count=0, filtered_file_list_count=1, fs_ids_count=1, unique_fs_ids=1, dup_fs_ids=0, dup_basenames=[]
+2026-03-22 11:41:00.055  INFO baidu_netdisk_rust::transfer::manager: 🔍 诊断：真实选择集无跨目录同名文件 (task_id=0f783256-ec78-404b-a4c3-59742a752370)
+2026-03-22 11:41:00.216  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"errno":2,"newno":"","request_id":2872038652922940756,"show_msg":"转存路径不存在"}
+2026-03-22 11:41:00.216  WARN baidu_netdisk_rust::transfer::manager: 转存路径不存在，尝试创建目录后重试: /自动下载测试
+2026-03-22 11:41:00.216  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹: path=/自动下载测试
+2026-03-22 11:41:00.216  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹前]:
+2026-03-22 11:41:00.216  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:41:00.216  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:41:00.216  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14599849294772084154%3AN%2BPEInrc9NVvNfTLpW...
+2026-03-22 11:41:00.217  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:41:00.217  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=1CF870B27C83C24C23D4B6B50999D62B:FG=1
+2026-03-22 11:41:00.217  INFO baidu_netdisk_rust::netdisk::client:   randsk=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:41:00.217  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:41:00.217  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:41:00.217  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:41:00.217  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:41:00.217  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹: 使用 bdstoken 参数
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹前]:
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14599849294772084154%3AN%2BPEInrc9NVvNfTLpW...
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=1CF870B27C83C24C23D4B6B50999D62B:FG=1
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   randsk=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:41:00.218  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:41:00.219  INFO baidu_netdisk_rust::netdisk::client: 发送创建文件夹请求...
+2026-03-22 11:41:00.577  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹响应: status=200 OK, body={"ctime":1774150860,"fs_id":281280562463450,"isdir":1,"mtime":1774150860,"path":"\/\u81ea\u52a8\u4e0b\u8f7d\u6d4b\u8bd5","status":0,"errno":0,"name":"\/\u81ea\u52a8\u4e0b\u8f7d\u6d4b\u8bd5","category":6}
+2026-03-22 11:41:00.577  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹成功: path=/自动下载测试
+2026-03-22 11:41:00.577  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹成功 Cookie 状态]:
+2026-03-22 11:41:00.577  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14599849294772084154%3AN%2BPEInrc9NVvNfTLpW...
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=1CF870B27C83C24C23D4B6B50999D62B:FG=1
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   randsk=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:41:00.578  INFO baidu_netdisk_rust::transfer::manager: 重试转存: 1 个文件 -> /自动下载测试
+2026-03-22 11:41:01.257  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"errno":0,"extra":{"list":[{"from":"/50w粉","from_fs_id":272264313655509,"to":"/自动下载测试/50w粉","to_fs_id":213431509425777}]},"info":[{"errno":0,"fsid":272264313655509,"path":"/50w粉"}],"newno":"","request_id":2872573865733317718,"show_msg":"","task_id":0}
+2026-03-22 11:41:01.257  INFO baidu_netdisk_rust::transfer::manager: 转存成功: 1 个文件
+2026-03-22 11:41:01.258  INFO baidu_netdisk_rust::config: ✓ 配置已保存: config/app.toml
+2026-03-22 11:41:01.259  WARN baidu_netdisk_rust::transfer::manager: 自动下载需要选择本地保存位置，但未指定路径
+2026-03-22 11:41:01.262  INFO baidu_netdisk_rust::persistence::manager: 任务完成，已标记为已完成并添加到历史数据库: task_id=0f783256-ec78-404b-a4c3-59742a752370
+2026-03-22 11:41:01.262  INFO baidu_netdisk_rust::transfer::manager: 转存任务已标记完成（自动下载已启动）: task_id=0f783256-ec78-404b-a4c3-59742a752370
+2026-03-22 11:41:05.206  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 28 MB -> 28 MB
+2026-03-22 11:41:20.547  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:41:20.551  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 订阅更新: {"download:*", "folder", "download:file"}
+2026-03-22 11:41:20.554  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:41:22.113  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:41:22.769  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:41:49.167  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 取消订阅，剩余: {"download:*"}
+2026-03-22 11:41:49.376  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 订阅更新: {"download:*", "upload:*"}
+2026-03-22 11:41:49.965  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 取消订阅，剩余: {"download:*"}
+2026-03-22 11:41:50.186  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 订阅更新: {"download:*", "transfer:*"}
+2026-03-22 11:43:12.234  INFO baidu_netdisk_rust::transfer::manager: 创建转存任务: url=https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ, is_share_direct_download=false
+2026-03-22 11:43:12.234  INFO baidu_netdisk_rust::netdisk::client: 解析分享链接成功: short_key=15jFku8hXQBX4llrJbNIsSQ, has_password=false
+2026-03-22 11:43:12.234  INFO baidu_netdisk_rust::netdisk::client: 访问分享页面: https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ
+2026-03-22 11:43:13.022  INFO baidu_netdisk_rust::netdisk::client: 提取分享信息成功: shareid=15006094081, uk=
+2026-03-22 11:43:13.022  INFO baidu_netdisk_rust::netdisk::client: 验证提取码: shareid=15006094081
+2026-03-22 11:43:13.089  INFO baidu_netdisk_rust::netdisk::client: 提取码验证成功，获取到randsk: 9jGRIzx6iS0sImdgha9b...
+2026-03-22 11:43:13.089  INFO baidu_netdisk_rust::netdisk::client: ✅ 已将 randsk 保存到 Cookie
+2026-03-22 11:43:13.089  INFO baidu_netdisk_rust::netdisk::client: ✅ 验证：Cookie中已包含randsk
+2026-03-22 11:43:13.089  INFO baidu_netdisk_rust::transfer::manager: 提取码验证成功
+2026-03-22 11:43:13.090  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS事件已发送 | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=created | 任务=554fb838-14f7-4097-b5f1-6258ed26eb63 | 分组=None | 事件ID=20 | 优先级=High | 节流键=created:554fb838-14f7-4097-b5f1-6258ed26eb63
+2026-03-22 11:43:13.090  INFO baidu_netdisk_rust::server::handlers::transfer: 转存任务创建成功: task_id=Some("554fb838-14f7-4097-b5f1-6258ed26eb63")
+2026-03-22 11:43:13.090  INFO baidu_netdisk_rust::netdisk::client: 获取分享文件列表(根目录): short_key=15jFku8hXQBX4llrJbNIsSQ, page=1, num=100
+2026-03-22 11:43:13.140  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=status_changed | 任务=554fb838-14f7-4097-b5f1-6258ed26eb63 | 事件ID=21
+2026-03-22 11:43:13.548  INFO baidu_netdisk_rust::netdisk::client: 文件列表响应: {"errno":0,"request_id":8784281020037815872,"server_time":1774150993,"cfrom_id":0,"hitrisk":0,"appeal_status":0,"is_zombie":0,"vip_point":5,"vip_level":1,"svip10_id":"","vip_type":2,"sharetype":0,"view_visited":0,"view_limit":0,"expired_type":0,"title":"\/\u5408\u96c6\/50w\u7c89","list":[{"category":"6","extent_int8":"0","fs_id":"272264313655509","isdir":"1","local_ctime":"1773930403","local_mtime":"1773930403","md5":"","path":"\/\u5408\u96c6\/50w\u7c89","server_ctime":"1773930403","server_filename":"50w\u7c89","server_mtime":"1773930645","size":"0"}],"share_id":15006094081,"uk":1101583556766,"show_msg":"success"}
+2026-03-22 11:43:13.549  INFO baidu_netdisk_rust::netdisk::client: 根目录响应: uk=1101583556766, share_id=15006094081
+2026-03-22 11:43:13.549  INFO baidu_netdisk_rust::netdisk::client: 解析文件: fs_id=272264313655509, name=50w粉, is_dir=true
+2026-03-22 11:43:13.549  INFO baidu_netdisk_rust::transfer::manager: 获取到 1 个文件
+2026-03-22 11:43:13.552  INFO baidu_netdisk_rust::transfer::manager: 转存参数: save_path=/自动下载测试2, is_share_direct_download=false
+2026-03-22 11:43:13.552  INFO baidu_netdisk_rust::transfer::manager: 转存请求摘要: internal_task_id=554fb838-14f7-4097-b5f1-6258ed26eb63, share_key=15jFku8hXQBX4llrJbNIsSQ, save_path=/自动下载测试2, is_share_direct_download=false, selected_fs_ids_count=0, selected_files_count=0, filtered_file_list_count=1, fs_ids_count=1, unique_fs_ids=1, dup_fs_ids=0, dup_basenames=[]
+2026-03-22 11:43:13.552  INFO baidu_netdisk_rust::transfer::manager: 🔍 诊断：真实选择集无跨目录同名文件 (task_id=554fb838-14f7-4097-b5f1-6258ed26eb63)
+2026-03-22 11:43:13.652  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=status_changed | 任务=554fb838-14f7-4097-b5f1-6258ed26eb63 | 事件ID=22
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"errno":2,"newno":"","request_id":2885813362920840277,"show_msg":"转存路径不存在"}
+2026-03-22 11:43:13.713  WARN baidu_netdisk_rust::transfer::manager: 转存路径不存在，尝试创建目录后重试: /自动下载测试2
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹: path=/自动下载测试2
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹前]:
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14599849294772084154%3AN%2BPEInrc9NVvNfTLpW...
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=1CF870B27C83C24C23D4B6B50999D62B:FG=1
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client:   randsk=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:43:13.713  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:43:13.714  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:43:13.714  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:43:13.714  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:43:13.714  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹: 使用 bdstoken 参数
+2026-03-22 11:43:13.714  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹前]:
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14599849294772084154%3AN%2BPEInrc9NVvNfTLpW...
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=1CF870B27C83C24C23D4B6B50999D62B:FG=1
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   randsk=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:43:13.715  INFO baidu_netdisk_rust::netdisk::client: 发送创建文件夹请求...
+2026-03-22 11:43:14.012  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹响应: status=200 OK, body={"ctime":1774150993,"fs_id":1044907655151073,"isdir":1,"mtime":1774150993,"path":"\/\u81ea\u52a8\u4e0b\u8f7d\u6d4b\u8bd52","status":0,"errno":0,"name":"\/\u81ea\u52a8\u4e0b\u8f7d\u6d4b\u8bd52","category":6}
+2026-03-22 11:43:14.012  INFO baidu_netdisk_rust::netdisk::client: 创建文件夹成功: path=/自动下载测试2
+2026-03-22 11:43:14.012  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [创建文件夹成功 Cookie 状态]:
+2026-03-22 11:43:14.012  INFO baidu_netdisk_rust::netdisk::client:   BDCLND=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:43:14.012  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e9361161b8f9b...
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=14599849294772084154%3AN%2BPEInrc9NVvNfTLpW...
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=1CF870B27C83C24C23D4B6B50999D62B:FG=1
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::netdisk::client:   randsk=9jGRIzx6iS0sImdgha9bDZUIm4PcE%2FXgXrl5Q4n4v...
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::netdisk::client:   总共 9 个 Cookie
+2026-03-22 11:43:14.013  INFO baidu_netdisk_rust::transfer::manager: 重试转存: 1 个文件 -> /自动下载测试2
+2026-03-22 11:43:14.690  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"errno":0,"extra":{"list":[{"from":"/50w粉","from_fs_id":272264313655509,"to":"/自动下载测试2/50w粉","to_fs_id":37944163811783}]},"info":[{"errno":0,"fsid":272264313655509,"path":"/50w粉"}],"newno":"","request_id":2885373434544358198,"show_msg":"","task_id":0}
+2026-03-22 11:43:14.690  INFO baidu_netdisk_rust::transfer::manager: 转存成功: 1 个文件
+2026-03-22 11:43:14.691  INFO baidu_netdisk_rust::config: ✓ 配置已保存: config/app.toml
+2026-03-22 11:43:14.692  INFO baidu_netdisk_rust::transfer::manager: 开始自动下载: task_id=554fb838-14f7-4097-b5f1-6258ed26eb63, 文件数=1, 下载目录="D:\\Downloads\\baidu_test"
+2026-03-22 11:43:14.692  INFO baidu_netdisk_rust::transfer::manager: 匹配文件信息: idx=0, name=50w粉, is_dir=true, transferred_fs_id=Some(37944163811783)
+2026-03-22 11:43:14.692  INFO baidu_netdisk_rust::transfer::manager: 发现文件夹: /自动下载测试2/50w粉
+2026-03-22 11:43:14.692  INFO baidu_netdisk_rust::transfer::manager: 分类完成: 0 个文件, 1 个文件夹, is_batch=false
+2026-03-22 11:43:14.692  INFO baidu_netdisk_rust::task_slot_pool: 分配固定任务位: slot_id=0, task_id=1f50ca15-9608-429d-8e1e-f6f815a00c6d, is_folder=true, priority=Normal
+2026-03-22 11:43:14.693  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 获得固定任务位: slot_id=0
+2026-03-22 11:43:14.693  INFO baidu_netdisk_rust::task_slot_pool: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 借调 4 个任务位: [1, 2, 3, 4] (抢占 0 个备份任务)
+2026-03-22 11:43:14.693  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 借调 4 个任务位: [1, 2, 3, 4]
+2026-03-22 11:43:14.693  INFO baidu_netdisk_rust::downloader::folder_manager: 创建文件夹下载任务: /自动下载测试2/50w粉, ID: 1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:43:14.693  INFO baidu_netdisk_rust::transfer::manager: 创建文件夹下载任务成功: /自动下载测试2/50w粉 -> 1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:43:14.693  INFO baidu_netdisk_rust::downloader::folder_manager: 设置文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 关联转存任务 ID: 554fb838-14f7-4097-b5f1-6258ed26eb63
+2026-03-22 11:43:14.696  INFO baidu_netdisk_rust::transfer::manager: 自动下载已启动: task_id=554fb838-14f7-4097-b5f1-6258ed26eb63, 文件下载任务数=0, 文件夹下载任务数=1
+2026-03-22 11:43:14.696  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/自动下载测试2/50w粉, page=1
+2026-03-22 11:43:14.699  INFO baidu_netdisk_rust::persistence::manager: 任务完成，已标记为已完成并添加到历史数据库: task_id=554fb838-14f7-4097-b5f1-6258ed26eb63
+2026-03-22 11:43:14.699  INFO baidu_netdisk_rust::transfer::manager: 转存任务已标记完成（自动下载已启动）: task_id=554fb838-14f7-4097-b5f1-6258ed26eb63
+2026-03-22 11:43:14.699  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS事件已发送 | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=completed | 任务=554fb838-14f7-4097-b5f1-6258ed26eb63 | 分组=None | 事件ID=25 | 优先级=High | 节流键=completed:554fb838-14f7-4097-b5f1-6258ed26eb63
+2026-03-22 11:43:14.749  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=status_changed | 任务=554fb838-14f7-4097-b5f1-6258ed26eb63 | 事件ID=24
+2026-03-22 11:43:15.074  INFO baidu_netdisk_rust::downloader::folder_manager: 扫描进度: 发现 3 个文件，总大小 492711944 bytes (路径: /自动下载测试2/50w粉)
+2026-03-22 11:43:15.074  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹扫描完成: 3 个文件, 总大小: 492711944 bytes, pending队列: 3 (已按路径排序)
+2026-03-22 11:43:15.074  INFO baidu_netdisk_rust::downloader::folder_manager: 补充任务: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 需要 3 个任务 (当前活跃: 0/10)
+2026-03-22 11:43:15.074  INFO baidu_netdisk_rust::downloader::folder_manager: 注册子任务借调位: folder=1f50ca15-9608-429d-8e1e-f6f815a00c6d, task=c884a636-4ef0-4a0e-b7bb-713cc0199322, slot=1
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 分配借调位: slot_id=1
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::manager: 请求启动下载任务: c884a636-4ef0-4a0e-b7bb-713cc0199322 (文件夹子任务: true)
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::manager: 文件夹子任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 有槽位，继续启动
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::manager: 启动下载任务: c884a636-4ef0-4a0e-b7bb-713cc0199322 (has_slot=true)
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::engine: 准备任务调度: fs_id=855045087735969, 本地路径="D:\\Downloads\\baidu_test\\50w粉\\50w粉"
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::engine: 自适应分片大小: 4194304 bytes (4.00 MB), 文件大小: 492579778 bytes, VIP等级: Svip
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::netdisk::client: 获取Locate下载链接: path=/自动下载测试2/50w粉/50w粉
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::folder_manager: 注册子任务借调位: folder=1f50ca15-9608-429d-8e1e-f6f815a00c6d, task=f0077151-3b29-4ee8-9ca3-6b83360c9a3d, slot=2
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d 分配借调位: slot_id=2
+2026-03-22 11:43:15.075  INFO baidu_netdisk_rust::downloader::manager: 请求启动下载任务: f0077151-3b29-4ee8-9ca3-6b83360c9a3d (文件夹子任务: true)
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::manager: 文件夹子任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d 有槽位，继续启动
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::manager: 启动下载任务: f0077151-3b29-4ee8-9ca3-6b83360c9a3d (has_slot=true)
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::engine: 准备任务调度: fs_id=735346200489390, 本地路径="D:\\Downloads\\baidu_test\\50w粉\\下载解压步骤.jpg"
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::engine: 自适应分片大小: 262144 bytes (256.00 KB), 文件大小: 131411 bytes, VIP等级: Svip
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::netdisk::client: 获取Locate下载链接: path=/自动下载测试2/50w粉/下载解压步骤.jpg
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::folder_manager: 注册子任务借调位: folder=1f50ca15-9608-429d-8e1e-f6f815a00c6d, task=0d5b1842-95a4-4d0c-aa55-83305348e05c, slot=3
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务 0d5b1842-95a4-4d0c-aa55-83305348e05c 分配借调位: slot_id=3
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::manager: 请求启动下载任务: 0d5b1842-95a4-4d0c-aa55-83305348e05c (文件夹子任务: true)
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::manager: 文件夹子任务 0d5b1842-95a4-4d0c-aa55-83305348e05c 有槽位，继续启动
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::manager: 启动下载任务: 0d5b1842-95a4-4d0c-aa55-83305348e05c (has_slot=true)
+2026-03-22 11:43:15.076  INFO baidu_netdisk_rust::downloader::folder_manager: 补充任务完成: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 成功创建 3 个任务
+2026-03-22 11:43:15.077  INFO baidu_netdisk_rust::downloader::engine: 准备任务调度: fs_id=395259628312319, 本地路径="D:\\Downloads\\baidu_test\\50w粉\\必看说明！.txt"
+2026-03-22 11:43:15.077  INFO baidu_netdisk_rust::downloader::engine: 自适应分片大小: 262144 bytes (256.00 KB), 文件大小: 755 bytes, VIP等级: Svip
+2026-03-22 11:43:15.077  INFO baidu_netdisk_rust::netdisk::client: 获取Locate下载链接: path=/自动下载测试2/50w粉/必看说明！.txt
+2026-03-22 11:43:15.423  INFO baidu_netdisk_rust::netdisk::client: Locate 请求响应状态: 200 OK (path=/自动下载测试2/50w粉/必看说明！.txt)
+2026-03-22 11:43:15.424  INFO baidu_netdisk_rust::netdisk::client: 成功获取 8 个下载链接
+2026-03-22 11:43:15.424  INFO baidu_netdisk_rust::downloader::engine: 获取到 8 个下载链接
+2026-03-22 11:43:15.424  INFO baidu_netdisk_rust::downloader::engine: 开始并行探测 8 个下载链接（每批10个）...
+2026-03-22 11:43:15.444  INFO baidu_netdisk_rust::netdisk::client: Locate 请求响应状态: 200 OK (path=/自动下载测试2/50w粉/50w粉)
+2026-03-22 11:43:15.444  INFO baidu_netdisk_rust::netdisk::client: Locate 请求响应状态: 200 OK (path=/自动下载测试2/50w粉/下载解压步骤.jpg)
+2026-03-22 11:43:15.447  INFO baidu_netdisk_rust::netdisk::client: 成功获取 8 个下载链接
+2026-03-22 11:43:15.447  INFO baidu_netdisk_rust::downloader::engine: 获取到 8 个下载链接
+2026-03-22 11:43:15.447  INFO baidu_netdisk_rust::downloader::engine: 开始并行探测 8 个下载链接（每批10个）...
+2026-03-22 11:43:15.449  INFO baidu_netdisk_rust::netdisk::client: 成功获取 6 个下载链接
+2026-03-22 11:43:15.449  INFO baidu_netdisk_rust::downloader::engine: 获取到 6 个下载链接
+2026-03-22 11:43:15.450  INFO baidu_netdisk_rust::downloader::engine: 开始并行探测 6 个下载链接（每批10个）...
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #0 探测成功，速度: 7.44 KB/s
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #1 探测成功，速度: 2.87 KB/s
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #2 探测成功，速度: 7.72 KB/s
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #3 探测成功，速度: 8.73 KB/s
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #4 探测成功，速度: 12.15 KB/s
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #5 探测成功，速度: 4.66 KB/s
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #6 探测成功，速度: 11.40 KB/s
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #7 探测成功，速度: 12.17 KB/s
+2026-03-22 11:43:15.682  INFO baidu_netdisk_rust::downloader::engine: 探测完成: 8/8 个链接可用
+2026-03-22 11:43:15.683  INFO baidu_netdisk_rust::downloader::engine: 链接速度分析: 中位数 8.23 KB/s, 淘汰阈值 4.94 KB/s (中位数 * 0.6)
+2026-03-22 11:43:15.683  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #0: 7.44 KB/s
+2026-03-22 11:43:15.683  WARN baidu_netdisk_rust::downloader::engine: ✗ 淘汰慢速链接 #1: 2.87 KB/s (低于阈值 4.94 KB/s)
+2026-03-22 11:43:15.683  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #2: 7.72 KB/s
+2026-03-22 11:43:15.683  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #3: 8.73 KB/s
+2026-03-22 11:43:15.683  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #4: 12.15 KB/s
+2026-03-22 11:43:15.683  WARN baidu_netdisk_rust::downloader::engine: ✗ 淘汰慢速链接 #5: 4.66 KB/s (低于阈值 4.94 KB/s)
+2026-03-22 11:43:15.683  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #6: 11.40 KB/s
+2026-03-22 11:43:15.683  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #7: 12.17 KB/s
+2026-03-22 11:43:15.683  INFO baidu_netdisk_rust::downloader::engine: 链接过滤完成: 保留 6/8 个高速链接
+2026-03-22 11:43:15.684  INFO baidu_netdisk_rust::downloader::engine: 文件准备完成: "D:\\Downloads\\baidu_test\\50w粉\\必看说明！.txt", 大小: 755 bytes
+2026-03-22 11:43:15.684  INFO baidu_netdisk_rust::downloader::chunk: 创建分片管理器: 文件大小=755 bytes, 分片数量=1
+2026-03-22 11:43:15.684  INFO baidu_netdisk_rust::downloader::engine: 任务准备完成，等待调度器调度
+2026-03-22 11:43:15.685  INFO baidu_netdisk_rust::downloader::manager: 任务 0d5b1842-95a4-4d0c-aa55-83305348e05c 已注册到持久化管理器 (1 个分片, is_backup=false, transfer_task_id=None)
+2026-03-22 11:43:15.685  INFO baidu_netdisk_rust::downloader::manager: 任务 0d5b1842-95a4-4d0c-aa55-83305348e05c 文件大小 755 字节, 最大并发分片数: 1
+2026-03-22 11:43:15.685  INFO baidu_netdisk_rust::downloader::scheduler: 任务 0d5b1842-95a4-4d0c-aa55-83305348e05c 已注册到调度器 (当前活跃任务数: 1)
+2026-03-22 11:43:15.685  INFO baidu_netdisk_rust::downloader::manager: 任务 0d5b1842-95a4-4d0c-aa55-83305348e05c 注册成功，启动CDN链接检测
+2026-03-22 11:43:15.685  INFO baidu_netdisk_rust::downloader::manager: 📈 任务 0d5b1842-95a4-4d0c-aa55-83305348e05c CDN链接检测已启动（速度异常+线程停滞）
+2026-03-22 11:43:15.685  INFO baidu_netdisk_rust::downloader::engine: 📈 速度异常检测循环已启动: 检查间隔 5秒, 基线建立时间 30秒
+2026-03-22 11:43:15.716  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #0 获得线程资源，开始下载
+2026-03-22 11:43:15.752  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #0 下载成功
+2026-03-22 11:43:15.752  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #0 释放线程资源
+2026-03-22 11:43:15.794  INFO baidu_netdisk_rust::downloader::scheduler: 任务 0d5b1842-95a4-4d0c-aa55-83305348e05c 所有分片完成，从调度器移除
+2026-03-22 11:43:15.797  INFO baidu_netdisk_rust::persistence::manager: 任务完成，已标记为已完成并添加到历史数据库: task_id=0d5b1842-95a4-4d0c-aa55-83305348e05c
+2026-03-22 11:43:15.797  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务 0d5b1842-95a4-4d0c-aa55-83305348e05c 完成，清理借调位映射: slot_id=3, folder=1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:43:15.797  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 已完成 1/3 个文件 (task_id=0d5b1842-95a4-4d0c-aa55-83305348e05c)
+2026-03-22 11:43:15.797  INFO baidu_netdisk_rust::task_slot_pool: 释放借调位: slot_id=3, folder_id=1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:43:15.797  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务完成，已释放借调槽位 3 到任务位池
+2026-03-22 11:43:15.808  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #0 探测成功，速度: 178.85 KB/s
+2026-03-22 11:43:15.808  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #1 探测成功，速度: 255.75 KB/s
+2026-03-22 11:43:15.808  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #2 探测成功，速度: 314.30 KB/s
+2026-03-22 11:43:15.808  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #3 探测成功，速度: 264.14 KB/s
+2026-03-22 11:43:15.808  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #4 探测成功，速度: 276.77 KB/s
+2026-03-22 11:43:15.808  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #5 探测成功，速度: 362.84 KB/s
+2026-03-22 11:43:15.808  INFO baidu_netdisk_rust::downloader::engine: 探测完成: 6/6 个链接可用
+2026-03-22 11:43:15.809  INFO baidu_netdisk_rust::downloader::engine: 链接速度分析: 中位数 270.45 KB/s, 淘汰阈值 162.27 KB/s (中位数 * 0.6)
+2026-03-22 11:43:15.809  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #0: 178.85 KB/s
+2026-03-22 11:43:15.809  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #1: 255.75 KB/s
+2026-03-22 11:43:15.809  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #2: 314.30 KB/s
+2026-03-22 11:43:15.809  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #3: 264.14 KB/s
+2026-03-22 11:43:15.809  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #4: 276.77 KB/s
+2026-03-22 11:43:15.809  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #5: 362.84 KB/s
+2026-03-22 11:43:15.809  INFO baidu_netdisk_rust::downloader::engine: 链接过滤完成: 保留 6/6 个高速链接
+2026-03-22 11:43:15.811  INFO baidu_netdisk_rust::downloader::engine: 文件准备完成: "D:\\Downloads\\baidu_test\\50w粉\\50w粉", 大小: 492579778 bytes
+2026-03-22 11:43:15.811  INFO baidu_netdisk_rust::downloader::chunk: 创建分片管理器: 文件大小=492579778 bytes, 分片数量=118
+2026-03-22 11:43:15.811  INFO baidu_netdisk_rust::downloader::engine: 任务准备完成，等待调度器调度
+2026-03-22 11:43:15.811  INFO baidu_netdisk_rust::downloader::manager: 任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 已注册到持久化管理器 (118 个分片, is_backup=false, transfer_task_id=None)
+2026-03-22 11:43:15.812  INFO baidu_netdisk_rust::downloader::manager: 任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 文件大小 492579778 字节, 最大并发分片数: 6
+2026-03-22 11:43:15.812  INFO baidu_netdisk_rust::downloader::scheduler: 任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 已注册到调度器 (当前活跃任务数: 1)
+2026-03-22 11:43:15.812  INFO baidu_netdisk_rust::downloader::manager: 任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 注册成功，启动CDN链接检测
+2026-03-22 11:43:15.812  INFO baidu_netdisk_rust::downloader::manager: 📈 任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 CDN链接检测已启动（速度异常+线程停滞）
+2026-03-22 11:43:15.812  INFO baidu_netdisk_rust::downloader::engine: 📈 速度异常检测循环已启动: 检查间隔 5秒, 基线建立时间 30秒
+2026-03-22 11:43:15.851  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #3 获得线程资源，开始下载
+2026-03-22 11:43:15.851  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #5 获得线程资源，开始下载
+2026-03-22 11:43:15.851  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #1 获得线程资源，开始下载
+2026-03-22 11:43:15.851  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #4 获得线程资源，开始下载
+2026-03-22 11:43:15.851  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #2 获得线程资源，开始下载
+2026-03-22 11:43:15.852  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #0 获得线程资源，开始下载
+2026-03-22 11:43:16.753  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #0 探测成功，速度: 459.52 KB/s
+2026-03-22 11:43:16.753  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #1 探测成功，速度: 201.77 KB/s
+2026-03-22 11:43:16.753  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #2 探测成功，速度: 311.20 KB/s
+2026-03-22 11:43:16.753  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #3 探测成功，速度: 523.02 KB/s
+2026-03-22 11:43:16.753  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #4 探测成功，速度: 708.28 KB/s
+2026-03-22 11:43:16.753  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #5 探测成功，速度: 49.03 KB/s
+2026-03-22 11:43:16.754  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #6 探测成功，速度: 346.44 KB/s
+2026-03-22 11:43:16.754  INFO baidu_netdisk_rust::downloader::engine: ✓ 链接 #7 探测成功，速度: 699.04 KB/s
+2026-03-22 11:43:16.754  INFO baidu_netdisk_rust::downloader::engine: 探测完成: 8/8 个链接可用
+2026-03-22 11:43:16.754  INFO baidu_netdisk_rust::downloader::engine: 链接速度分析: 中位数 402.98 KB/s, 淘汰阈值 241.79 KB/s (中位数 * 0.6)
+2026-03-22 11:43:16.754  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #0: 459.52 KB/s
+2026-03-22 11:43:16.754  WARN baidu_netdisk_rust::downloader::engine: ✗ 淘汰慢速链接 #1: 201.77 KB/s (低于阈值 241.79 KB/s)
+2026-03-22 11:43:16.754  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #2: 311.20 KB/s
+2026-03-22 11:43:16.755  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #3: 523.02 KB/s
+2026-03-22 11:43:16.755  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #4: 708.28 KB/s
+2026-03-22 11:43:16.755  WARN baidu_netdisk_rust::downloader::engine: ✗ 淘汰慢速链接 #5: 49.03 KB/s (低于阈值 241.79 KB/s)
+2026-03-22 11:43:16.755  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #6: 346.44 KB/s
+2026-03-22 11:43:16.755  INFO baidu_netdisk_rust::downloader::engine: ✓ 保留链接 #7: 699.04 KB/s
+2026-03-22 11:43:16.755  INFO baidu_netdisk_rust::downloader::engine: 链接过滤完成: 保留 6/8 个高速链接
+2026-03-22 11:43:16.756  INFO baidu_netdisk_rust::downloader::engine: 文件准备完成: "D:\\Downloads\\baidu_test\\50w粉\\下载解压步骤.jpg", 大小: 131411 bytes
+2026-03-22 11:43:16.756  INFO baidu_netdisk_rust::downloader::chunk: 创建分片管理器: 文件大小=131411 bytes, 分片数量=1
+2026-03-22 11:43:16.756  INFO baidu_netdisk_rust::downloader::engine: 任务准备完成，等待调度器调度
+2026-03-22 11:43:16.757  INFO baidu_netdisk_rust::downloader::manager: 任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d 已注册到持久化管理器 (1 个分片, is_backup=false, transfer_task_id=None)
+2026-03-22 11:43:16.757  INFO baidu_netdisk_rust::downloader::manager: 任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d 文件大小 131411 字节, 最大并发分片数: 1
+2026-03-22 11:43:16.757  INFO baidu_netdisk_rust::downloader::scheduler: 任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d 已注册到调度器 (当前活跃任务数: 2)
+2026-03-22 11:43:16.757  INFO baidu_netdisk_rust::downloader::manager: 任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d 注册成功，启动CDN链接检测
+2026-03-22 11:43:16.758  INFO baidu_netdisk_rust::downloader::manager: 📈 任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d CDN链接检测已启动（速度异常+线程停滞）
+2026-03-22 11:43:16.758  INFO baidu_netdisk_rust::downloader::engine: 📈 速度异常检测循环已启动: 检查间隔 5秒, 基线建立时间 30秒
+2026-03-22 11:43:16.776  INFO baidu_netdisk_rust::downloader::scheduler: 🔄 检测到任务数增加: 1 -> 2, 重置所有链接速度窗口（带宽重新分配）
+2026-03-22 11:43:16.777  INFO baidu_netdisk_rust::downloader::engine: 🔄 已重置所有链接的速度窗口（任务数变化，带宽重新分配）
+2026-03-22 11:43:16.777  INFO baidu_netdisk_rust::downloader::engine: 🔄 已重置所有链接的速度窗口（任务数变化，带宽重新分配）
+2026-03-22 11:43:16.777  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程7] 分片 #0 获得线程资源，开始下载
+2026-03-22 11:43:16.912  INFO baidu_netdisk_rust::downloader::engine: [分片线程7] ✓ 分片 #0 下载成功
+2026-03-22 11:43:16.912  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程7] 分片 #0 释放线程资源
+2026-03-22 11:43:16.934  INFO baidu_netdisk_rust::downloader::scheduler: 任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d 所有分片完成，从调度器移除
+2026-03-22 11:43:16.936  INFO baidu_netdisk_rust::persistence::manager: 任务完成，已标记为已完成并添加到历史数据库: task_id=f0077151-3b29-4ee8-9ca3-6b83360c9a3d
+2026-03-22 11:43:16.936  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务 f0077151-3b29-4ee8-9ca3-6b83360c9a3d 完成，清理借调位映射: slot_id=2, folder=1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:43:16.936  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 已完成 2/3 个文件 (task_id=f0077151-3b29-4ee8-9ca3-6b83360c9a3d)
+2026-03-22 11:43:16.936  INFO baidu_netdisk_rust::task_slot_pool: 释放借调位: slot_id=2, folder_id=1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:43:16.936  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务完成，已释放借调槽位 2 到任务位池
+2026-03-22 11:43:17.070  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #2 下载成功
+2026-03-22 11:43:17.071  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #2 释放线程资源
+2026-03-22 11:43:17.089  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #6 获得线程资源，开始下载
+2026-03-22 11:43:18.478  INFO baidu_netdisk_rust::transfer::manager: 创建转存任务: url=https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ, is_share_direct_download=false
+2026-03-22 11:43:18.478  INFO baidu_netdisk_rust::netdisk::client: 解析分享链接成功: short_key=15jFku8hXQBX4llrJbNIsSQ, has_password=false
+2026-03-22 11:43:18.479  INFO baidu_netdisk_rust::netdisk::client: 访问分享页面: https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ
+2026-03-22 11:43:18.648  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #6 下载成功
+2026-03-22 11:43:18.648  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #6 释放线程资源
+2026-03-22 11:43:18.682  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #7 获得线程资源，开始下载
+2026-03-22 11:43:19.144  INFO baidu_netdisk_rust::netdisk::client: 提取分享信息成功: shareid=15006094081, uk=
+2026-03-22 11:43:19.145  INFO baidu_netdisk_rust::netdisk::client: 验证提取码: shareid=15006094081
+2026-03-22 11:43:19.231  INFO baidu_netdisk_rust::netdisk::client: 提取码验证成功，获取到randsk: 9jGRIzx6iS0sImdgha9b...
+2026-03-22 11:43:19.231  INFO baidu_netdisk_rust::netdisk::client: ✅ 已将 randsk 保存到 Cookie
+2026-03-22 11:43:19.231  INFO baidu_netdisk_rust::netdisk::client: ✅ 验证：Cookie中已包含randsk
+2026-03-22 11:43:19.231  INFO baidu_netdisk_rust::transfer::manager: 提取码验证成功
+2026-03-22 11:43:19.232  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS事件已发送 | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=created | 任务=5232a434-5567-4f69-a39e-bfbc68dac403 | 分组=None | 事件ID=63 | 优先级=High | 节流键=created:5232a434-5567-4f69-a39e-bfbc68dac403
+2026-03-22 11:43:19.232  INFO baidu_netdisk_rust::server::handlers::transfer: 转存任务创建成功: task_id=Some("5232a434-5567-4f69-a39e-bfbc68dac403")
+2026-03-22 11:43:19.233  INFO baidu_netdisk_rust::netdisk::client: 获取分享文件列表(根目录): short_key=15jFku8hXQBX4llrJbNIsSQ, page=1, num=100
+2026-03-22 11:43:19.239  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=status_changed | 任务=5232a434-5567-4f69-a39e-bfbc68dac403 | 事件ID=64
+2026-03-22 11:43:19.451  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #5 下载成功
+2026-03-22 11:43:19.451  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #5 释放线程资源
+2026-03-22 11:43:19.480  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #8 获得线程资源，开始下载
+2026-03-22 11:43:19.796  INFO baidu_netdisk_rust::netdisk::client: 文件列表响应: {"errno":0,"request_id":8784282671018782580,"server_time":1774150999,"cfrom_id":0,"hitrisk":0,"appeal_status":0,"is_zombie":0,"vip_point":5,"vip_level":1,"svip10_id":"","vip_type":2,"sharetype":0,"view_visited":0,"view_limit":0,"expired_type":0,"title":"\/\u5408\u96c6\/50w\u7c89","list":[{"category":"6","extent_int8":"0","fs_id":"272264313655509","isdir":"1","local_ctime":"1773930403","local_mtime":"1773930403","md5":"","path":"\/\u5408\u96c6\/50w\u7c89","server_ctime":"1773930403","server_filename":"50w\u7c89","server_mtime":"1773930645","size":"0"}],"share_id":15006094081,"uk":1101583556766,"show_msg":"success"}
+2026-03-22 11:43:19.796  INFO baidu_netdisk_rust::netdisk::client: 根目录响应: uk=1101583556766, share_id=15006094081
+2026-03-22 11:43:19.796  INFO baidu_netdisk_rust::netdisk::client: 解析文件: fs_id=272264313655509, name=50w粉, is_dir=true
+2026-03-22 11:43:19.797  INFO baidu_netdisk_rust::transfer::manager: 获取到 1 个文件
+2026-03-22 11:43:19.800  INFO baidu_netdisk_rust::transfer::manager: 转存参数: save_path=/自动下载测试2, is_share_direct_download=false
+2026-03-22 11:43:19.800  INFO baidu_netdisk_rust::transfer::manager: 转存请求摘要: internal_task_id=5232a434-5567-4f69-a39e-bfbc68dac403, share_key=15jFku8hXQBX4llrJbNIsSQ, save_path=/自动下载测试2, is_share_direct_download=false, selected_fs_ids_count=0, selected_files_count=0, filtered_file_list_count=1, fs_ids_count=1, unique_fs_ids=1, dup_fs_ids=0, dup_basenames=[]
+2026-03-22 11:43:19.800  INFO baidu_netdisk_rust::transfer::manager: 🔍 诊断：真实选择集无跨目录同名文件 (task_id=5232a434-5567-4f69-a39e-bfbc68dac403)
+2026-03-22 11:43:19.841  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=status_changed | 任务=5232a434-5567-4f69-a39e-bfbc68dac403 | 事件ID=69
+2026-03-22 11:43:20.020  INFO baidu_netdisk_rust::netdisk::client: 转存响应: {"duplicated":{"list":[{"Category":6,"extent_int8":0,"from_type":15,"fs_id":37944163811783,"isdir":1,"local_ctime":1773930403,"local_mtime":1773930403,"parent_path":"/自动下载测试2","path":"/自动下载测试2/50w粉","server_ctime":1773930403,"server_filename":"50w粉","server_mtime":1774150994}],"total":1},"errno":4,"newno":"4","request_id":2886659684113310757,"show_msg":"请求超时，请稍后再试"}
+2026-03-22 11:43:20.021  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS事件已发送 | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=failed | 任务=5232a434-5567-4f69-a39e-bfbc68dac403 | 分组=None | 事件ID=73 | 优先级=High | 节流键=failed:5232a434-5567-4f69-a39e-bfbc68dac403
+2026-03-22 11:43:20.042  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=transfer | 事件=status_changed | 任务=5232a434-5567-4f69-a39e-bfbc68dac403 | 事件ID=72
+2026-03-22 11:43:20.344  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #0 下载成功
+2026-03-22 11:43:20.345  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #0 释放线程资源
+2026-03-22 11:43:20.384  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #9 获得线程资源，开始下载
+2026-03-22 11:43:20.570  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #4 下载成功
+2026-03-22 11:43:20.570  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #4 释放线程资源
+2026-03-22 11:43:20.594  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #10 获得线程资源，开始下载
+2026-03-22 11:43:20.691  INFO baidu_netdisk_rust::downloader::engine: 速度异常检测循环已结束
+2026-03-22 11:43:21.395  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #3 下载成功
+2026-03-22 11:43:21.395  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #3 释放线程资源
+2026-03-22 11:43:21.436  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #11 获得线程资源，开始下载
+2026-03-22 11:43:21.761  INFO baidu_netdisk_rust::downloader::engine: 速度异常检测循环已结束
+2026-03-22 11:43:22.936  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #10 下载成功
+2026-03-22 11:43:22.936  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #10 释放线程资源
+2026-03-22 11:43:22.966  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #12 获得线程资源，开始下载
+2026-03-22 11:43:23.005  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #1 下载成功
+2026-03-22 11:43:23.005  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #1 释放线程资源
+2026-03-22 11:43:23.031  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #13 获得线程资源，开始下载
+2026-03-22 11:43:24.683  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #9 下载成功
+2026-03-22 11:43:24.684  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #9 释放线程资源
+2026-03-22 11:43:24.687  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #14 获得线程资源，开始下载
+2026-03-22 11:43:24.751  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #7 下载成功
+2026-03-22 11:43:24.751  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #7 释放线程资源
+2026-03-22 11:43:24.797  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #15 获得线程资源，开始下载
+2026-03-22 11:43:25.526  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #12 下载成功
+2026-03-22 11:43:25.526  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #12 释放线程资源
+2026-03-22 11:43:25.544  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #16 获得线程资源，开始下载
+2026-03-22 11:43:25.660  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #11 下载成功
+2026-03-22 11:43:25.660  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #11 释放线程资源
+2026-03-22 11:43:25.693  INFO baidu_netdisk_rust::downloader::engine: 🔍 线程停滞检测循环已启动: 停滞阈值 10 KB/s, 停滞比例 80%, 最小线程数 3
+2026-03-22 11:43:25.693  INFO baidu_netdisk_rust::downloader::engine: 线程停滞检测循环已结束
+2026-03-22 11:43:25.703  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #17 获得线程资源，开始下载
+2026-03-22 11:43:25.821  INFO baidu_netdisk_rust::downloader::engine: 🔍 线程停滞检测循环已启动: 停滞阈值 10 KB/s, 停滞比例 80%, 最小线程数 3
+2026-03-22 11:43:26.701  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #13 下载成功
+2026-03-22 11:43:26.701  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #13 释放线程资源
+2026-03-22 11:43:26.748  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #18 获得线程资源，开始下载
+2026-03-22 11:43:26.759  INFO baidu_netdisk_rust::downloader::engine: 🔍 线程停滞检测循环已启动: 停滞阈值 10 KB/s, 停滞比例 80%, 最小线程数 3
+2026-03-22 11:43:26.759  INFO baidu_netdisk_rust::downloader::engine: 线程停滞检测循环已结束
+2026-03-22 11:43:28.418  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #14 下载成功
+2026-03-22 11:43:28.418  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #14 释放线程资源
+2026-03-22 11:43:28.437  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #19 获得线程资源，开始下载
+2026-03-22 11:43:28.693  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #8 下载成功
+2026-03-22 11:43:28.693  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #8 释放线程资源
+2026-03-22 11:43:28.734  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #20 获得线程资源，开始下载
+2026-03-22 11:43:29.720  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #16 下载成功
+2026-03-22 11:43:29.720  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #16 释放线程资源
+2026-03-22 11:43:29.751  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #21 获得线程资源，开始下载
+2026-03-22 11:43:30.423  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #17 下载成功
+2026-03-22 11:43:30.423  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #17 释放线程资源
+2026-03-22 11:43:30.445  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #22 获得线程资源，开始下载
+2026-03-22 11:43:31.468  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #18 下载成功
+2026-03-22 11:43:31.468  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #18 释放线程资源
+2026-03-22 11:43:31.499  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #23 获得线程资源，开始下载
+2026-03-22 11:43:31.669  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #15 下载成功
+2026-03-22 11:43:31.670  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #15 释放线程资源
+2026-03-22 11:43:31.716  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #24 获得线程资源，开始下载
+2026-03-22 11:43:32.284  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #19 下载成功
+2026-03-22 11:43:32.284  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #19 释放线程资源
+2026-03-22 11:43:32.299  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #25 获得线程资源，开始下载
+2026-03-22 11:43:32.493  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #21 下载成功
+2026-03-22 11:43:32.493  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #21 释放线程资源
+2026-03-22 11:43:32.510  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #26 获得线程资源，开始下载
+2026-03-22 11:43:33.378  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #22 下载成功
+2026-03-22 11:43:33.378  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #22 释放线程资源
+2026-03-22 11:43:33.406  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #27 获得线程资源，开始下载
+2026-03-22 11:43:34.133  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #20 下载成功
+2026-03-22 11:43:34.133  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #20 释放线程资源
+2026-03-22 11:43:34.142  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #28 获得线程资源，开始下载
+2026-03-22 11:43:34.653  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #26 下载成功
+2026-03-22 11:43:34.653  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #26 释放线程资源
+2026-03-22 11:43:34.672  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #29 获得线程资源，开始下载
+2026-03-22 11:43:34.937  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #25 下载成功
+2026-03-22 11:43:34.937  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #25 释放线程资源
+2026-03-22 11:43:34.941  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #30 获得线程资源，开始下载
+2026-03-22 11:43:35.135  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #24 下载成功
+2026-03-22 11:43:35.135  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #24 释放线程资源
+2026-03-22 11:43:35.163  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #31 获得线程资源，开始下载
+2026-03-22 11:43:35.181  WARN baidu_netdisk_rust::downloader::manager: download active_count 漂移校准: 0 -> 1
+2026-03-22 11:43:35.234  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 28 MB -> 32 MB
+2026-03-22 11:43:35.260  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #23 下载成功
+2026-03-22 11:43:35.260  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #23 释放线程资源
+2026-03-22 11:43:35.278  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #32 获得线程资源，开始下载
+2026-03-22 11:43:35.454  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #27 下载成功
+2026-03-22 11:43:35.454  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #27 释放线程资源
+2026-03-22 11:43:35.488  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #33 获得线程资源，开始下载
+2026-03-22 11:43:36.196  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #29 下载成功
+2026-03-22 11:43:36.197  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #29 释放线程资源
+2026-03-22 11:43:36.225  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #34 获得线程资源，开始下载
+2026-03-22 11:43:36.907  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #30 下载成功
+2026-03-22 11:43:36.907  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #30 释放线程资源
+2026-03-22 11:43:36.908  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #35 获得线程资源，开始下载
+2026-03-22 11:43:37.351  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #33 下载成功
+2026-03-22 11:43:37.352  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #33 释放线程资源
+2026-03-22 11:43:37.390  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #36 获得线程资源，开始下载
+2026-03-22 11:43:37.553  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #34 下载成功
+2026-03-22 11:43:37.553  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #34 释放线程资源
+2026-03-22 11:43:37.609  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #37 获得线程资源，开始下载
+2026-03-22 11:43:38.073  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #32 下载成功
+2026-03-22 11:43:38.073  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #32 释放线程资源
+2026-03-22 11:43:38.091  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #38 获得线程资源，开始下载
+2026-03-22 11:43:38.983  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #31 下载成功
+2026-03-22 11:43:38.984  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #31 释放线程资源
+2026-03-22 11:43:39.008  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #39 获得线程资源，开始下载
+2026-03-22 11:43:39.189  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #35 下载成功
+2026-03-22 11:43:39.189  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #35 释放线程资源
+2026-03-22 11:43:39.230  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #40 获得线程资源，开始下载
+2026-03-22 11:43:39.256  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #37 下载成功
+2026-03-22 11:43:39.256  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #37 释放线程资源
+2026-03-22 11:43:39.294  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #41 获得线程资源，开始下载
+2026-03-22 11:43:39.478  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #36 下载成功
+2026-03-22 11:43:39.478  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #36 释放线程资源
+2026-03-22 11:43:39.512  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #42 获得线程资源，开始下载
+2026-03-22 11:43:40.735  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #28 下载成功
+2026-03-22 11:43:40.736  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #28 释放线程资源
+2026-03-22 11:43:40.746  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #43 获得线程资源，开始下载
+2026-03-22 11:43:41.334  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #40 下载成功
+2026-03-22 11:43:41.334  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #40 释放线程资源
+2026-03-22 11:43:41.336  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #44 获得线程资源，开始下载
+2026-03-22 11:43:41.478  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 取消订阅，剩余: {"download:*"}
+2026-03-22 11:43:41.618  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #41 下载成功
+2026-03-22 11:43:41.619  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #41 释放线程资源
+2026-03-22 11:43:41.661  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #45 获得线程资源，开始下载
+2026-03-22 11:43:41.695  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:43:41.699  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 订阅更新: {"download:*", "folder", "download:file"}
+2026-03-22 11:43:41.706  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:43:41.854  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #38 下载成功
+2026-03-22 11:43:41.854  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #38 释放线程资源
+2026-03-22 11:43:41.878  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #46 获得线程资源，开始下载
+2026-03-22 11:43:41.940  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=263
+2026-03-22 11:43:42.141  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=265
+2026-03-22 11:43:42.341  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=267
+2026-03-22 11:43:42.473  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #42 下载成功
+2026-03-22 11:43:42.473  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #42 释放线程资源
+2026-03-22 11:43:42.507  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #47 获得线程资源，开始下载
+2026-03-22 11:43:42.639  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=269
+2026-03-22 11:43:42.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=271
+2026-03-22 11:43:43.142  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=273
+2026-03-22 11:43:43.439  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=275
+2026-03-22 11:43:43.640  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=277
+2026-03-22 11:43:43.869  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #44 下载成功
+2026-03-22 11:43:43.869  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #44 释放线程资源
+2026-03-22 11:43:43.892  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #48 获得线程资源，开始下载
+2026-03-22 11:43:43.946  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=279
+2026-03-22 11:43:44.239  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=283
+2026-03-22 11:43:44.442  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=285
+2026-03-22 11:43:44.524  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #45 下载成功
+2026-03-22 11:43:44.524  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #45 释放线程资源
+2026-03-22 11:43:44.552  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #49 获得线程资源，开始下载
+2026-03-22 11:43:44.741  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=287
+2026-03-22 11:43:45.039  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=289
+2026-03-22 11:43:45.198  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #46 下载成功
+2026-03-22 11:43:45.198  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #46 释放线程资源
+2026-03-22 11:43:45.236  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #50 获得线程资源，开始下载
+2026-03-22 11:43:45.239  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=291
+2026-03-22 11:43:45.442  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=293
+2026-03-22 11:43:45.613  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #48 下载成功
+2026-03-22 11:43:45.613  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #48 释放线程资源
+2026-03-22 11:43:45.650  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=295
+2026-03-22 11:43:45.665  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #51 获得线程资源，开始下载
+2026-03-22 11:43:45.725  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #39 下载成功
+2026-03-22 11:43:45.725  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #39 释放线程资源
+2026-03-22 11:43:45.771  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #52 获得线程资源，开始下载
+2026-03-22 11:43:45.820  INFO baidu_netdisk_rust::common::speed_anomaly_detector: 📊 基线速度已建立: 7203.26 KB/s
+2026-03-22 11:43:45.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=297
+2026-03-22 11:43:46.198  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #47 下载成功
+2026-03-22 11:43:46.198  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #47 释放线程资源
+2026-03-22 11:43:46.240  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=301
+2026-03-22 11:43:46.245  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #53 获得线程资源，开始下载
+2026-03-22 11:43:46.440  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=303
+2026-03-22 11:43:46.632  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #49 下载成功
+2026-03-22 11:43:46.633  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #49 释放线程资源
+2026-03-22 11:43:46.668  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #54 获得线程资源，开始下载
+2026-03-22 11:43:46.743  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=305
+2026-03-22 11:43:46.862  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #43 下载成功
+2026-03-22 11:43:46.862  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #43 释放线程资源
+2026-03-22 11:43:46.888  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #55 获得线程资源，开始下载
+2026-03-22 11:43:47.039  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=307
+2026-03-22 11:43:47.211  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #51 下载成功
+2026-03-22 11:43:47.211  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #51 释放线程资源
+2026-03-22 11:43:47.262  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #56 获得线程资源，开始下载
+2026-03-22 11:43:47.339  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=309
+2026-03-22 11:43:47.643  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=313
+2026-03-22 11:43:47.941  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=315
+2026-03-22 11:43:48.144  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=317
+2026-03-22 11:43:48.246  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #50 下载成功
+2026-03-22 11:43:48.246  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #50 释放线程资源
+2026-03-22 11:43:48.260  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #57 获得线程资源，开始下载
+2026-03-22 11:43:48.442  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=319
+2026-03-22 11:43:48.741  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=323
+2026-03-22 11:43:48.963  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #54 下载成功
+2026-03-22 11:43:48.963  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #54 释放线程资源
+2026-03-22 11:43:49.005  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #58 获得线程资源，开始下载
+2026-03-22 11:43:49.041  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=325
+2026-03-22 11:43:49.345  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=327
+2026-03-22 11:43:49.640  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=329
+2026-03-22 11:43:49.943  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=333
+2026-03-22 11:43:50.239  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=335
+2026-03-22 11:43:50.261  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #56 下载成功
+2026-03-22 11:43:50.261  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #56 释放线程资源
+2026-03-22 11:43:50.270  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #59 获得线程资源，开始下载
+2026-03-22 11:43:50.541  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=337
+2026-03-22 11:43:50.747  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=339
+2026-03-22 11:43:50.767  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #57 下载成功
+2026-03-22 11:43:50.767  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #57 释放线程资源
+2026-03-22 11:43:50.804  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #60 获得线程资源，开始下载
+2026-03-22 11:43:51.047  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=341
+2026-03-22 11:43:51.054  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #52 下载成功
+2026-03-22 11:43:51.054  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #52 释放线程资源
+2026-03-22 11:43:51.063  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #61 获得线程资源，开始下载
+2026-03-22 11:43:51.202  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #53 下载成功
+2026-03-22 11:43:51.202  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #53 释放线程资源
+2026-03-22 11:43:51.231  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #62 获得线程资源，开始下载
+2026-03-22 11:43:51.341  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=345
+2026-03-22 11:43:51.639  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=347
+2026-03-22 11:43:51.841  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=349
+2026-03-22 11:43:52.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=353
+2026-03-22 11:43:52.198  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #58 下载成功
+2026-03-22 11:43:52.198  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #58 释放线程资源
+2026-03-22 11:43:52.231  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #63 获得线程资源，开始下载
+2026-03-22 11:43:52.439  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=355
+2026-03-22 11:43:52.640  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=357
+2026-03-22 11:43:52.865  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #59 下载成功
+2026-03-22 11:43:52.865  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #59 释放线程资源
+2026-03-22 11:43:52.877  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #64 获得线程资源，开始下载
+2026-03-22 11:43:52.946  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=359
+2026-03-22 11:43:53.130  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #60 下载成功
+2026-03-22 11:43:53.130  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #60 释放线程资源
+2026-03-22 11:43:53.145  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #65 获得线程资源，开始下载
+2026-03-22 11:43:53.243  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=361
+2026-03-22 11:43:53.391  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #55 下载成功
+2026-03-22 11:43:53.391  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #55 释放线程资源
+2026-03-22 11:43:53.418  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #66 获得线程资源，开始下载
+2026-03-22 11:43:53.449  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=363
+2026-03-22 11:43:53.739  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=365
+2026-03-22 11:43:53.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=367
+2026-03-22 11:43:54.141  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=369
+2026-03-22 11:43:54.441  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=371
+2026-03-22 11:43:54.740  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=375
+2026-03-22 11:43:54.947  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=377
+2026-03-22 11:43:55.239  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=379
+2026-03-22 11:43:55.540  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=381
+2026-03-22 11:43:55.740  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=383
+2026-03-22 11:43:55.945  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=385
+2026-03-22 11:43:55.985  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #64 下载成功
+2026-03-22 11:43:55.986  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #64 释放线程资源
+2026-03-22 11:43:56.004  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #67 获得线程资源，开始下载
+2026-03-22 11:43:56.240  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=387
+2026-03-22 11:43:56.544  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=389
+2026-03-22 11:43:56.776  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #61 下载成功
+2026-03-22 11:43:56.776  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #61 释放线程资源
+2026-03-22 11:43:56.788  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #68 获得线程资源，开始下载
+2026-03-22 11:43:56.824  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #63 下载成功
+2026-03-22 11:43:56.824  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #63 释放线程资源
+2026-03-22 11:43:56.841  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=391
+2026-03-22 11:43:56.842  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #69 获得线程资源，开始下载
+2026-03-22 11:43:57.044  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=393
+2026-03-22 11:43:57.221  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #65 下载成功
+2026-03-22 11:43:57.221  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #65 释放线程资源
+2026-03-22 11:43:57.267  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #70 获得线程资源，开始下载
+2026-03-22 11:43:57.346  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=397
+2026-03-22 11:43:57.643  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=399
+2026-03-22 11:43:57.737  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #62 下载成功
+2026-03-22 11:43:57.738  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #62 释放线程资源
+2026-03-22 11:43:57.749  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #71 获得线程资源，开始下载
+2026-03-22 11:43:57.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=401
+2026-03-22 11:43:58.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=403
+2026-03-22 11:43:58.217  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #66 下载成功
+2026-03-22 11:43:58.218  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #66 释放线程资源
+2026-03-22 11:43:58.221  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #72 获得线程资源，开始下载
+2026-03-22 11:43:58.340  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=405
+2026-03-22 11:43:58.550  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #67 下载成功
+2026-03-22 11:43:58.550  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #67 释放线程资源
+2026-03-22 11:43:58.601  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #73 获得线程资源，开始下载
+2026-03-22 11:43:58.642  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=407
+2026-03-22 11:43:58.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=409
+2026-03-22 11:43:59.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=411
+2026-03-22 11:43:59.291  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #69 下载成功
+2026-03-22 11:43:59.291  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #69 释放线程资源
+2026-03-22 11:43:59.296  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #74 获得线程资源，开始下载
+2026-03-22 11:43:59.348  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=413
+2026-03-22 11:43:59.640  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=415
+2026-03-22 11:43:59.842  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=417
+2026-03-22 11:44:00.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=421
+2026-03-22 11:44:00.155  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #70 下载成功
+2026-03-22 11:44:00.155  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #70 释放线程资源
+2026-03-22 11:44:00.199  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #75 获得线程资源，开始下载
+2026-03-22 11:44:00.441  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=423
+2026-03-22 11:44:00.641  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=425
+2026-03-22 11:44:00.699  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #68 下载成功
+2026-03-22 11:44:00.699  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #68 释放线程资源
+2026-03-22 11:44:00.737  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #76 获得线程资源，开始下载
+2026-03-22 11:44:00.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=427
+2026-03-22 11:44:01.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=429
+2026-03-22 11:44:01.440  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=431
+2026-03-22 11:44:01.645  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=433
+2026-03-22 11:44:01.750  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #73 下载成功
+2026-03-22 11:44:01.750  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #73 释放线程资源
+2026-03-22 11:44:01.756  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #77 获得线程资源，开始下载
+2026-03-22 11:44:01.944  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=435
+2026-03-22 11:44:02.158  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #74 下载成功
+2026-03-22 11:44:02.158  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #74 释放线程资源
+2026-03-22 11:44:02.191  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #78 获得线程资源，开始下载
+2026-03-22 11:44:02.241  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=437
+2026-03-22 11:44:02.541  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=441
+2026-03-22 11:44:02.742  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=443
+2026-03-22 11:44:02.876  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #71 下载成功
+2026-03-22 11:44:02.876  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #71 释放线程资源
+2026-03-22 11:44:02.925  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #79 获得线程资源，开始下载
+2026-03-22 11:44:03.039  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=445
+2026-03-22 11:44:03.218  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #78 下载成功
+2026-03-22 11:44:03.218  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #78 释放线程资源
+2026-03-22 11:44:03.240  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=447
+2026-03-22 11:44:03.248  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #80 获得线程资源，开始下载
+2026-03-22 11:44:03.539  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=449
+2026-03-22 11:44:03.751  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=451
+2026-03-22 11:44:04.039  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=455
+2026-03-22 11:44:04.336  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #72 下载成功
+2026-03-22 11:44:04.336  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #72 释放线程资源
+2026-03-22 11:44:04.344  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=457
+2026-03-22 11:44:04.353  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #81 获得线程资源，开始下载
+2026-03-22 11:44:04.639  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=459
+2026-03-22 11:44:04.846  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=461
+2026-03-22 11:44:04.878  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #77 下载成功
+2026-03-22 11:44:04.878  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #77 释放线程资源
+2026-03-22 11:44:04.881  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #82 获得线程资源，开始下载
+2026-03-22 11:44:05.143  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=463
+2026-03-22 11:44:05.275  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #75 下载成功
+2026-03-22 11:44:05.275  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #75 释放线程资源
+2026-03-22 11:44:05.315  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #83 获得线程资源，开始下载
+2026-03-22 11:44:05.449  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=467
+2026-03-22 11:44:05.697  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #80 下载成功
+2026-03-22 11:44:05.697  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #80 释放线程资源
+2026-03-22 11:44:05.743  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=469
+2026-03-22 11:44:05.745  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #84 获得线程资源，开始下载
+2026-03-22 11:44:05.817  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #76 下载成功
+2026-03-22 11:44:05.817  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #76 释放线程资源
+2026-03-22 11:44:05.852  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #85 获得线程资源，开始下载
+2026-03-22 11:44:06.040  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=471
+2026-03-22 11:44:06.340  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=475
+2026-03-22 11:44:06.646  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=477
+2026-03-22 11:44:06.942  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=479
+2026-03-22 11:44:07.145  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=481
+2026-03-22 11:44:07.208  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #79 下载成功
+2026-03-22 11:44:07.208  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #79 释放线程资源
+2026-03-22 11:44:07.233  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #86 获得线程资源，开始下载
+2026-03-22 11:44:07.439  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=483
+2026-03-22 11:44:07.646  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=485
+2026-03-22 11:44:07.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=487
+2026-03-22 11:44:08.058  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #81 下载成功
+2026-03-22 11:44:08.058  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #81 释放线程资源
+2026-03-22 11:44:08.078  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #87 获得线程资源，开始下载
+2026-03-22 11:44:08.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=489
+2026-03-22 11:44:08.259  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #82 下载成功
+2026-03-22 11:44:08.259  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #82 释放线程资源
+2026-03-22 11:44:08.298  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #88 获得线程资源，开始下载
+2026-03-22 11:44:08.340  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=491
+2026-03-22 11:44:08.546  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=493
+2026-03-22 11:44:08.779  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #83 下载成功
+2026-03-22 11:44:08.779  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #83 释放线程资源
+2026-03-22 11:44:08.784  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #89 获得线程资源，开始下载
+2026-03-22 11:44:08.839  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=495
+2026-03-22 11:44:08.905  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #84 下载成功
+2026-03-22 11:44:08.905  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #84 释放线程资源
+2026-03-22 11:44:08.953  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #90 获得线程资源，开始下载
+2026-03-22 11:44:09.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=499
+2026-03-22 11:44:09.449  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=501
+2026-03-22 11:44:09.742  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=503
+2026-03-22 11:44:10.040  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=505
+2026-03-22 11:44:10.340  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=509
+2026-03-22 11:44:10.639  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=511
+2026-03-22 11:44:10.941  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=513
+2026-03-22 11:44:11.142  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=515
+2026-03-22 11:44:11.446  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=517
+2026-03-22 11:44:11.459  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #85 下载成功
+2026-03-22 11:44:11.459  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #85 释放线程资源
+2026-03-22 11:44:11.476  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #91 获得线程资源，开始下载
+2026-03-22 11:44:11.743  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=519
+2026-03-22 11:44:11.798  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #87 下载成功
+2026-03-22 11:44:11.798  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #87 释放线程资源
+2026-03-22 11:44:11.849  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #92 获得线程资源，开始下载
+2026-03-22 11:44:11.926  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #86 下载成功
+2026-03-22 11:44:11.926  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #86 释放线程资源
+2026-03-22 11:44:11.944  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=521
+2026-03-22 11:44:11.966  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #93 获得线程资源，开始下载
+2026-03-22 11:44:12.144  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=523
+2026-03-22 11:44:12.158  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #90 下载成功
+2026-03-22 11:44:12.158  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #90 释放线程资源
+2026-03-22 11:44:12.180  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #94 获得线程资源，开始下载
+2026-03-22 11:44:12.395  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #88 下载成功
+2026-03-22 11:44:12.395  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #88 释放线程资源
+2026-03-22 11:44:12.439  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=525
+2026-03-22 11:44:12.455  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #95 获得线程资源，开始下载
+2026-03-22 11:44:12.644  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=527
+2026-03-22 11:44:12.782  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #89 下载成功
+2026-03-22 11:44:12.782  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #89 释放线程资源
+2026-03-22 11:44:12.831  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #96 获得线程资源，开始下载
+2026-03-22 11:44:12.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=529
+2026-03-22 11:44:13.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=531
+2026-03-22 11:44:13.349  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=533
+2026-03-22 11:44:13.639  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=535
+2026-03-22 11:44:13.839  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=537
+2026-03-22 11:44:14.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=541
+2026-03-22 11:44:14.441  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=543
+2026-03-22 11:44:14.642  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=545
+2026-03-22 11:44:14.939  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=547
+2026-03-22 11:44:15.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=549
+2026-03-22 11:44:15.439  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=551
+2026-03-22 11:44:15.514  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #94 下载成功
+2026-03-22 11:44:15.514  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #94 释放线程资源
+2026-03-22 11:44:15.535  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #97 获得线程资源，开始下载
+2026-03-22 11:44:15.643  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=553
+2026-03-22 11:44:15.914  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #93 下载成功
+2026-03-22 11:44:15.915  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #93 释放线程资源
+2026-03-22 11:44:15.943  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=555
+2026-03-22 11:44:15.962  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #98 获得线程资源，开始下载
+2026-03-22 11:44:16.144  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=557
+2026-03-22 11:44:16.196  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #95 下载成功
+2026-03-22 11:44:16.196  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #95 释放线程资源
+2026-03-22 11:44:16.229  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #99 获得线程资源，开始下载
+2026-03-22 11:44:16.439  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=559
+2026-03-22 11:44:16.645  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=561
+2026-03-22 11:44:16.845  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=563
+2026-03-22 11:44:17.102  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #96 下载成功
+2026-03-22 11:44:17.102  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #96 释放线程资源
+2026-03-22 11:44:17.115  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #100 获得线程资源，开始下载
+2026-03-22 11:44:17.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=567
+2026-03-22 11:44:17.346  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=569
+2026-03-22 11:44:17.641  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=571
+2026-03-22 11:44:17.687  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #92 下载成功
+2026-03-22 11:44:17.688  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #92 释放线程资源
+2026-03-22 11:44:17.714  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #101 获得线程资源，开始下载
+2026-03-22 11:44:17.842  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=573
+2026-03-22 11:44:17.880  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #97 下载成功
+2026-03-22 11:44:17.880  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #97 释放线程资源
+2026-03-22 11:44:17.931  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #102 获得线程资源，开始下载
+2026-03-22 11:44:18.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=575
+2026-03-22 11:44:18.272  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #91 下载成功
+2026-03-22 11:44:18.272  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #91 释放线程资源
+2026-03-22 11:44:18.315  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #103 获得线程资源，开始下载
+2026-03-22 11:44:18.340  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=577
+2026-03-22 11:44:18.542  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=579
+2026-03-22 11:44:18.839  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=581
+2026-03-22 11:44:18.975  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #99 下载成功
+2026-03-22 11:44:18.975  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #99 释放线程资源
+2026-03-22 11:44:19.011  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #104 获得线程资源，开始下载
+2026-03-22 11:44:19.046  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=583
+2026-03-22 11:44:19.340  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=585
+2026-03-22 11:44:19.641  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=589
+2026-03-22 11:44:19.831  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #98 下载成功
+2026-03-22 11:44:19.831  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #98 释放线程资源
+2026-03-22 11:44:19.876  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #105 获得线程资源，开始下载
+2026-03-22 11:44:19.944  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=591
+2026-03-22 11:44:20.240  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=593
+2026-03-22 11:44:20.443  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=595
+2026-03-22 11:44:20.740  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=597
+2026-03-22 11:44:20.853  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #102 下载成功
+2026-03-22 11:44:20.853  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #102 释放线程资源
+2026-03-22 11:44:20.898  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #106 获得线程资源，开始下载
+2026-03-22 11:44:21.040  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=601
+2026-03-22 11:44:21.241  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=603
+2026-03-22 11:44:21.544  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=605
+2026-03-22 11:44:21.840  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=607
+2026-03-22 11:44:22.043  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=609
+2026-03-22 11:44:22.104  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #100 下载成功
+2026-03-22 11:44:22.104  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #100 释放线程资源
+2026-03-22 11:44:22.129  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #107 获得线程资源，开始下载
+2026-03-22 11:44:22.342  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=611
+2026-03-22 11:44:22.533  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #104 下载成功
+2026-03-22 11:44:22.533  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #104 释放线程资源
+2026-03-22 11:44:22.546  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=613
+2026-03-22 11:44:22.561  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #108 获得线程资源，开始下载
+2026-03-22 11:44:22.839  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=615
+2026-03-22 11:44:23.140  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=617
+2026-03-22 11:44:23.345  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=619
+2026-03-22 11:44:23.640  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=621
+2026-03-22 11:44:23.940  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=623
+2026-03-22 11:44:24.129  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #106 下载成功
+2026-03-22 11:44:24.129  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #106 释放线程资源
+2026-03-22 11:44:24.159  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #109 获得线程资源，开始下载
+2026-03-22 11:44:24.239  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=625
+2026-03-22 11:44:24.363  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #103 下载成功
+2026-03-22 11:44:24.363  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #103 释放线程资源
+2026-03-22 11:44:24.371  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #110 获得线程资源，开始下载
+2026-03-22 11:44:24.541  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=629
+2026-03-22 11:44:24.840  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=631
+2026-03-22 11:44:25.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=635
+2026-03-22 11:44:25.245  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #107 下载成功
+2026-03-22 11:44:25.245  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #107 释放线程资源
+2026-03-22 11:44:25.260  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #111 获得线程资源，开始下载
+2026-03-22 11:44:25.298  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #105 下载成功
+2026-03-22 11:44:25.298  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #105 释放线程资源
+2026-03-22 11:44:25.300  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #108 下载成功
+2026-03-22 11:44:25.300  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #108 释放线程资源
+2026-03-22 11:44:25.317  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #113 获得线程资源，开始下载
+2026-03-22 11:44:25.317  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #112 获得线程资源，开始下载
+2026-03-22 11:44:25.341  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=637
+2026-03-22 11:44:25.445  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #101 下载成功
+2026-03-22 11:44:25.445  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #101 释放线程资源
+2026-03-22 11:44:25.492  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #114 获得线程资源，开始下载
+2026-03-22 11:44:25.640  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=639
+2026-03-22 11:44:25.840  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=641
+2026-03-22 11:44:26.139  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=643
+2026-03-22 11:44:26.344  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=645
+2026-03-22 11:44:26.545  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=647
+2026-03-22 11:44:26.561  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #109 下载成功
+2026-03-22 11:44:26.561  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #109 释放线程资源
+2026-03-22 11:44:26.601  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #115 获得线程资源，开始下载
+2026-03-22 11:44:26.852  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=649
+2026-03-22 11:44:27.145  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=653
+2026-03-22 11:44:27.380  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #113 下载成功
+2026-03-22 11:44:27.381  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #113 释放线程资源
+2026-03-22 11:44:27.406  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #116 获得线程资源，开始下载
+2026-03-22 11:44:27.441  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=655
+2026-03-22 11:44:27.739  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=657
+2026-03-22 11:44:27.931  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #110 下载成功
+2026-03-22 11:44:27.931  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #110 释放线程资源
+2026-03-22 11:44:27.934  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #117 获得线程资源，开始下载
+2026-03-22 11:44:28.039  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=661
+2026-03-22 11:44:28.240  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=663
+2026-03-22 11:44:28.320  INFO baidu_netdisk_rust::downloader::engine: [分片线程3] ✓ 分片 #111 下载成功
+2026-03-22 11:44:28.320  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程3] 分片 #111 释放线程资源
+2026-03-22 11:44:28.539  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=665
+2026-03-22 11:44:28.747  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=667
+2026-03-22 11:44:28.750  INFO baidu_netdisk_rust::downloader::engine: [分片线程4] ✓ 分片 #115 下载成功
+2026-03-22 11:44:28.750  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程4] 分片 #115 释放线程资源
+2026-03-22 11:44:29.045  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=669
+2026-03-22 11:44:29.339  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=671
+2026-03-22 11:44:29.540  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=673
+2026-03-22 11:44:29.645  INFO baidu_netdisk_rust::downloader::engine: [分片线程2] ✓ 分片 #112 下载成功
+2026-03-22 11:44:29.645  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程2] 分片 #112 释放线程资源
+2026-03-22 11:44:29.762  INFO baidu_netdisk_rust::downloader::engine: [分片线程6] ✓ 分片 #116 下载成功
+2026-03-22 11:44:29.762  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程6] 分片 #116 释放线程资源
+2026-03-22 11:44:29.839  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=675
+2026-03-22 11:44:30.043  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=677
+2026-03-22 11:44:30.094  INFO baidu_netdisk_rust::downloader::engine: [分片线程1] ✓ 分片 #114 下载成功
+2026-03-22 11:44:30.095  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程1] 分片 #114 释放线程资源
+2026-03-22 11:44:30.245  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(单条) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=progress | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 事件ID=679
+2026-03-22 11:44:30.400  INFO baidu_netdisk_rust::downloader::engine: [分片线程5] ✓ 分片 #117 下载成功
+2026-03-22 11:44:30.400  INFO baidu_netdisk_rust::downloader::scheduler: [分片线程5] 分片 #117 释放线程资源
+2026-03-22 11:44:30.416  INFO baidu_netdisk_rust::downloader::scheduler: 任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 所有分片完成，从调度器移除
+2026-03-22 11:44:30.420  INFO baidu_netdisk_rust::persistence::manager: 任务完成，已标记为已完成并添加到历史数据库: task_id=c884a636-4ef0-4a0e-b7bb-713cc0199322
+2026-03-22 11:44:30.420  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务 c884a636-4ef0-4a0e-b7bb-713cc0199322 完成，清理借调位映射: slot_id=1, folder=1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:44:30.420  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 已完成 3/3 个文件 (task_id=c884a636-4ef0-4a0e-b7bb-713cc0199322)
+2026-03-22 11:44:30.420  INFO baidu_netdisk_rust::task_slot_pool: 释放借调位: slot_id=1, folder_id=1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:44:30.420  INFO baidu_netdisk_rust::downloader::folder_manager: 子任务完成，已释放借调槽位 1 到任务位池
+2026-03-22 11:44:30.420  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹 50w粉 全部下载完成！
+2026-03-22 11:44:30.421  INFO baidu_netdisk_rust::task_slot_pool: 释放任务 1f50ca15-9608-429d-8e1e-f6f815a00c6d 的所有槽位: 共 2 个
+2026-03-22 11:44:30.421  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹 1f50ca15-9608-429d-8e1e-f6f815a00c6d 完成，已释放所有槽位
+2026-03-22 11:44:30.421  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS事件已发送 | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 类别=folder | 事件=completed | 任务=1f50ca15-9608-429d-8e1e-f6f815a00c6d | 分组=None | 事件ID=684 | 优先级=High | 节流键=completed:1f50ca15-9608-429d-8e1e-f6f815a00c6d
+2026-03-22 11:44:30.447  INFO baidu_netdisk_rust::server::websocket::manager: 📡 WS批量事件已发送(2) | 连接=f19f5c7a-b1f8-47df-b343-4e268aa3851e | 事件ID范围=[683-681]
+2026-03-22 11:44:30.821  INFO baidu_netdisk_rust::downloader::engine: 速度异常检测循环已结束
+2026-03-22 11:44:30.822  INFO baidu_netdisk_rust::downloader::engine: 线程停滞检测循环已结束
+2026-03-22 11:44:30.822  INFO baidu_netdisk_rust::transfer::manager: 下载状态聚合完成: task_id=554fb838-14f7-4097-b5f1-6258ed26eb63, status=Completed
+2026-03-22 11:44:35.187  WARN baidu_netdisk_rust::downloader::manager: download active_count 漂移校准: 1 -> 0
+2026-03-22 11:45:32.091  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 取消订阅，剩余: {"download:*"}
+2026-03-22 11:45:32.376  INFO baidu_netdisk_rust::server::handlers::config: 获取推荐配置: VIP类型=超级会员, 推荐线程数=10
+2026-03-22 11:45:32.380  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/自动下载测试2, page=1
+2026-03-22 11:45:33.028  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 订阅更新: {"download:*", "cloud_dl"}
+2026-03-22 11:45:33.028  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载订阅者增加，当前数量: 1
+2026-03-22 11:45:33.037  INFO baidu_netdisk_rust::server::handlers::cloud_dl: API: 获取离线下载任务列表
+2026-03-22 11:45:33.037  INFO baidu_netdisk_rust::netdisk::client: 查询离线下载任务列表: start=0, limit=1000, status=255
+2026-03-22 11:45:33.571  INFO baidu_netdisk_rust::netdisk::client: 查询到 1 个离线下载任务
+2026-03-22 11:45:33.572  INFO baidu_netdisk_rust::server::handlers::cloud_dl: 获取离线下载任务列表成功: 1 个任务
+2026-03-22 11:45:33.660  INFO baidu_netdisk_rust::server::websocket::manager: 连接 f19f5c7a-b1f8-47df-b343-4e268aa3851e 取消订阅，剩余: {"download:*"}
+2026-03-22 11:45:33.660  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载订阅者减少，当前数量: 0
+2026-03-22 11:45:33.875  INFO baidu_netdisk_rust::server::handlers::config: 获取推荐配置: VIP类型=超级会员, 推荐线程数=10
+2026-03-22 11:45:33.879  INFO baidu_netdisk_rust::netdisk::client: 获取文件列表: dir=/自动下载测试2, page=1
+2026-03-22 11:45:46.290  INFO baidu_netdisk_rust::netdisk::client: 查询离线下载任务列表: start=0, limit=1000, status=255
+2026-03-22 11:45:46.405  INFO baidu_netdisk_rust::netdisk::client: 查询到 1 个离线下载任务
+2026-03-22 11:45:46.407  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 发布离线下载事件: type=status_changed, task_id=Some(6327966208)

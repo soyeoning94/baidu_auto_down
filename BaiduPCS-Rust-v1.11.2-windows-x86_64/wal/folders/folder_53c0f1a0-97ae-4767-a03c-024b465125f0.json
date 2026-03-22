@@ -1,0 +1,18 @@
+{
+  "id": "53c0f1a0-97ae-4767-a03c-024b465125f0",
+  "name": "50w粉",
+  "remote_root": "/速度测试2/50w粉",
+  "local_root": "D:\\Downloads\\baidu_speedtest\\50w粉",
+  "status": "paused",
+  "total_files": 3,
+  "total_size": 492711944,
+  "created_count": 3,
+  "completed_count": 1,
+  "downloaded_size": 12681216,
+  "scan_completed": true,
+  "scan_progress": "/速度测试2/50w粉",
+  "pending_files": [],
+  "created_at": 1774151373,
+  "started_at": 1774151373,
+  "transfer_task_id": "4b949ed1-0976-47e3-bc56-f9f83d02290d"
+}

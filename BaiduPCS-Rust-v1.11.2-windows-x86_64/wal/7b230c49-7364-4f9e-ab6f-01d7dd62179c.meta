@@ -1,0 +1,18 @@
+{
+  "task_id": "7b230c49-7364-4f9e-ab6f-01d7dd62179c",
+  "task_type": "download",
+  "created_at": "2026-03-22T03:56:14.236759400Z",
+  "updated_at": "2026-03-22T03:56:37.697751300Z",
+  "fs_id": 902128732898919,
+  "remote_path": "/通知测试/50w粉/50w粉",
+  "local_path": "D:\\Downloads\\notify_test\\50w粉\\50w粉",
+  "file_size": 492579778,
+  "chunk_size": 4194304,
+  "total_chunks": 118,
+  "group_id": "a69eac34-3aba-4da7-bd29-cf8fbc069cf4",
+  "group_root": "/通知测试/50w粉",
+  "relative_path": "50w粉",
+  "status": "completed",
+  "completed_at": "2026-03-22T03:56:37.697751200Z",
+  "is_backup": false
+}

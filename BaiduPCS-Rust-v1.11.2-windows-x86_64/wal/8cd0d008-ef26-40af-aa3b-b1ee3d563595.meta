@@ -1,0 +1,17 @@
+{
+  "task_id": "8cd0d008-ef26-40af-aa3b-b1ee3d563595",
+  "task_type": "download",
+  "created_at": "2026-03-22T03:49:34.292468900Z",
+  "updated_at": "2026-03-22T03:49:34.292469Z",
+  "fs_id": 180548934854753,
+  "remote_path": "/速度测试2/50w粉/50w粉",
+  "local_path": "D:\\Downloads\\baidu_speedtest\\50w粉\\50w粉",
+  "file_size": 492579778,
+  "chunk_size": 4194304,
+  "total_chunks": 118,
+  "group_id": "53c0f1a0-97ae-4767-a03c-024b465125f0",
+  "group_root": "/速度测试2/50w粉",
+  "relative_path": "50w粉",
+  "status": "pending",
+  "is_backup": false
+}

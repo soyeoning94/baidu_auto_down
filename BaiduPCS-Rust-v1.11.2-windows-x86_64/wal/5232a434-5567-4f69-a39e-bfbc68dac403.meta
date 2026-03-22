@@ -1,0 +1,16 @@
+{
+  "task_id": "5232a434-5567-4f69-a39e-bfbc68dac403",
+  "task_type": "transfer",
+  "created_at": "2026-03-22T03:43:19.231721800Z",
+  "updated_at": "2026-03-22T03:43:20.022339900Z",
+  "share_link": "https://pan.baidu.com/s/15jFku8hXQBX4llrJbNIsSQ",
+  "share_pwd": "q7xu",
+  "transfer_target_path": "/自动下载测试2",
+  "transfer_status": "transfer_failed",
+  "auto_download": true,
+  "transfer_file_name": "50w粉",
+  "file_list_json": "[{\"fs_id\":272264313655509,\"is_dir\":true,\"path\":\"/合集/50w粉\",\"size\":0,\"name\":\"50w粉\"}]",
+  "status": "failed",
+  "error_msg": "目标位置已存在同名文件: 50w粉",
+  "is_backup": false
+}

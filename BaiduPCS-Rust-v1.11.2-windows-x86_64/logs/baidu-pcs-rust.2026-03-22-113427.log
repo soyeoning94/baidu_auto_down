@@ -1,0 +1,131 @@
+2026-03-22 11:34:27.011  INFO baidu_netdisk_rust::logging: 日志系统初始化完成: 目录="logs", 保留天数=7, 级别=info, 单文件最大=50.0MB
+2026-03-22 11:34:27.012  INFO baidu_netdisk_rust: Baidu Netdisk Rust v1.3.0 启动中...
+2026-03-22 11:34:27.013  INFO baidu_netdisk_rust::config: 配置文件加载成功: config/app.toml
+2026-03-22 11:34:27.015  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:34:27.015  INFO baidu_netdisk_rust::persistence::manager: 历史数据库初始化成功: ".\\config/baidu-pcs.db"
+2026-03-22 11:34:27.015  INFO baidu_netdisk_rust::persistence::manager: 持久化管理器已创建，WAL 目录: ".\\wal"
+2026-03-22 11:34:27.016  INFO baidu_netdisk_rust::persistence::manager: 后台刷写任务已启动，刷写间隔: 200ms
+2026-03-22 11:34:27.016  INFO baidu_netdisk_rust::persistence::manager: 后台清理任务已启动，保留天数: 7 天
+2026-03-22 11:34:27.016  INFO baidu_netdisk_rust::persistence::manager: 后台归档任务已启动，归档时间: 02:00
+2026-03-22 11:34:27.016  INFO baidu_netdisk_rust::server::state: 持久化管理器已启动
+2026-03-22 11:34:27.016  INFO baidu_netdisk_rust::server::state: WebSocket 管理器已创建
+2026-03-22 11:34:27.018  INFO baidu_netdisk_rust::server::state: 快照管理器已创建
+2026-03-22 11:34:27.019  INFO baidu_netdisk_rust::server::state: 内存监控器已创建
+2026-03-22 11:34:27.019  INFO baidu_netdisk_rust: Web 认证状态初始化完成 (模式: None)
+2026-03-22 11:34:27.020  INFO baidu_netdisk_rust: ✓ 找到前端资源目录: "\\\\?\\D:\\SoftwareDevelopment\\Project\\baidu_atuo_down\\BaiduPCS-Rust-v1.11.2-windows-x86_64\\frontend"
+2026-03-22 11:34:27.020  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::auth::session: 会话加载成功: UID=1100191572925
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端,启用自动 Cookie 管理
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client: 手动添加 BDUSS/PTOKEN
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client: 初始化后的 Cookie:
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client:   已添加: BDUSS
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client:   已添加: PTOKEN
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client:   已添加: BAIDUID
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client:   已添加: csrfToken
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client:   已添加: PANPSC
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端成功, UID=1100191572925, PTOKEN=已设置
+2026-03-22 11:34:27.021  INFO baidu_netdisk_rust::server::state: 检测到已有预热 Cookie(43秒前预热),跳过预热
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::downloader::scheduler: 创建全局分片调度器: 全局线程数=10, 最大并发任务数=5
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::downloader::scheduler: 解密并发数: 8 (可用并行度: 32)
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::downloader::scheduler: 🚀 全局分片调度循环已启动
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::downloader::manager: 创建下载管理器: 下载目录="D:\\SoftwareDevelopment\\Project\\baidu_atuo_down\\BaiduPCS-Rust-v1.11.2-windows-x86_64\\downloads", 全局线程数=10, 最大同时下载数=5 (分片大小自适应)
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端,启用自动 Cookie 管理
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::netdisk::client: 手动添加 BDUSS/PTOKEN
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::netdisk::client: 初始化后的 Cookie:
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::netdisk::client:   已添加: PTOKEN
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::netdisk::client:   已添加: PANPSC
+2026-03-22 11:34:27.022  INFO baidu_netdisk_rust::netdisk::client:   已添加: csrfToken
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::netdisk::client:   已添加: BAIDUID
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::netdisk::client:   已添加: BDUSS
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端成功, UID=1100191572925, PTOKEN=已设置
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::task_slot_pool: 创建任务位池，最大槽位数: 5
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置槽位超时释放处理器
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::task_slot_pool: 启动槽位清理后台任务（托管模式），间隔: 30s
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::task_slot_pool: 已设置槽位超时释放通知处理器
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置持久化管理器
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::scheduler: 等待队列触发器已设置（0延迟启动）
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置 WebSocket 管理器
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::scheduler: 任务完成通知 channel 已设置
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置文件夹进度通知发送器
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置下载管理器，任务完成监听和进度监听器已启动
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置持久化管理器
+2026-03-22 11:34:27.023  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置 WebSocket 管理器
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::uploader::manager: 上传管理器使用调度器模式: 全局线程数=10, 最大任务数=5, 最大重试=3
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::uploader::scheduler: 创建全局上传分片调度器: 全局线程数=10, 最大并发任务数=5, 最大重试次数=3
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::uploader::scheduler: 🚀 全局上传分片调度循环已启动
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::task_slot_pool: 创建任务位池，最大槽位数: 5
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::task_slot_pool: 启动槽位清理后台任务（托管模式），间隔: 30s
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置槽位超时释放处理器
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::task_slot_pool: 已设置槽位超时释放通知处理器
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置持久化管理器
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置 WebSocket 管理器
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置备份记录管理器
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::server::state: 扫描管理器初始化完成
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::transfer::manager: 创建转存管理器
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置下载管理器
+2026-03-22 11:34:27.024  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置文件夹下载管理器
+2026-03-22 11:34:27.025  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置持久化管理器
+2026-03-22 11:34:27.025  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置 WebSocket 管理器
+2026-03-22 11:34:27.025  INFO baidu_netdisk_rust::server::state: 转存管理器初始化完成
+2026-03-22 11:34:27.025  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置 WebSocket 管理器
+2026-03-22 11:34:27.025  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置数据库路径
+2026-03-22 11:34:27.025  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置下载管理器
+2026-03-22 11:34:27.025  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置文件夹下载管理器
+2026-03-22 11:34:27.026  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:34:27.026  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条待触发的离线下载自动下载配置
+2026-03-22 11:34:27.026  INFO baidu_netdisk_rust::server::state: 离线下载监听服务初始化完成
+2026-03-22 11:34:27.026  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已启动
+2026-03-22 11:34:27.026  INFO baidu_netdisk_rust::server::state: 开始扫描可恢复的任务...
+2026-03-22 11:34:27.026  INFO baidu_netdisk_rust::persistence::recovery: 开始扫描可恢复的任务: ".\\wal"
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::persistence::recovery: 未找到可恢复的任务
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::server::state: 扫描完成: 0 个下载任务, 0 个上传任务, 0 个转存任务, 0 个已完成, 0 个无效
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::downloader::folder_manager: 没有需要恢复的文件夹任务
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::server::state: 文件夹任务恢复完成: 恢复 0 个, 跳过 0 个
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::transfer::manager: 启动时清理孤立临时目录已禁用
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 批量发送器已启动
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::server::state: WebSocket 批量发送器已启动
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::server::state: 内存监控器已启动
+2026-03-22 11:34:27.027  INFO baidu_netdisk_rust::common::memory_monitor: 内存监控器启动，采样间隔: 30s，异常阈值: 500 MB，绝对阈值: 2048 MB
+2026-03-22 11:34:27.028  INFO baidu_netdisk_rust::autobackup::manager: 未找到已保存的加密密钥
+2026-03-22 11:34:27.028  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 0 MB -> 18 MB
+2026-03-22 11:34:27.029  INFO baidu_netdisk_rust::autobackup::persistence: 备份任务数据库表初始化完成
+2026-03-22 11:34:27.029  INFO baidu_netdisk_rust::autobackup::manager: 备份任务持久化管理器已创建
+2026-03-22 11:34:27.030  INFO baidu_netdisk_rust::autobackup::scan_cache: scan_cache 表初始化完成
+2026-03-22 11:34:27.030  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复的备份任务
+2026-03-22 11:34:27.031  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:34:27.031  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置 WebSocket 管理器（Weak 引用）
+2026-03-22 11:34:27.031  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置上传管理器（Weak 引用）
+2026-03-22 11:34:27.031  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置下载管理器（Weak 引用）
+2026-03-22 11:34:27.031  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置代理配置
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置快照管理器
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置加密配置存储
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::server::state: 已将 snapshot_manager 和 encryption_config_store 注入到下载管理器
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置加密快照管理器
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::server::state: 已将 snapshot_manager 注入到上传管理器
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::manager: 更新自动备份全局触发配置
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_interval
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传间隔轮询: 每 30 分钟
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_scheduled
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传指定时间轮询: 02:00
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_download_scheduled
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::manager: 已创建下载指定时间轮询: 02:00
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询配置更新完成，当前活跃轮询数: 3
+2026-03-22 11:34:27.032  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复执行的 Queued 任务
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::uploader::scheduler: 备份上传任务统一通知 channel 已设置
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::autobackup::manager: 自动备份事件消费循环已启动（使用 TaskController 并发控制）
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置备份任务统一通知发送器
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::autobackup::manager: 已设置上传备份任务统一通知监听器
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::downloader::scheduler: 备份下载任务统一通知 channel 已设置
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置备份任务统一通知发送器
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::autobackup::manager: 已设置下载备份任务统一通知监听器
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::server::state: 自动备份管理器初始化完成
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust::autobackup::manager: 🚀 备份任务统一通知监听循环已启动
+2026-03-22 11:34:27.033  INFO baidu_netdisk_rust: 应用状态初始化完成
+2026-03-22 11:34:27.035  INFO baidu_netdisk_rust: 服务器启动在: http://127.0.0.1:18888
+2026-03-22 11:34:27.036  INFO baidu_netdisk_rust: API 基础路径: http://127.0.0.1:18888/api/v1
+2026-03-22 11:34:27.036  INFO baidu_netdisk_rust: WebSocket: ws://127.0.0.1:18888/api/v1/ws
+2026-03-22 11:34:27.036  INFO baidu_netdisk_rust: 健康检查: http://127.0.0.1:18888/health
+2026-03-22 11:34:27.036  INFO baidu_netdisk_rust: 前端页面: http://127.0.0.1:18888/
+2026-03-22 11:34:57.038  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 18 MB -> 20 MB
+2026-03-22 11:35:27.052  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 20 MB -> 20 MB

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<!-- saved from url=(0114)file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1-%2DShowDoc.html -->
+<html data-theme="light" lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width,viewport-fit=cover, initial-scale=1.0">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="edge">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Cache" content="no-cache">
+    <link rel="apple-touch-icon" href="https://showdoc-server.cdn.dfyun.com.cn/logo/w_64.png">
+    <link rel="apple-touch-icon-precomposed" href="https://showdoc-server.cdn.dfyun.com.cn/logo/w_64.png">
+    <link rel="icon" href="https://showdoc-server.cdn.dfyun.com.cn/favicon.ico">
+    <title>showdoc推送服务--ShowDoc</title>
+    <meta name="keywords" content="在线API文档 技术文档 数据字典 在线手册">
+    <meta name="description" content="一个非常适合IT团队的在线API文档、技术文档工具。你可以使用Showdoc来编写在线API文档、技术文档、数据字典、在线手册">
+    <script charset="utf-8" src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/UrlChangeTracker.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/hm.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/server-cdn-status.js.%E4%B8%8B%E8%BD%BD"></script>
+    <script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/cdn-status.js.%E4%B8%8B%E8%BD%BD"></script>
+    <script type="text/javascript">
+      // ========================================
+      // 环境检测（优先执行）
+      // ========================================
+      var host = window.location.host
+      var port = window.location.port
+      
+      // 开发环境：Vite dev server（端口 8081）
+      var isDevEnv = (host.indexOf('localhost') > -1 || host.indexOf('127.0.0.1') > -1) && port === '8081'
+      
+      // 测试环境：构建后的代码 + 测试域名（不使用 CDN）
+      var isTestEnv = !isDevEnv && (
+        host.indexOf('wu.com') > -1 ||
+        host.indexOf('gaoyixia.com') > -1 ||
+        host.indexOf('test.showdoc') > -1 ||
+        host.indexOf('local.showdoc') > -1 ||
+        host.indexOf('sd.gaoyixia.com') > -1 ||
+        host.indexOf('127.0.0.1') > -1 ||
+        host.indexOf('localhost') > -1
+      )
+
+      // ========================================
+      // 全局配置
+      // ========================================
+      if (isDevEnv) {
+        // 开发环境
+        window.DocConfig = {
+          server: '/server/index.php?s=',
+          originalServer: '/server/index.php?s=',
+          lang: 'zh-cn',
+          staticPath: '/'
+        }
+      } else if (isTestEnv) {
+        // 测试环境：使用本地资源（根目录）
+        window.DocConfig = {
+          server: '/server/index.php?s=',
+          originalServer: '/server/index.php?s=',
+          lang: 'zh-cn',
+          staticPath: '/'
+        }
+      } else {
+        // 生产环境（默认使用 CDN）
+        window.DocConfig = {
+          server: 'https://showdoc-server.cdn.dfyun.com.cn/server/index.php?s=',
+          originalServer: '/server/index.php?s=',
+          lang: 'zh-cn',
+          staticPath: 'https://showdoc.cdn.dfyun.com.cn/'
+        }
+        
+        // 生产环境 CDN 容灾
+        // Server CDN 容灾
+        if (typeof window.SHOWDOC_SERVER_CDN_STASTUS == 'undefined') {
+          window.DocConfig.server = '/server/index.php?s='
+        }
+        // 静态资源 CDN 容灾
+        if (typeof window.SHOWDOC_CDN_STASTUS == 'undefined') {
+          window.DocConfig.staticPath = '/'
+        }
+      }
+    </script>
+    <script type="module" crossorigin="" src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/index-cbc58dbc.js.%E4%B8%8B%E8%BD%BD"></script>
+    <link rel="modulepreload" crossorigin="" href="https://showdoc.cdn.dfyun.com.cn/assets/vendor-775275a9.js">
+    <link rel="modulepreload" crossorigin="" href="https://showdoc.cdn.dfyun.com.cn/assets/vendor-vue-dc600416.js">
+    <link rel="modulepreload" crossorigin="" href="https://showdoc.cdn.dfyun.com.cn/assets/components-c8f2675d.js">
+    <link rel="modulepreload" crossorigin="" href="https://showdoc.cdn.dfyun.com.cn/assets/core-8847610b.js">
+    <link rel="modulepreload" crossorigin="" href="https://showdoc.cdn.dfyun.com.cn/assets/assets-7d25f5ec.js">
+    <link rel="stylesheet" href="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/vendor-49dc2278.css">
+    <link rel="stylesheet" href="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/vendor-vue-e0182f4b.css">
+    <link rel="stylesheet" href="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/components-50f3fd23.css">
+    <link rel="stylesheet" href="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/assets-c462eb69.css">
+    <link rel="stylesheet" href="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/index-726c1082.css">
+  <link rel="modulepreload" as="script" crossorigin="" href="https://showdoc.cdn.dfyun.com.cn/assets/views-7513f0ce.js"><link rel="stylesheet" href="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/views-b3f354f1.css"><style data-id="immersive-translate-input-injected-css">.immersive-translate-input {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 2147483647;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.immersive-translate-attach-loading::after {
+  content: " ";
+
+  --loading-color: #f78fb6;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+  margin: 12px auto;
+  position: relative;
+  color: white;
+  left: -100px;
+  box-sizing: border-box;
+  animation: immersiveTranslateShadowRolling 1.5s linear infinite;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-2000%, -50%);
+  z-index: 100;
+}
+
+.immersive-translate-loading-spinner {
+  vertical-align: middle !important;
+  width: 10px !important;
+  height: 10px !important;
+  display: inline-block !important;
+  margin: 0 4px !important;
+  border: 2px rgba(221, 244, 255, 0.6) solid !important;
+  border-top: 2px rgba(0, 0, 0, 0.375) solid !important;
+  border-left: 2px rgba(0, 0, 0, 0.375) solid !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  -webkit-animation: immersive-translate-loading-animation 0.6s infinite linear !important;
+  animation: immersive-translate-loading-animation 0.6s infinite linear !important;
+}
+
+@-webkit-keyframes immersive-translate-loading-animation {
+  from {
+    -webkit-transform: rotate(0deg);
+  }
+
+  to {
+    -webkit-transform: rotate(359deg);
+  }
+}
+
+@keyframes immersive-translate-loading-animation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+.immersive-translate-input-loading {
+  --loading-color: #f78fb6;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+  margin: 12px auto;
+  position: relative;
+  color: white;
+  left: -100px;
+  box-sizing: border-box;
+  animation: immersiveTranslateShadowRolling 1.5s linear infinite;
+}
+
+@keyframes immersiveTranslateShadowRolling {
+  0% {
+    box-shadow: 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  12% {
+    box-shadow: 100px 0 var(--loading-color), 0px 0 rgba(255, 255, 255, 0),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  25% {
+    box-shadow: 110px 0 var(--loading-color), 100px 0 var(--loading-color),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  36% {
+    box-shadow: 120px 0 var(--loading-color), 110px 0 var(--loading-color),
+      100px 0 var(--loading-color), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  50% {
+    box-shadow: 130px 0 var(--loading-color), 120px 0 var(--loading-color),
+      110px 0 var(--loading-color), 100px 0 var(--loading-color);
+  }
+
+  62% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 130px 0 var(--loading-color),
+      120px 0 var(--loading-color), 110px 0 var(--loading-color);
+  }
+
+  75% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      130px 0 var(--loading-color), 120px 0 var(--loading-color);
+  }
+
+  87% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      200px 0 rgba(255, 255, 255, 0), 130px 0 var(--loading-color);
+  }
+
+  100% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.immersive-translate-modal {
+  position: fixed;
+  z-index: 2147483647;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0, 0, 0);
+  background-color: rgba(0, 0, 0, 0.4);
+  font-size: 15px;
+}
+
+.immersive-translate-modal-content {
+  background-color: #fefefe;
+  margin: 10% auto;
+  padding: 40px 24px 24px;
+  border-radius: 12px;
+  width: 350px;
+  font-family: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",
+    "Cantarell", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  position: relative;
+}
+
+@media screen and (max-width: 768px) {
+  .immersive-translate-modal-content {
+    margin: 25% auto !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .immersive-translate-modal-content {
+    width: 80vw !important;
+    margin: 20vh auto !important;
+    padding: 20px 12px 12px !important;
+  }
+
+  .immersive-translate-modal-title {
+    font-size: 14px !important;
+  }
+
+  .immersive-translate-modal-body {
+    font-size: 13px !important;
+    max-height: 60vh !important;
+  }
+
+  .immersive-translate-btn {
+    font-size: 13px !important;
+    padding: 8px 16px !important;
+    margin: 0 4px !important;
+  }
+
+  .immersive-translate-modal-footer {
+    gap: 6px !important;
+    margin-top: 16px !important;
+  }
+}
+
+.immersive-translate-modal .immersive-translate-modal-content-in-input {
+  max-width: 500px;
+}
+.immersive-translate-modal-content-in-input .immersive-translate-modal-body {
+  text-align: left;
+  max-height: unset;
+}
+
+.immersive-translate-modal-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.immersive-translate-modal-body {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin-top: 24px;
+}
+
+@media screen and (max-width: 768px) {
+  .immersive-translate-modal-body {
+    max-height: 250px;
+    overflow-y: auto;
+  }
+}
+
+.immersive-translate-close {
+  color: #666666;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.immersive-translate-close:hover,
+.immersive-translate-close:focus {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.immersive-translate-modal-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.immersive-translate-btn {
+  width: fit-content;
+  color: #fff;
+  background-color: #ea4c89;
+  border: none;
+  font-size: 14px;
+  margin: 0 8px;
+  padding: 9px 30px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.immersive-translate-btn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.immersive-translate-btn:hover {
+  background-color: #f082ac;
+}
+.immersive-translate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.immersive-translate-btn:disabled:hover {
+  background-color: #ea4c89;
+}
+
+.immersive-translate-link-btn {
+  background-color: transparent;
+  color: #ea4c89;
+  border: none;
+  cursor: pointer;
+  height: 30px;
+  line-height: 30px;
+}
+
+.immersive-translate-cancel-btn {
+  /* gray color */
+  background-color: rgb(89, 107, 120);
+}
+
+.immersive-translate-cancel-btn:hover {
+  background-color: hsl(205, 20%, 32%);
+}
+
+.immersive-translate-action-btn {
+  background-color: transparent;
+  color: #ea4c89;
+  border: 1px solid #ea4c89;
+}
+
+.immersive-translate-btn svg {
+  margin-right: 5px;
+}
+
+.immersive-translate-link {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  text-decoration: none;
+  color: #ea4c89;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.immersive-translate-primary-link {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  text-decoration: none;
+  color: #ea4c89;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.immersive-translate-modal input[type="radio"] {
+  margin: 0 6px;
+  cursor: pointer;
+}
+
+.immersive-translate-modal label {
+  cursor: pointer;
+}
+
+.immersive-translate-close-action {
+  position: absolute;
+  top: 2px;
+  right: 0px;
+  cursor: pointer;
+}
+
+.imt-image-status {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 16px !important;
+}
+.imt-image-status img,
+.imt-image-status svg,
+.imt-img-loading {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 0 8px 0 !important;
+  min-height: 28px !important;
+  min-width: 28px !important;
+  position: relative !important;
+}
+.imt-img-loading {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAtFBMVEUAAAD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////oK74hAAAAPHRSTlMABBMIDyQXHwyBfFdDMSw+OjXCb+5RG51IvV/k0rOqlGRM6KKMhdvNyZBz9MaupmxpWyj437iYd/yJVNZeuUC7AAACt0lEQVRIx53T2XKiUBCA4QYOiyCbiAsuuGBcYtxiYtT3f6/pbqoYHVFO5r+iivpo6DpAWYpqeoFfr9f90DsYAuRSWkFnPO50OgR9PwiCUFcl2GEcx+N/YBh6pvKaefHlUgZd1zVe0NbYcQjGBfzrPE8Xz8aF+71D8gG6DHFPpc4a7xFiCDuhaWgKgGIJQ3d5IMGDrpS4S5KgpIm+en9f6PlAhKby4JwEIxlYJV9h5k5nee9GoxHJ2IDSNB0dwdad1NAxDJ/uXDHYmebdk4PdbkS58CIVHdYSUHTYYRWOJblWSyu2lmy3KNFVJNBhxcuGW4YBVCbYGRZwIooipHsNqjM4FbgOQqQqSKQQU9V8xmi1QlgHqQQ6DDBvRUVCDirs+EzGDGOQTCATgtYTnbCVLgsVgRE0T1QE0qHCFAht2z6dLvJQs3Lo2FQoDxWNUiBhaP4eRgwNkI+dAjVOA/kUrIDwf3CG8NfNOE0eiFotSuo+rBiq8tD9oY4Qzc6YJw99hl1wzpQvD7ef2M8QgnOGJfJw+EltQc+oX2yn907QB22WZcvlUpd143dqQu+8pCJZuGE4xCuPXJqqcs5sNpsI93Rmzym1k4Npk+oD1SH3/a3LOK/JpUBpWfqNySxWzCfNCUITuDG5dtuphrUJ1myeIE9bIsPiKrfqTai5WZxbhtNphYx6GEIHihyGFTI69lje/rxajdh0s0msZ0zYxyPLhYCb1CyHm9Qsd2H37Y3lugVwL9kNh8Ot8cha6fUNQ8nuXi5z9/ExsAO4zQrb/ev1yrCB7lGyQzgYDGuxq1toDN/JGvN+HyWNHKB7zEoK+PX11e12G431erGYzwmytAWU56fkMHY5JJnDRR2eZji3AwtIcrEV8Cojat/BdQ7XOwGV1e1hDjGGjXbdArm8uJZtCH5MbcctVX8A1WpqumJHwckAAAAASUVORK5CYII=");
+  background-size: 28px 28px;
+  animation: image-loading-rotate 1s linear infinite !important;
+}
+
+.imt-image-status span {
+  color: var(--bg-2, #fff) !important;
+  font-size: 14px !important;
+  line-height: 14px !important;
+  font-weight: 500 !important;
+  font-family: "PingFang SC", Arial, sans-serif !important;
+}
+
+.imt-primary-button {
+  display: flex;
+  padding: 12px 80px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: #ea4c89;
+  color: #fff;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  border: none;
+  cursor: pointer;
+}
+
+.imt-retry-text {
+  color: #999;
+  text-align: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21px;
+  cursor: pointer;
+}
+
+.imt-action-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.imt-modal-content-text {
+  text-align: left;
+  color: #333;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+@keyframes image-loading-rotate {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.imt-linear-gradient-text {
+  background: linear-gradient(90deg, #00a6ff 0%, #c369ff 52.4%, #ff4590 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.imt-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imt-linear-black-btn {
+  border-radius: 50px;
+  background: linear-gradient(66deg, #222 19%, #696969 94.25%);
+  height: 48px;
+  width: 100%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  justify-content: center;
+}
+</style><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/jquery.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/raphael.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/jquery.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/raphael.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/d3@5.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/flowchart.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/d3@5.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/flowchart.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/xss.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/marked.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/underscore.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/sequence-diagram.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/jquery.flowchart.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/jquery.mark.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/plantuml.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/view.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/transform.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/xss.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/marked.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/underscore.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/sequence-diagram.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/jquery.flowchart.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/jquery.mark.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/plantuml.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/view.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/transform.min.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/editormd.js.%E4%B8%8B%E8%BD%BD"></script><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/editormd.js.%E4%B8%8B%E8%BD%BD"></script><link type="text/css" rel="stylesheet" href="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/katex.min.css"><script src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/highlight.min.js.%E4%B8%8B%E8%BD%BD"></script><script id="https:-showdoc-cdn-dfyun-com-cn-editor-md-katex-katex-min" type="text/javascript" src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/katex.min.js.%E4%B8%8B%E8%BD%BD"></script></head>
+
+  <body class="grey-bg">
+    <div class="index-item-block">
+      <div>INDEX_HTML</div>
+      <div>ITEM_HTML</div>
+    </div>
+    <div id="app" data-v-app=""><div id="app-container" data-theme="light"><div data-v-48a0d98b="" class="item-show-container"><!----><div data-v-e9aaf219="" data-v-48a0d98b="" class="show-single-page-item mobile-view"><div data-v-e9aaf219="" class="pos"></div><!----><div data-v-e9aaf219="" class="mobile-header"><div data-v-e9aaf219="" class="header-wrap"><div data-v-e9aaf219="" class="logo"><div data-v-e9aaf219="" class="logo-content"><img data-v-e9aaf219="" class="logo-img" src="file:///D:/SoftwareDevelopment/Project/baidu_atuo_down/showdoc%E6%8E%A8%E9%80%81%E6%9C%8D%E5%8A%A1--ShowDoc_files/Logo-6e0e23a1.svg" alt="logo"><span data-v-e9aaf219="" class="font-bold">showdoc推送服务</span></div></div><div data-v-e9aaf219="" class="back-btn"><i data-v-e9aaf219="" class="far fa-arrow-left"></i> 返回</div></div></div><div data-v-e9aaf219="" class="content-container mobile-content"><div data-v-e9aaf219="" class="page-wrapper"><div data-v-e9aaf219="" class="page-title-box"><h2 data-v-e9aaf219="" id="doc-title" class="page-title">showdoc推送服务</h2><div data-v-e9aaf219="" class="title-actions"><!----><!----></div></div><!----><div data-v-e9aaf219="" id="page_md_content" class="page_content_main"><div data-v-18a0855e="" data-v-e9aaf219="" class="editormd-editor-adapter showdoc"><div data-v-18a0855e="" class="editor-wrapper"><div data-v-3aba8110="" data-v-18a0855e="" id="editor-md-6msnpz9jn" class="main-editor markdown-body editormd-html-preview"><h3 id="h3-u4ECBu7ECD"><a name="介绍" class="reference-link"></a><span class="header-link octicon octicon-link"></span>介绍</h3><p><a href="https://push.showdoc.com.cn/" title="showdoc推送服务">showdoc推送服务</a>  是 <a href="https://www.showdoc.com.cn/" title="showdoc">showdoc</a> 旗下的一个独立工具，可以从服务器推送消息到手机。编写简单的几行代码，可以实时推送消息到微信，可用于服务器告警、程序监控通知、打印程序日志、向手机同步消息等场景。</p>
+<p>本工具优势：使用简单、开箱可用、长期维护、持续免费、编程可玩、不限制消息数量、不限制请求数</p>
+<h3 id="h3-u5FEBu901Fu4F53u9A8C"><a name="快速体验" class="reference-link"></a><span class="header-link octicon octicon-link"></span>快速体验</h3><p>打开推送服务的首页 <a href="https://push.showdoc.com.cn/">https://push.showdoc.com.cn</a> (最好在电脑端访问。移动端访问不够友好) ,切换到右上角的“推送”导航菜单，可以看到你的专属推送地址。只要在服务器程序中调用此地址，传递消息参数，手机微信便可以收到消息。</p>
+<h3 id="h3-u5F00u542Fu516Cu4F17u53F7u63A8u9001u7684u7CFBu7EDFu5F39u7A97u548Cu672Au8BFBu6570u63D0u9192"><a name="开启公众号推送的系统弹窗和未读数提醒" class="reference-link"></a><span class="header-link octicon octicon-link"></span>开启公众号推送的系统弹窗和未读数提醒</h3><p>现在微信公众号推送消息已经得不到系统未读消息弹窗提醒。如果你想及时收到提醒，可开启之： <a href="https://www.showdoc.com.cn/p/ba3f342eaff63072eb1976a5e18443c8">https://www.showdoc.com.cn/p/ba3f342eaff63072eb1976a5e18443c8</a></p>
+<h3 id="h3-u63A5u53E3u8BF7u6C42u8BF4u660E"><a name="接口请求说明" class="reference-link"></a><span class="header-link octicon octicon-link"></span>接口请求说明</h3><h5 id="h5--url"><a name="请求URL" class="reference-link"></a><span class="header-link octicon octicon-link"></span>请求URL</h5><p> <code>[你的专属推送地址]</code></p>
+<h5 id="h5-u8BF7u6C42u65B9u5F0F"><a name="请求方式" class="reference-link"></a><span class="header-link octicon octicon-link"></span>请求方式</h5><p>  GET或者POST </p>
+<h5 id="h5-u53C2u6570"><a name="参数" class="reference-link"></a><span class="header-link octicon octicon-link"></span>参数</h5><div style="width: 100%; overflow-x: auto;"><table>
+<thead>
+<tr>
+<th style="text-align: left; width: 210px;">参数名</th>
+<th style="text-align: left; width: 210px;">必选</th>
+<th style="text-align: left; width: 210px;">类型</th>
+<th style="width: 210px;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: var(--editormd-table-row-bg);">
+<td style="text-align:left;">title</td>
+<td style="text-align:left;">是</td>
+<td style="text-align:left;">string</td>
+<td>推送的消息标题</td>
+</tr>
+<tr style="background-color: var(--editormd-table-row-bg);">
+<td style="text-align:left;">content</td>
+<td style="text-align:left;">是</td>
+<td style="text-align:left;">string</td>
+<td>推送的消息内容。支持文本、markdown和html</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="h5-u6210u529Fu8FD4u56DEu793Au4F8B"><a name="成功返回示例" class="reference-link"></a><span class="header-link octicon octicon-link"></span>成功返回示例</h5><pre><span class="code-copy-btn">复制</span><code class="hljs json"> {
+   <span class="hljs-attr">"error_code"</span>: <span class="hljs-number">0</span>,
+   <span class="hljs-attr">"error_message"</span>: <span class="hljs-string">"ok"</span>
+ }
+</code></pre><h5 id="h5-u5931u8D25u8FD4u56DEu793Au4F8B"><a name="失败返回示例" class="reference-link"></a><span class="header-link octicon octicon-link"></span>失败返回示例</h5><pre><span class="code-copy-btn">复制</span><code class="hljs json"> {
+   <span class="hljs-attr">"error_code"</span>: <span class="hljs-number">10103</span>,
+   <span class="hljs-attr">"error_message"</span>: <span class="hljs-string">"url或token不正确"</span>
+ }
+</code></pre><h5 id="h5-u8FD4u56DEu53C2u6570u8BF4u660E"><a name="返回参数说明" class="reference-link"></a><span class="header-link octicon octicon-link"></span>返回参数说明</h5><div style="width: 100%; overflow-x: auto;"><table>
+<thead>
+<tr>
+<th style="text-align: left; width: 281px;">参数名</th>
+<th style="text-align: left; width: 281px;">类型</th>
+<th style="width: 281px;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: var(--editormd-table-row-bg);">
+<td style="text-align:left;">error_code</td>
+<td style="text-align:left;">int</td>
+<td>错误码。为0时表示没有发生错误（即接口请求成功）。非0的时候表示有错误码</td>
+</tr>
+<tr style="background-color: var(--editormd-table-row-bg);">
+<td style="text-align:left;">error_message</td>
+<td style="text-align:left;">string</td>
+<td>错误信息</td>
+</tr>
+</tbody>
+</table></div>
+</div></div></div></div><!----></div></div><!----><div data-v-16ea6f08="" data-v-e9aaf219="" class="common-top" style="right: 20px; bottom: 20px; display: none;"><i data-v-16ea6f08="" class="fas fa-arrow-up"></i></div><!----></div><!----><!----><!----><!----></div></div></div>
+
+    <!-- CDN 容灾脚本 -->
+    <script>
+      // CDN 容灾：如果 CDN 不可用，替换所有资源为本地路径
+      if (typeof window.SHOWDOC_CDN_STASTUS == 'undefined') {
+        // 把全局变量中的静态资源路径改为本地
+        window.DocConfig.staticPath = '/'
+        changeCDNToRoot()
+        setTimeout(() => {
+          changeCDNToRoot()
+        }, 500)
+      }
+
+      // 修改资源路径从 CDN 到本地，并重新加载
+      function changeCDNToRoot() {
+        const loadScript = src => {
+          return new Promise((resolve, reject) => {
+            const scriptTag = document.createElement('script')
+            scriptTag.src = src
+            scriptTag.type = 'module'
+            scriptTag.crossOrigin = 'anonymous'
+            scriptTag.onload = resolve
+            scriptTag.onerror = reject
+            document.head.appendChild(scriptTag)
+          })
+        }
+
+        const loadStylesheet = href => {
+          return new Promise((resolve, reject) => {
+            const linkTag = document.createElement('link')
+            linkTag.href = href
+            linkTag.rel = 'stylesheet'
+            linkTag.onload = resolve
+            linkTag.onerror = reject
+            document.head.appendChild(linkTag)
+          })
+        }
+
+        const updateLinkTags = async () => {
+          // 转换为数组，避免 HTMLCollection live 更新问题
+          const links = Array.from(document.getElementsByTagName('link'))
+          
+          for (const linkTag of links) {
+            const href = linkTag.getAttribute('href')
+
+            if (href && href.includes('dfyun')) {
+              const newHref = href.replace('https://showdoc.cdn.dfyun.com.cn/', '/')
+              await loadStylesheet(newHref)
+              
+              // 检查 parentNode 是否存在
+              if (linkTag.parentNode) {
+                linkTag.parentNode.removeChild(linkTag)
+              }
+            }
+          }
+        }
+
+        const updateScriptTags = async () => {
+          // 转换为数组，避免 HTMLCollection live 更新问题
+          const scripts = Array.from(document.getElementsByTagName('script'))
+          
+          for (const scriptTag of scripts) {
+            const src = scriptTag.getAttribute('src')
+
+            if (src && src.includes('dfyun') && !src.includes('showdoc-server')) {
+              const newSrc = src.replace('https://showdoc.cdn.dfyun.com.cn/', '/')
+              await loadScript(newSrc)
+              
+              // 检查 parentNode 是否存在
+              if (scriptTag.parentNode) {
+                scriptTag.parentNode.removeChild(scriptTag)
+              }
+            }
+          }
+        }
+
+        const updateImgTags = () => {
+          const imgs = Array.from(document.getElementsByTagName('img'))
+          
+          for (const imgTag of imgs) {
+            let src = imgTag.getAttribute('src')
+
+            if (src && src.includes('dfyun')) {
+              src = src.replace('https://showdoc.cdn.dfyun.com.cn/', '/')
+              imgTag.setAttribute('src', src)
+            }
+          }
+        }
+
+        updateLinkTags()
+          .then(() => {
+            return updateScriptTags()
+          })
+          .then(() => {
+            console.log('[CDN] 已切换到本地资源')
+            updateImgTags()
+          })
+          .catch(error => {
+            console.error('[CDN] 切换失败:', error)
+          })
+      }
+    </script>
+
+
+    <!-- 防止被镜像站 -->
+    <script language="JavaScript">
+      var host = window.location.host
+      if (
+        host.indexOf('localhost') === -1 &&
+        host.indexOf('wu') === -1 &&
+        host.indexOf('showdoc') === -1 &&
+        host.indexOf('star7th.com') === -1 &&
+        host.indexOf('192.168.') === -1 &&
+        host.indexOf('gaoyixia.com') === -1 &&
+        host.indexOf('dongjingyu.cn') === -1 &&
+        host.indexOf('127.0.0.1') === -1
+      ) {
+        var href = window.location.href
+        var j = href.replace(new RegExp(host, 'g'), 'www.showdoc.com.cn')
+        window.location.href = j
+      }
+    </script></body></html>

@@ -1,0 +1,19 @@
+{
+  "id": "a69eac34-3aba-4da7-bd29-cf8fbc069cf4",
+  "name": "50w粉",
+  "remote_root": "/通知测试/50w粉",
+  "local_root": "D:\\Downloads\\notify_test\\50w粉",
+  "status": "completed",
+  "total_files": 3,
+  "total_size": 492711944,
+  "created_count": 3,
+  "completed_count": 3,
+  "downloaded_size": 490777538,
+  "scan_completed": true,
+  "scan_progress": "/通知测试/50w粉",
+  "pending_files": [],
+  "created_at": 1774151773,
+  "started_at": 1774151773,
+  "completed_at": 1774151797,
+  "transfer_task_id": "7735fb9f-3abb-46c4-94b6-3ac44cf90ec5"
+}

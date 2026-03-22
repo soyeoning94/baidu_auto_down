@@ -1,0 +1,279 @@
+2026-03-22 11:33:43.182  INFO baidu_netdisk_rust::logging: 日志系统初始化完成: 目录="logs", 保留天数=7, 级别=info, 单文件最大=50.0MB
+2026-03-22 11:33:43.183  INFO baidu_netdisk_rust: Baidu Netdisk Rust v1.3.0 启动中...
+2026-03-22 11:33:43.183  INFO baidu_netdisk_rust::config: 配置文件加载成功: config/app.toml
+2026-03-22 11:33:43.186  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:33:43.186  INFO baidu_netdisk_rust::persistence::manager: 历史数据库初始化成功: ".\\config/baidu-pcs.db"
+2026-03-22 11:33:43.186  INFO baidu_netdisk_rust::persistence::manager: 持久化管理器已创建，WAL 目录: ".\\wal"
+2026-03-22 11:33:43.189  INFO baidu_netdisk_rust::persistence::history_db: 批量添加 2 个任务到历史数据库
+2026-03-22 11:33:43.189  INFO baidu_netdisk_rust::persistence::manager: 启动时归档了 2 个已完成任务到数据库
+2026-03-22 11:33:43.191  INFO baidu_netdisk_rust::persistence::manager: 后台刷写任务已启动，刷写间隔: 200ms
+2026-03-22 11:33:43.191  INFO baidu_netdisk_rust::persistence::manager: 后台清理任务已启动，保留天数: 7 天
+2026-03-22 11:33:43.191  INFO baidu_netdisk_rust::persistence::manager: 后台归档任务已启动，归档时间: 02:00
+2026-03-22 11:33:43.191  INFO baidu_netdisk_rust::server::state: 持久化管理器已启动
+2026-03-22 11:33:43.192  INFO baidu_netdisk_rust::server::state: WebSocket 管理器已创建
+2026-03-22 11:33:43.194  INFO baidu_netdisk_rust::server::state: 快照管理器已创建
+2026-03-22 11:33:43.195  INFO baidu_netdisk_rust::server::state: 内存监控器已创建
+2026-03-22 11:33:43.195  INFO baidu_netdisk_rust: Web 认证状态初始化完成 (模式: None)
+2026-03-22 11:33:43.196  INFO baidu_netdisk_rust: ✓ 找到前端资源目录: "\\\\?\\D:\\SoftwareDevelopment\\Project\\baidu_atuo_down\\BaiduPCS-Rust-v1.11.2-windows-x86_64\\frontend"
+2026-03-22 11:33:43.197  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-03-22 11:33:43.197  INFO baidu_netdisk_rust::auth::session: 会话加载成功: UID=1100191572925
+2026-03-22 11:33:43.197  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端,启用自动 Cookie 管理
+2026-03-22 11:33:43.197  INFO baidu_netdisk_rust::netdisk::client: 手动添加 BDUSS/PTOKEN
+2026-03-22 11:33:43.197  INFO baidu_netdisk_rust::netdisk::client: 初始化后的 Cookie:
+2026-03-22 11:33:43.198  INFO baidu_netdisk_rust::netdisk::client:   已添加: BDUSS
+2026-03-22 11:33:43.198  INFO baidu_netdisk_rust::netdisk::client:   已添加: PTOKEN
+2026-03-22 11:33:43.198  INFO baidu_netdisk_rust::netdisk::client:   已添加: BAIDUID
+2026-03-22 11:33:43.198  INFO baidu_netdisk_rust::netdisk::client:   已添加: PANPSC
+2026-03-22 11:33:43.198  INFO baidu_netdisk_rust::netdisk::client:   已添加: csrfToken
+2026-03-22 11:33:43.198  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端成功, UID=1100191572925, PTOKEN=已设置
+2026-03-22 11:33:43.198  INFO baidu_netdisk_rust::server::state: 预热数据缺少时间戳,重新预热...
+2026-03-22 11:33:43.198  INFO baidu_netdisk_rust::netdisk::client: 验证 BDUSS 是否有效...
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client: BDUSS 有效，用户: 思弦66, UID: 1100191572925
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client: ======== 开始 Web 预热，准备获取 PAN/PCS 所需 Cookie ========
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client: 步骤 1/4：访问 /disk/home
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [步骤 1/4 前 Cookie 状态]:
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:43.758  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:43.759  INFO baidu_netdisk_rust::netdisk::client:   总共 5 个 Cookie
+2026-03-22 11:33:43.759  INFO baidu_netdisk_rust::netdisk::client: 步骤 1/4 (/disk/home): 请求头快照 -> UA=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36, Referer=<missing>, Cookie=<missing>...
+2026-03-22 11:33:44.483  INFO baidu_netdisk_rust::netdisk::client: 步骤 1/4 (/disk/home): status=200 OK, final_url=https://pan.baidu.com/disk/main?from=homeFlow
+2026-03-22 11:33:44.483  INFO baidu_netdisk_rust::netdisk::client: 步骤 1/4 (/disk/home): Set-Cookie[1] PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g0m9cvVcS2d9ns3O5C... (domain=pan.baidu.com, path=/, expires=Max-Age=86400)
+2026-03-22 11:33:44.483  INFO baidu_netdisk_rust::netdisk::client: 步骤 1/4 (/disk/home): 提取到 PANPSC Cookie 值 (长度=341): 16281537967733351310...
+2026-03-22 11:33:44.483  INFO baidu_netdisk_rust::netdisk::client: 步骤 1/4 (/disk/home): 本次收到 1 个 Cookie
+2026-03-22 11:33:44.489  INFO baidu_netdisk_rust::netdisk::client: 步骤 1/4 (/disk/home): 响应体长度: 28450 字节
+2026-03-22 11:33:44.489  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [步骤 1/4 后 Cookie 状态]:
+2026-03-22 11:33:44.489  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:44.489  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:44.489  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:44.489  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:44.489  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e989f8e4aa0a9...
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client:   总共 7 个 Cookie
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client: 步骤 2/4：访问 /api/loginStatus
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [步骤 2/4 前 Cookie 状态]:
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:44.490  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:44.491  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:44.491  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e989f8e4aa0a9...
+2026-03-22 11:33:44.491  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:33:44.491  INFO baidu_netdisk_rust::netdisk::client:   总共 7 个 Cookie
+2026-03-22 11:33:44.584  INFO baidu_netdisk_rust::netdisk::client: 步骤 2/4 (/api/loginStatus): status=200 OK, final_url=https://pan.baidu.com/api/loginStatus?clienttype=0&app_id=250528&web=1
+2026-03-22 11:33:44.584  INFO baidu_netdisk_rust::netdisk::client: 步骤 2/4 (/api/loginStatus): Set-Cookie[1] PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g0m9cvVcS2d9ns3O5C... (domain=pan.baidu.com, path=/, expires=Max-Age=86400)
+2026-03-22 11:33:44.584  INFO baidu_netdisk_rust::netdisk::client: 步骤 2/4 (/api/loginStatus): 提取到 PANPSC Cookie 值 (长度=341): 16281537967733351310...
+2026-03-22 11:33:44.584  INFO baidu_netdisk_rust::netdisk::client: 步骤 2/4 (/api/loginStatus): 本次收到 1 个 Cookie
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client: 步骤 2/4 (/api/loginStatus): 响应体长度: 397 字节
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client: 步骤 2/4 (/api/loginStatus): 完整响应内容: {"errno":0,"login_info":{"bdstoken":"d27064cc8de29a3aa5f5d03bd0eec2cb","photo_url":"https://himg.bdimg.com/sys/portrait/item/public.1.bfd36158.2nhes8P0owlU-0-Bkz0AkQ.jpg","sec_mobile":true,"svip10_id":"","uk":1100191572925,"uk_str":"1100191572925","username":"思弦66","vip_identity":"21","vip_level":4,"vip_point":12960,"vip_type":"21"},"newno":"","request_id":2828822132689261459,"show_msg":""}
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client: 步骤 2/4: loginStatus 返回 bdstoken = d27064cc8de29a3aa5f5d03bd0eec2cb
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [步骤 2/4 后 Cookie 状态]:
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:44.585  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e989f8e4aa0a9...
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   总共 7 个 Cookie
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client: 步骤 3/4：访问 /api/gettemplatevariable
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [步骤 3/4 前 Cookie 状态]:
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e989f8e4aa0a9...
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:33:44.586  INFO baidu_netdisk_rust::netdisk::client:   总共 7 个 Cookie
+2026-03-22 11:33:44.680  INFO baidu_netdisk_rust::netdisk::client: 步骤 3/4 (/api/gettemplatevariable): status=200 OK, final_url=https://pan.baidu.com/api/gettemplatevariable?clienttype=0&app_id=250528&web=1&fields=[%22bdstoken%22]
+2026-03-22 11:33:44.680  INFO baidu_netdisk_rust::netdisk::client: 步骤 3/4 (/api/gettemplatevariable): Set-Cookie[1] PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g0m9cvVcS2d9ns3O5C... (domain=pan.baidu.com, path=/, expires=Max-Age=86400)
+2026-03-22 11:33:44.680  INFO baidu_netdisk_rust::netdisk::client: 步骤 3/4 (/api/gettemplatevariable): 提取到 PANPSC Cookie 值 (长度=341): 16281537967733351310...
+2026-03-22 11:33:44.680  INFO baidu_netdisk_rust::netdisk::client: 步骤 3/4 (/api/gettemplatevariable): 本次收到 1 个 Cookie
+2026-03-22 11:33:44.680  INFO baidu_netdisk_rust::netdisk::client: 步骤 3/4 (/api/gettemplatevariable): 响应体长度: 102 字节
+2026-03-22 11:33:44.680  INFO baidu_netdisk_rust::netdisk::client: 步骤 3/4: 成功获取 bdstoken = d27064cc8de29a3aa5f5d03bd0eec2cb
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [步骤 3/4 后 Cookie 状态]:
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e989f8e4aa0a9...
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   总共 7 个 Cookie
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client: 步骤 4/4：访问 /pcloud/user/getinfo
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [步骤 4/4 前 Cookie 状态]:
+2026-03-22 11:33:44.681  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:44.682  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:44.682  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:44.682  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:44.682  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:44.682  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e989f8e4aa0a9...
+2026-03-22 11:33:44.682  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:33:44.682  INFO baidu_netdisk_rust::netdisk::client:   总共 7 个 Cookie
+2026-03-22 11:33:44.793  INFO baidu_netdisk_rust::netdisk::client: 步骤 4/4 (/pcloud/user/getinfo): status=200 OK, final_url=https://pan.baidu.com/pcloud/user/getinfo?method=userinfo&clienttype=0&app_id=250528&web=1&query_uk=1100191572925
+2026-03-22 11:33:44.793  INFO baidu_netdisk_rust::netdisk::client: 步骤 4/4 (/pcloud/user/getinfo): Set-Cookie[1] PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g0m9cvVcS2d9ns3O5C... (domain=pan.baidu.com, path=/, expires=Max-Age=86400)
+2026-03-22 11:33:44.793  INFO baidu_netdisk_rust::netdisk::client: 步骤 4/4 (/pcloud/user/getinfo): 提取到 PANPSC Cookie 值 (长度=341): 16281537967733351310...
+2026-03-22 11:33:44.793  INFO baidu_netdisk_rust::netdisk::client: 步骤 4/4 (/pcloud/user/getinfo): 本次收到 1 个 Cookie
+2026-03-22 11:33:44.793  INFO baidu_netdisk_rust::netdisk::client: 步骤 4/4 (/pcloud/user/getinfo): 响应体长度: 370 字节
+2026-03-22 11:33:44.793  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [步骤 4/4 后 Cookie 状态]:
+2026-03-22 11:33:44.793  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e989f8e4aa0a9...
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client:   总共 7 个 Cookie
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client: ======== Web 预热完成，所有 Cookie 已准备就绪！ ========
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 应包含:
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client: - BDUSS, STOKEN, PTOKEN
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client: - PANPSC, ndut (步骤 1)
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client: - pcsett (步骤 2)
+2026-03-22 11:33:44.794  INFO baidu_netdisk_rust::netdisk::client: - bdstoken (步骤 3 Body)
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client: Cookie Jar 内容 [预热完成 - 最终状态]:
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client:   BDUSS=DVTVDRhQUw1OW54VlhPankxdFd6M3ZBbjg2eFBqUURUd...
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client:   PTOKEN=5132047259bca72627115444a8860fa1
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client:   BAIDUID=241AC654D0601A7629A765B3082A566B:FG=1
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=3339363257483677120%3AN%2BPEInrc9NVxAcNUo1w...
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client:   csrfToken=Jjfcx2E_PdOZjnSZU7PPNlHQ
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client:   STOKEN=f34046a6832e45d6f886204d1ffde8e989f8e4aa0a9...
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client:   PANPSC=16281537967733351310%3AN%2BPEInrc9NU%2BFo6g...
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client:   总共 7 个 Cookie
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::netdisk::client: 预热完成,提取到 Cookie: PANPSC=true, csrfToken=true, bdstoken=true, STOKEN=true
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::server::state: 预热成功,更新 session.json
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::auth::session: 💾 保存会话到文件: ./config/session.json
+2026-03-22 11:33:44.795  INFO baidu_netdisk_rust::auth::session: 📁 创建目录: "./config"
+2026-03-22 11:33:44.796  INFO baidu_netdisk_rust::auth::session: 📝 序列化JSON成功，大小: 1576 bytes
+2026-03-22 11:33:44.798  INFO baidu_netdisk_rust::auth::session: ✅ 文件写入成功: ./config/session.json
+2026-03-22 11:33:44.798  INFO baidu_netdisk_rust::auth::session: ✅ 会话保存完成
+2026-03-22 11:33:44.798  INFO baidu_netdisk_rust::downloader::scheduler: 创建全局分片调度器: 全局线程数=10, 最大并发任务数=5
+2026-03-22 11:33:44.798  INFO baidu_netdisk_rust::downloader::scheduler: 解密并发数: 8 (可用并行度: 32)
+2026-03-22 11:33:44.798  INFO baidu_netdisk_rust::downloader::scheduler: 🚀 全局分片调度循环已启动
+2026-03-22 11:33:44.798  INFO baidu_netdisk_rust::downloader::manager: 创建下载管理器: 下载目录="D:\\SoftwareDevelopment\\Project\\baidu_atuo_down\\BaiduPCS-Rust-v1.11.2-windows-x86_64\\downloads", 全局线程数=10, 最大同时下载数=5 (分片大小自适应)
+2026-03-22 11:33:44.798  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端,启用自动 Cookie 管理
+2026-03-22 11:33:44.799  INFO baidu_netdisk_rust::netdisk::client: 手动添加 BDUSS/PTOKEN
+2026-03-22 11:33:44.799  INFO baidu_netdisk_rust::netdisk::client: 初始化后的 Cookie:
+2026-03-22 11:33:44.799  INFO baidu_netdisk_rust::netdisk::client:   已添加: BAIDUID
+2026-03-22 11:33:44.799  INFO baidu_netdisk_rust::netdisk::client:   已添加: PANPSC
+2026-03-22 11:33:44.799  INFO baidu_netdisk_rust::netdisk::client:   已添加: BDUSS
+2026-03-22 11:33:44.799  INFO baidu_netdisk_rust::netdisk::client:   已添加: PTOKEN
+2026-03-22 11:33:44.799  INFO baidu_netdisk_rust::netdisk::client:   已添加: csrfToken
+2026-03-22 11:33:44.799  INFO baidu_netdisk_rust::netdisk::client: 初始化网盘客户端成功, UID=1100191572925, PTOKEN=已设置
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::task_slot_pool: 创建任务位池，最大槽位数: 5
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置槽位超时释放处理器
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::task_slot_pool: 启动槽位清理后台任务（托管模式），间隔: 30s
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::task_slot_pool: 已设置槽位超时释放通知处理器
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置持久化管理器
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::downloader::scheduler: 等待队列触发器已设置（0延迟启动）
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置 WebSocket 管理器
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::downloader::scheduler: 任务完成通知 channel 已设置
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置文件夹进度通知发送器
+2026-03-22 11:33:44.800  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置下载管理器，任务完成监听和进度监听器已启动
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置持久化管理器
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::downloader::folder_manager: 文件夹下载管理器已设置 WebSocket 管理器
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::uploader::manager: 上传管理器使用调度器模式: 全局线程数=10, 最大任务数=5, 最大重试=3
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::uploader::scheduler: 创建全局上传分片调度器: 全局线程数=10, 最大并发任务数=5, 最大重试次数=3
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::uploader::scheduler: 🚀 全局上传分片调度循环已启动
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::task_slot_pool: 创建任务位池，最大槽位数: 5
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置槽位超时释放处理器
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::task_slot_pool: 启动槽位清理后台任务（托管模式），间隔: 30s
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::task_slot_pool: 已设置槽位超时释放通知处理器
+2026-03-22 11:33:44.801  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置持久化管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置 WebSocket 管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置备份记录管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::server::state: 扫描管理器初始化完成
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::transfer::manager: 创建转存管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置下载管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置文件夹下载管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置持久化管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::transfer::manager: 转存管理器已设置 WebSocket 管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::server::state: 转存管理器初始化完成
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置 WebSocket 管理器
+2026-03-22 11:33:44.802  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置数据库路径
+2026-03-22 11:33:44.803  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置下载管理器
+2026-03-22 11:33:44.803  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已设置文件夹下载管理器
+2026-03-22 11:33:44.804  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:33:44.804  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条待触发的离线下载自动下载配置
+2026-03-22 11:33:44.804  INFO baidu_netdisk_rust::server::state: 离线下载监听服务初始化完成
+2026-03-22 11:33:44.804  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已启动
+2026-03-22 11:33:44.804  INFO baidu_netdisk_rust::server::state: 开始扫描可恢复的任务...
+2026-03-22 11:33:44.804  INFO baidu_netdisk_rust::persistence::recovery: 开始扫描可恢复的任务: ".\\wal"
+2026-03-22 11:33:44.804  INFO baidu_netdisk_rust::persistence::recovery: 未找到可恢复的任务
+2026-03-22 11:33:44.804  INFO baidu_netdisk_rust::server::state: 扫描完成: 0 个下载任务, 0 个上传任务, 0 个转存任务, 0 个已完成, 0 个无效
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::downloader::folder_manager: 没有需要恢复的文件夹任务
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::server::state: 文件夹任务恢复完成: 恢复 0 个, 跳过 0 个
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::persistence::history_db: 从数据库加载了 0 条文件夹历史
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::transfer::manager: 启动时清理孤立临时目录已禁用
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 批量发送器已启动
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::server::state: WebSocket 批量发送器已启动
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::server::state: 内存监控器已启动
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::common::memory_monitor: 内存监控器启动，采样间隔: 30s，异常阈值: 500 MB，绝对阈值: 2048 MB
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 0 MB -> 20 MB
+2026-03-22 11:33:44.805  INFO baidu_netdisk_rust::autobackup::manager: 未找到已保存的加密密钥
+2026-03-22 11:33:44.806  INFO baidu_netdisk_rust::autobackup::persistence: 备份任务数据库表初始化完成
+2026-03-22 11:33:44.806  INFO baidu_netdisk_rust::autobackup::manager: 备份任务持久化管理器已创建
+2026-03-22 11:33:44.808  INFO baidu_netdisk_rust::autobackup::scan_cache: scan_cache 表初始化完成
+2026-03-22 11:33:44.808  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复的备份任务
+2026-03-22 11:33:44.809  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-03-22 11:33:44.809  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置 WebSocket 管理器（Weak 引用）
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置上传管理器（Weak 引用）
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置下载管理器（Weak 引用）
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置代理配置
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置快照管理器
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置加密配置存储
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::server::state: 已将 snapshot_manager 和 encryption_config_store 注入到下载管理器
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置加密快照管理器
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::server::state: 已将 snapshot_manager 注入到上传管理器
+2026-03-22 11:33:44.810  INFO baidu_netdisk_rust::autobackup::manager: 更新自动备份全局触发配置
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_interval
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传间隔轮询: 每 30 分钟
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_scheduled
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传指定时间轮询: 02:00
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_download_scheduled
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::autobackup::manager: 已创建下载指定时间轮询: 02:00
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询配置更新完成，当前活跃轮询数: 3
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复执行的 Queued 任务
+2026-03-22 11:33:44.811  INFO baidu_netdisk_rust::uploader::scheduler: 备份上传任务统一通知 channel 已设置
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust::autobackup::manager: 自动备份事件消费循环已启动（使用 TaskController 并发控制）
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust::uploader::manager: 上传管理器已设置备份任务统一通知发送器
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust::autobackup::manager: 已设置上传备份任务统一通知监听器
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust::downloader::scheduler: 备份下载任务统一通知 channel 已设置
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust::downloader::manager: 下载管理器已设置备份任务统一通知发送器
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust::autobackup::manager: 已设置下载备份任务统一通知监听器
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust::server::state: 自动备份管理器初始化完成
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust::autobackup::manager: 🚀 备份任务统一通知监听循环已启动
+2026-03-22 11:33:44.812  INFO baidu_netdisk_rust: 应用状态初始化完成
+2026-03-22 11:33:44.813  INFO baidu_netdisk_rust: 服务器启动在: http://127.0.0.1:18888
+2026-03-22 11:33:44.813  INFO baidu_netdisk_rust: API 基础路径: http://127.0.0.1:18888/api/v1
+2026-03-22 11:33:44.813  INFO baidu_netdisk_rust: WebSocket: ws://127.0.0.1:18888/api/v1/ws
+2026-03-22 11:33:44.813  INFO baidu_netdisk_rust: 健康检查: http://127.0.0.1:18888/health
+2026-03-22 11:33:44.813  INFO baidu_netdisk_rust: 前端页面: http://127.0.0.1:18888/
+2026-03-22 11:34:14.806  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 20 MB -> 22 MB
+2026-03-22 11:34:24.388  INFO baidu_netdisk_rust: 收到 Ctrl+C，开始优雅关闭...
+2026-03-22 11:34:24.388  INFO baidu_netdisk_rust: 正在关闭 Web 认证清理任务...
+2026-03-22 11:34:24.388  INFO baidu_netdisk_rust::web_auth::state: Stopping cleanup tasks for web auth
+2026-03-22 11:34:24.388  INFO baidu_netdisk_rust: 正在关闭持久化管理器...
+2026-03-22 11:34:24.388  INFO baidu_netdisk_rust::server::state: 正在关闭应用状态...
+2026-03-22 11:34:24.388  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务停止信号已发送
+2026-03-22 11:34:24.388  INFO baidu_netdisk_rust::server::state: 离线下载监听服务已停止
+2026-03-22 11:34:24.388  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务收到停止信号
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::common::memory_monitor: 内存监控器停止请求已发送
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::server::state: 内存监控器已停止
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::netdisk::cloud_dl_monitor: 离线下载监听服务已停止
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::persistence::manager: 正在关闭持久化管理器...
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::persistence::manager: 收到关闭信号，历史归档循环退出
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::persistence::manager: 收到关闭信号，执行最终刷写
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::persistence::manager: 收到关闭信号，WAL 清理循环退出
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::persistence::manager: 历史归档循环已退出
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::persistence::manager: WAL 刷写循环已退出
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::persistence::manager: WAL 清理循环已退出
+2026-03-22 11:34:24.389  INFO baidu_netdisk_rust::persistence::manager: 后台刷写任务已正常退出
+2026-03-22 11:34:24.390  INFO baidu_netdisk_rust::persistence::manager: 后台清理任务已正常退出
+2026-03-22 11:34:24.390  INFO baidu_netdisk_rust::persistence::manager: 后台归档任务已正常退出
+2026-03-22 11:34:24.390  INFO baidu_netdisk_rust::persistence::manager: 持久化管理器已关闭
+2026-03-22 11:34:24.390  INFO baidu_netdisk_rust::server::state: 应用状态已安全关闭
+2026-03-22 11:34:24.390  INFO baidu_netdisk_rust: 应用已安全退出
