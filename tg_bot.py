@@ -229,7 +229,7 @@ def parse_baidu_link(text: str) -> dict | None:
 
 # ---------- 转存+下载+通知 ----------
 
-def do_transfer(parsed: dict, chat_id: int):
+def do_transfer(tid: str, parsed: dict, chat_id: int):
     url          = parsed["url"]
     password     = parsed["password"]
     extract_code = parsed.get("extract_code", "")
@@ -237,8 +237,7 @@ def do_transfer(parsed: dict, chat_id: int):
     local_path   = parsed["local_path"]
     start_time   = datetime.now().strftime("%H:%M:%S")
 
-    # 创建任务状态记录
-    tid = new_task(url, password, extract_code, save_path, local_path)
+    update_task(tid, status="转存中", transfer_status="提交中")
 
     print(f"\n{'='*50}")
     print(f"[{start_time}] 开始处理: (dashboard_id={tid})")
@@ -353,8 +352,17 @@ def do_transfer(parsed: dict, chat_id: int):
                     )
                     send_tg(chat_id, f"⏬ *{file_name}* 正在下载\n保存到: `{local_path}`")
 
-        except Exception:
-            pass
+                # transfer 已完成且无下载任务（仅转存）→ 直接结束
+                if status == "completed" and not ids and not download_task_id:
+                    elapsed_str = f"{elapsed // 60}分{elapsed % 60}秒" if elapsed >= 60 else f"{elapsed}秒"
+                    print(f"\n[完成] {file_name} 转存完成（无下载），耗时 {elapsed_str}")
+                    update_task(tid, status="已完成", download_done=False, notify_done=False, elapsed=elapsed_str)
+                    notify(f"✅ {file_name} 转存完成", f"已保存到网盘: {save_path}\n耗时: {elapsed_str}")
+                    send_tg(chat_id, f"✅ *{file_name}* 转存完成\n耗时: {elapsed_str}")
+                    return
+
+        except Exception as e:
+            print(f"[轮询异常-transfer] {e}")
 
         # 4. 如果有下载任务，轮询下载状态
         if download_task_id:
@@ -386,8 +394,26 @@ def do_transfer(parsed: dict, chat_id: int):
                             )
                             send_tg(chat_id, f"✅ *{file_name}* 下载完成\n耗时: {elapsed_str}")
                             return
-            except Exception:
-                pass
+
+                    else:
+                        # group_tasks 为空：可能子任务已不在列表里，改查 transfer 状态兜底
+                        tr_resp = requests.get(f"{BACKEND_URL}/api/v1/transfers/{task_id}", timeout=10)
+                        if tr_resp.status_code == 200:
+                            tr_data = tr_resp.json().get("data", {})
+                            if tr_data.get("status") == "completed" and not download_notified:
+                                download_notified = True
+                                elapsed_str = f"{elapsed // 60}分{elapsed % 60}秒" if elapsed >= 60 else f"{elapsed}秒"
+                                print(f"\n[完成-兜底] {file_name} 下载完成，耗时 {elapsed_str}")
+                                update_task(tid, status="已完成", download_done=True, notify_done=True, elapsed=elapsed_str)
+                                notify(
+                                    f"✅ {file_name} 下载完成",
+                                    f"保存位置: {local_path}\n耗时: {elapsed_str}\n完成时间: {datetime.now().strftime('%H:%M:%S')}"
+                                )
+                                send_tg(chat_id, f"✅ *{file_name}* 下载完成\n耗时: {elapsed_str}")
+                                return
+
+            except Exception as e:
+                print(f"[轮询异常-download] {e}")
 
         time.sleep(3)
 
@@ -418,8 +444,13 @@ def process_message(message: dict):
 
     parsed = parse_baidu_link(text)
     if parsed:
+        # 立即创建任务记录，状态"待下载"，Dashboard 马上可见
+        tid = new_task(parsed["url"], parsed["password"], parsed.get("extract_code", ""),
+                       parsed["save_path"], parsed["local_path"])
+        update_task(tid, status="待下载")
+
         queue_size = TASK_QUEUE.qsize()
-        TASK_QUEUE.put((parsed, chat_id))
+        TASK_QUEUE.put((tid, parsed, chat_id))
         if queue_size == 0:
             send_tg(chat_id,
                 f"✅ 已收到，开始处理\n"
@@ -444,9 +475,9 @@ TASK_QUEUE: queue.Queue = queue.Queue()
 def queue_worker():
     """串行处理队列中的任务，一条完成再处理下一条"""
     while True:
-        parsed, chat_id = TASK_QUEUE.get()
+        tid, parsed, chat_id = TASK_QUEUE.get()
         try:
-            do_transfer(parsed, chat_id)
+            do_transfer(tid, parsed, chat_id)
         except Exception as e:
             print(f"[队列] 任务异常: {e}")
         finally:
@@ -532,7 +563,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <div class="container">
   <div class="stats">
     <div class="stat-card"><div class="num num-total" id="s-total">0</div><div class="label">总任务</div></div>
-    <div class="stat-card"><div class="num num-running" id="s-running">0</div><div class="label">进行中</div></div>
+    <div class="stat-card"><div class="num num-running" id="s-running">0</div><div class="label">进行中/待下载</div></div>
     <div class="stat-card"><div class="num num-done" id="s-done">0</div><div class="label">已完成</div></div>
     <div class="stat-card"><div class="num num-error" id="s-error">0</div><div class="label">失败/错误</div></div>
   </div>
@@ -546,6 +577,7 @@ function statusClass(s) {
   if (s === '已完成') return 'done';
   if (['下载中','转存中','等待中'].includes(s)) return 'running';
   if (['错误','转存失败','下载失败','超时'].includes(s)) return 'error';
+  if (s === '待下载') return 'wait';
   return 'wait';
 }
 function badgeClass(s) {
@@ -625,7 +657,7 @@ async function refresh() {
     const tasks = data.tasks.reverse();
     const queue_size = data.queue_size;
     document.getElementById('s-total').textContent = tasks.length;
-    document.getElementById('s-running').textContent = tasks.filter(t=>['下载中','转存中','等待中'].includes(t.status)).length;
+    document.getElementById('s-running').textContent = tasks.filter(t=>['下载中','转存中','等待中','待下载'].includes(t.status)).length;
     document.getElementById('s-done').textContent = tasks.filter(t=>t.status==='已完成').length;
     document.getElementById('s-error').textContent = tasks.filter(t=>['错误','转存失败','下载失败','超时'].includes(t.status)).length;
     document.getElementById('queue-info').textContent = '队列: ' + queue_size;
