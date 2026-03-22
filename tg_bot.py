@@ -27,6 +27,15 @@ DEFAULT_LOCAL_PATH = r"G:\baidu_auto_down"
 PUSH_URL    = "https://push.showdoc.com.cn/server/api/push/70f6f32ae37b229aba454c32a74be9e01376350053"
 BACKEND_URL = "http://127.0.0.1:18888"
 
+# 代理配置（用于访问 Telegram API 和 ShowDoc，留空则不使用代理）
+# Clash Verge 默认端口通常是 7897，如果不对请打开 Clash Verge -> 设置 -> 端口 查看
+PROXY_HOST = "127.0.0.1"
+PROXY_PORT = 7897  # 改成你 Clash Verge 里的实际端口
+TG_PROXIES = {
+    "http":  f"http://{PROXY_HOST}:{PROXY_PORT}",
+    "https": f"http://{PROXY_HOST}:{PROXY_PORT}",
+} if PROXY_PORT else None
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CLI_TOOL   = os.path.join(SCRIPT_DIR, "cli_transfer.exe")
 STATE_FILE = os.path.join(SCRIPT_DIR, ".tg_bot_state.json")
@@ -59,7 +68,8 @@ def send_tg(chat_id: int, text: str):
         requests.post(
             f"{TELEGRAM_API}/sendMessage",
             json={"chat_id": chat_id, "text": text, "parse_mode": "Markdown"},
-            timeout=10
+            timeout=10,
+            proxies=TG_PROXIES
         )
     except Exception as e:
         print(f"[TG] 发送失败: {e}")
@@ -70,7 +80,8 @@ def get_updates(offset: int) -> list:
         resp = requests.get(
             f"{TELEGRAM_API}/getUpdates",
             params={"offset": offset, "timeout": 30, "limit": 10},
-            timeout=35
+            timeout=35,
+            proxies=TG_PROXIES
         )
         if resp.status_code == 200 and resp.json().get("ok"):
             return resp.json().get("result", [])
@@ -83,7 +94,7 @@ def get_updates(offset: int) -> list:
 
 def notify(title: str, content: str):
     try:
-        resp = requests.get(PUSH_URL, params={"title": title, "content": content}, timeout=10)
+        resp = requests.get(PUSH_URL, params={"title": title, "content": content}, timeout=10, proxies=TG_PROXIES)
         result = resp.json()
         if result.get("error_code") == 0:
             print(f"[通知] {title}")
@@ -340,7 +351,8 @@ def main():
     try:
         requests.get(f"{TELEGRAM_API}/sendMessage",
                      params={"chat_id": MY_USER_ID, "text": "🤖 Bot已启动，等待接收百度网盘链接..."},
-                     timeout=10)
+                     timeout=10,
+                     proxies=TG_PROXIES)
     except Exception:
         pass
 
