@@ -1,0 +1,41 @@
+services:
+  backend:
+    image: komorebicarry/baidupcs-rust:latest
+    container_name: baidu-netdisk-backend
+    restart: unless-stopped
+    ports:
+      - "18888:18888"
+    volumes:
+      - ./docker/backend/config:/app/config
+      - ./docker/backend/data:/app/data
+      - ./docker/backend/downloads:/app/downloads
+      - ./docker/backend/logs:/app/logs
+      - ./docker/backend/wal:/app/wal
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: baidu-netdisk-bot
+    restart: unless-stopped
+    depends_on:
+      - backend
+    env_file:
+      - .env
+    environment:
+      BACKEND_URL: http://backend:18888
+      DEFAULT_LOCAL_PATH: /app/downloads
+      DASHBOARD_PORT: 5000
+      BACKEND_CONFIG_DIR: /app/backend-config
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./docker/backend/downloads:/app/downloads
+      - ./docker/backend/config:/app/backend-config
+      - ./docker/bot/state:/app/state
+    working_dir: /app
+    command: >
+      sh -c "ln -sf /app/state/.tg_bot_state.json /app/.tg_bot_state.json &&
+             ln -sf /app/state/.tg_bot_tasks.json /app/.tg_bot_tasks.json &&
+             ln -sf /app/state/.bot_runtime.json /app/.bot_runtime.json &&
+             python -X utf8 tg_bot.py"

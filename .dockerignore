@@ -1,0 +1,11 @@
+.git
+.claude
+__pycache__/
+*.pyc
+.env
+.tg_bot_state.json
+.tg_bot_tasks.json
+.bot_runtime.json
+docker/
+推送服务/
+BaiduPCS-Rust-v1.11.2-windows-x86_64/
