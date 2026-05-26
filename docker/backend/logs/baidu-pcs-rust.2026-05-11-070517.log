@@ -1,0 +1,1472 @@
+2026-05-11 07:05:17.108  INFO baidu_netdisk_rust::logging: 日志系统初始化完成: 目录="logs", 保留天数=7, 级别=info, 单文件最大=50.0MB
+2026-05-11 07:05:17.115  INFO baidu_netdisk_rust: Baidu Netdisk Rust v1.3.0 启动中...
+2026-05-11 07:05:17.119  INFO baidu_netdisk_rust::config: 配置文件加载成功: config/app.toml
+2026-05-11 07:05:17.162  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-05-11 07:05:17.162  INFO baidu_netdisk_rust::persistence::manager: 历史数据库初始化成功: "./config/baidu-pcs.db"
+2026-05-11 07:05:17.162  INFO baidu_netdisk_rust::persistence::manager: 持久化管理器已创建，WAL 目录: "./wal"
+2026-05-11 07:05:17.165  INFO baidu_netdisk_rust::persistence::manager: 后台刷写任务已启动，刷写间隔: 200ms
+2026-05-11 07:05:17.166  INFO baidu_netdisk_rust::persistence::manager: 后台清理任务已启动，保留天数: 7 天
+2026-05-11 07:05:17.166  INFO baidu_netdisk_rust::persistence::manager: 后台归档任务已启动，归档时间: 02:00
+2026-05-11 07:05:17.166  INFO baidu_netdisk_rust::server::state: 持久化管理器已启动
+2026-05-11 07:05:17.167  INFO baidu_netdisk_rust::server::state: WebSocket 管理器已创建
+2026-05-11 07:05:17.180  INFO baidu_netdisk_rust::server::state: 快照管理器已创建
+2026-05-11 07:05:17.181  INFO baidu_netdisk_rust::server::state: 内存监控器已创建
+2026-05-11 07:05:17.187  INFO baidu_netdisk_rust: ✓ 下载目录权限验证通过: "/app/downloads"
+2026-05-11 07:05:17.188  INFO baidu_netdisk_rust: Web 认证状态初始化完成 (模式: None)
+2026-05-11 07:05:17.191  INFO baidu_netdisk_rust: ✓ 找到前端资源目录: "/app/frontend/dist"
+2026-05-11 07:05:17.192  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:17.192  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:17.192  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 批量发送器已启动
+2026-05-11 07:05:17.192  INFO baidu_netdisk_rust::server::state: WebSocket 批量发送器已启动
+2026-05-11 07:05:17.192  INFO baidu_netdisk_rust::server::state: 内存监控器已启动
+2026-05-11 07:05:17.192  INFO baidu_netdisk_rust::common::memory_monitor: 内存监控器启动，采样间隔: 30s，异常阈值: 500 MB，绝对阈值: 2048 MB
+2026-05-11 07:05:17.192  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 0 MB -> 20 MB
+2026-05-11 07:05:17.195  INFO baidu_netdisk_rust::autobackup::manager: 未找到已保存的加密密钥
+2026-05-11 07:05:17.203  INFO baidu_netdisk_rust::autobackup::persistence: 备份任务数据库表初始化完成
+2026-05-11 07:05:17.203  INFO baidu_netdisk_rust::autobackup::manager: 备份任务持久化管理器已创建
+2026-05-11 07:05:17.223  INFO baidu_netdisk_rust::autobackup::scan_cache: scan_cache 表初始化完成
+2026-05-11 07:05:17.224  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复的备份任务
+2026-05-11 07:05:17.231  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-05-11 07:05:17.232  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置 WebSocket 管理器（Weak 引用）
+2026-05-11 07:05:17.232  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置代理配置
+2026-05-11 07:05:17.232  INFO baidu_netdisk_rust::autobackup::manager: 更新自动备份全局触发配置
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Poll scheduler starting for global_upload_interval, initial delay: 1679.078718325s
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_interval
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传间隔轮询: 每 30 分钟
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_scheduled
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传指定时间轮询: 02:00
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_download_scheduled
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::manager: 已创建下载指定时间轮询: 02:00
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_sync_interval
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::manager: 已创建同步间隔轮询: 每 30 分钟
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_sync_scheduled
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::manager: 已创建同步指定时间轮询: 02:00
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询配置更新完成，当前活跃轮询数: 5
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复执行的 Queued 任务
+2026-05-11 07:05:17.233  WARN baidu_netdisk_rust::autobackup::manager: 上传管理器未设置，无法启动上传通知监听器
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Poll scheduler starting for global_sync_interval, initial delay: 1361.182338398s
+2026-05-11 07:05:17.233  WARN baidu_netdisk_rust::autobackup::manager: 下载管理器未设置，无法启动下载通知监听器
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::autobackup::manager: 自动备份事件消费循环已启动（使用 TaskController 并发控制）
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust::server::state: 自动备份管理器初始化完成
+2026-05-11 07:05:17.233  INFO baidu_netdisk_rust: 应用状态初始化完成
+2026-05-11 07:05:17.234  INFO baidu_netdisk_rust::autobackup::manager: 🚀 备份任务统一通知监听循环已启动
+2026-05-11 07:05:17.234  INFO baidu_netdisk_rust::autobackup::manager: 备份任务统一通知监听循环已停止
+2026-05-11 07:05:17.234  INFO baidu_netdisk_rust: 服务器启动在: http://0.0.0.0:18888
+2026-05-11 07:05:17.234  INFO baidu_netdisk_rust: API 基础路径: http://0.0.0.0:18888/api/v1
+2026-05-11 07:05:17.234  INFO baidu_netdisk_rust: WebSocket: ws://0.0.0.0:18888/api/v1/ws
+2026-05-11 07:05:17.234  INFO baidu_netdisk_rust: 健康检查: http://0.0.0.0:18888/health
+2026-05-11 07:05:17.234  INFO baidu_netdisk_rust: 前端页面: http://0.0.0.0:18888/
+2026-05-11 07:05:33.502  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:05:33.502  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:33.503  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:33.503  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:05:35.610  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:05:35.610  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:35.611  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:35.611  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:05:39.330  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:05:39.330  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:39.330  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:39.330  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:05:42.922  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:05:42.922  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:42.922  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:42.922  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:05:46.529  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:05:46.529  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:46.529  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:46.529  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:05:49.944  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 20 MB -> 22 MB
+2026-05-11 07:05:50.118  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:05:50.118  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:50.119  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:50.119  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:05:53.717  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:05:53.717  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:53.718  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:53.718  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:05:57.431  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:05:57.431  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:05:57.431  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:05:57.431  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:03.901  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:03.901  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:03.902  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:03.902  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:07.597  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:07.597  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:07.597  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:07.597  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:11.199  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:11.199  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:11.199  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:11.199  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:14.834  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:14.834  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:14.835  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:14.835  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:18.439  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:18.439  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:18.439  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:18.439  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:22.069  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:22.069  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:22.069  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:22.069  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:25.718  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:25.718  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:25.718  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:25.718  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:29.432  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:29.432  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:29.432  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:29.432  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:06:33.122  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:06:33.122  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:06:33.122  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:06:33.122  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:07:23.975  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:07:23.975  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:07:23.976  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:07:23.976  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:02.191  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:02.191  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:02.192  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:02.192  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:04.821  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:04.821  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:04.821  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:04.821  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:09.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:09.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:09.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:09.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:14.340  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:14.340  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:14.341  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:14.341  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:18.162  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:18.162  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:18.162  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:18.162  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:21.973  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:21.973  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:21.973  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:21.973  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:27.785  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:27.785  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:27.785  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:27.785  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:31.584  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:31.584  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:31.584  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:31.584  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:35.081  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:35.081  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:35.082  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:35.082  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:38.862  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:38.862  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:38.863  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:38.863  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:41.969  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:41.969  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:41.969  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:41.969  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:47.388  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:47.388  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:47.389  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:47.389  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:51.182  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:51.182  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:51.183  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:51.183  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:54.956  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:54.956  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:54.956  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:54.956  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:08:58.742  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:08:58.742  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:08:58.742  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:08:58.742  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:02.515  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:02.515  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:02.515  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:02.515  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:06.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:06.305  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:06.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:06.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:10.061  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:10.061  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:10.061  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:10.061  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:15.603  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:15.603  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:15.603  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:15.603  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:19.369  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:19.369  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:19.370  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:19.370  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:23.140  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:23.140  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:23.140  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:23.140  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:26.921  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:26.921  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:26.921  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:26.921  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:30.695  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:30.695  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:30.695  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:30.695  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:34.441  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:34.441  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:34.441  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:34.441  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:38.194  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:38.194  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:38.194  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:38.194  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:42.267  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:42.267  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:42.267  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:42.267  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:44.664  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:44.664  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:44.665  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:44.665  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:47.884  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:47.884  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:47.884  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:47.884  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:50.278  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:50.278  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:50.279  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:50.279  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:50.317  INFO baidu_netdisk_rust::server::handlers::auth: API: 生成登录二维码
+2026-05-11 07:09:50.318  INFO baidu_netdisk_rust::auth::qrcode: 开始生成登录二维码
+2026-05-11 07:09:51.679  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:51.679  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:51.679  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:51.679  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:54.066  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:54.067  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:54.067  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:54.067  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:55.039  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:55.039  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:55.039  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:55.039  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:55.460  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:55.460  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:55.461  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:55.461  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:55.706  INFO baidu_netdisk_rust::auth::qrcode: 获取二维码 sign 的响应头:
+2026-05-11 07:09:55.707  INFO baidu_netdisk_rust::auth::qrcode:   Set-Cookie: BAIDUID=A51D158EC5347EBBE4FC3C48852FD1E9:FG=1; expires=Tue, 11-May-27 07:09:55 GMT; max-age=31536000; path=/; domain=.baidu.com; version=1
+2026-05-11 07:09:55.707  INFO baidu_netdisk_rust::auth::qrcode: 提取到 BAIDUID: A51D158EC5347EBBE4FC...
+2026-05-11 07:09:56.147  INFO baidu_netdisk_rust::auth::qrcode: 二维码下载成功
+2026-05-11 07:09:56.147  INFO baidu_netdisk_rust::server::handlers::auth: 二维码生成成功: sign=41096955ae3b11f6643fbfcfe28d4741
+2026-05-11 07:09:56.358  INFO baidu_netdisk_rust::server::handlers::auth: API: 生成登录二维码
+2026-05-11 07:09:56.359  INFO baidu_netdisk_rust::auth::qrcode: 开始生成登录二维码
+2026-05-11 07:09:56.850  INFO baidu_netdisk_rust::auth::qrcode: 获取二维码 sign 的响应头:
+2026-05-11 07:09:57.320  INFO baidu_netdisk_rust::auth::qrcode: 二维码下载成功
+2026-05-11 07:09:57.320  INFO baidu_netdisk_rust::server::handlers::auth: 二维码生成成功: sign=b54193f63f7a005218b55fc4263cfe91
+2026-05-11 07:09:57.338  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:57.338  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:57.339  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:57.339  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:58.758  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:58.758  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:58.758  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:58.758  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:09:59.193  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:09:59.193  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:09:59.193  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:09:59.193  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:02.466  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:02.466  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:02.466  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:02.466  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:02.897  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:02.897  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:02.897  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:02.897  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:06.194  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:06.194  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:06.194  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:06.194  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:06.567  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 22 MB -> 24 MB
+2026-05-11 07:10:06.627  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:06.627  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:06.627  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:06.627  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:10.367  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:10.367  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:10.367  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:10.367  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:10.377  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:10.377  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:10.378  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:10.378  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:14.109  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:14.109  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:14.109  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:14.109  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:14.118  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:14.118  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:14.118  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:14.118  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:19.895  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:19.895  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:19.895  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:19.896  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:19.907  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:19.907  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:19.907  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:19.907  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:23.669  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:23.669  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:23.669  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:23.669  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:23.688  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:23.688  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:23.688  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:23.688  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:27.457  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:27.458  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:27.458  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:27.458  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:27.469  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:27.469  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:27.469  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:27.469  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:31.232  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:31.232  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:31.232  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:31.232  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:31.244  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:31.244  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:31.244  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:31.244  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:34.980  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:34.980  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:34.981  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:34.981  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:35.000  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:35.001  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:35.001  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:35.001  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:38.738  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:38.738  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:38.738  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:38.738  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:38.749  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:38.749  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:38.749  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:38.749  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:42.498  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:42.498  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:42.499  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:42.499  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:46.262  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:46.262  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:46.263  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:46.263  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:51.883  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:51.883  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:51.883  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:51.883  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:55.655  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:55.655  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:55.655  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:55.655  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:10:59.429  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:10:59.429  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:10:59.429  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:10:59.429  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:11:03.203  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:11:03.203  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:11:03.203  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:11:03.203  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:11:06.964  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:11:06.964  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:11:06.974  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:11:06.974  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:11:26.701  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:11:26.701  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:11:26.701  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:11:26.701  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:11:26.713  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:11:26.713  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:11:26.713  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:11:26.713  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:25.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:25.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:25.308  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:25.308  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:25.321  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:25.321  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:25.321  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:25.321  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:31.397  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:31.397  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:31.397  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:31.397  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:31.431  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:31.431  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:31.431  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:31.431  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:35.203  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:35.203  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:35.203  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:35.203  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:35.431  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:35.431  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:35.432  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:35.432  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:38.974  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:38.974  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:38.975  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:38.975  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:39.206  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:39.206  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:39.206  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:39.206  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:42.710  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:42.710  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:42.710  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:42.710  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:42.945  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:42.945  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:42.945  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:42.945  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:46.460  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:46.460  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:46.460  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:46.460  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:46.690  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:46.690  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:46.691  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:46.691  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:50.216  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:50.216  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:50.216  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:50.216  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:50.444  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:50.444  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:50.445  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:50.445  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:52.771  INFO baidu_netdisk_rust::server::handlers::auth: API: 生成登录二维码
+2026-05-11 07:12:52.771  INFO baidu_netdisk_rust::auth::qrcode: 开始生成登录二维码
+2026-05-11 07:12:53.989  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:53.989  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:53.989  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:53.989  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:54.210  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:54.210  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:54.210  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:54.210  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:54.254  INFO baidu_netdisk_rust::auth::qrcode: 获取二维码 sign 的响应头:
+2026-05-11 07:12:54.895  INFO baidu_netdisk_rust::server::handlers::auth: API: 用户登出
+2026-05-11 07:12:54.895  INFO baidu_netdisk_rust::auth::session: 清除会话
+2026-05-11 07:12:54.895  INFO baidu_netdisk_rust::auth::session: 会话清除成功
+2026-05-11 07:12:54.895  INFO baidu_netdisk_rust::server::handlers::auth: 已清除 current_user 和 netdisk_client
+2026-05-11 07:12:54.896  INFO baidu_netdisk_rust::server::handlers::auth: 登出成功
+2026-05-11 07:12:54.905  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:54.905  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:54.905  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:54.905  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:55.179  INFO baidu_netdisk_rust::auth::qrcode: 二维码下载成功
+2026-05-11 07:12:55.179  INFO baidu_netdisk_rust::server::handlers::auth: 二维码生成成功: sign=a579497470ef2512d089df7c92af0f34
+2026-05-11 07:12:55.198  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:55.198  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:55.198  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:55.198  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:55.402  INFO baidu_netdisk_rust::server::handlers::auth: API: 用户登出
+2026-05-11 07:12:55.402  INFO baidu_netdisk_rust::auth::session: 清除会话
+2026-05-11 07:12:55.403  INFO baidu_netdisk_rust::auth::session: 会话清除成功
+2026-05-11 07:12:55.403  INFO baidu_netdisk_rust::server::handlers::auth: 已清除 current_user 和 netdisk_client
+2026-05-11 07:12:55.403  INFO baidu_netdisk_rust::server::handlers::auth: 登出成功
+2026-05-11 07:12:55.411  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:55.411  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:55.411  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:55.411  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:56.443  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:56.443  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:56.443  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:56.443  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:57.242  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:57.242  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:57.242  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:57.242  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:57.429  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:57.429  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:57.430  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:57.430  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:57.585  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:57.585  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:57.585  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:57.585  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:12:58.254  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:12:58.254  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:12:58.254  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:12:58.254  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:05.820  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:05.820  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:05.820  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:05.820  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:05.830  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:05.830  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:05.830  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:05.830  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:09.594  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:09.594  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:09.594  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:09.594  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:09.615  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:09.615  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:09.615  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:09.615  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:13.386  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:13.386  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:13.386  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:13.386  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:13.397  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:13.397  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:13.398  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:13.398  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:17.052  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:17.052  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:17.053  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:17.053  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:17.063  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:17.063  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:17.063  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:17.063  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:20.703  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:20.703  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:20.704  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:20.704  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:20.713  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:20.713  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:20.713  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:20.713  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:24.355  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:24.355  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:24.355  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:24.355  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:24.366  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:24.366  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:24.366  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:24.366  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:27.126  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:27.126  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:27.127  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:27.127  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:28.057  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:28.057  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:28.057  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:28.057  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:28.068  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:28.068  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:28.068  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:28.068  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:31.836  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:31.836  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:31.837  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:31.837  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:31.850  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:31.850  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:31.850  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:31.850  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:35.509  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:35.509  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:35.509  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:35.509  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:39.178  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:39.178  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:39.179  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:39.179  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:42.250  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:42.250  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:42.251  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:42.251  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:46.691  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:46.691  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:46.692  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:46.692  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:50.410  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:50.410  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:50.410  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:50.410  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:54.151  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:54.151  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:54.152  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:54.152  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:13:57.850  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:13:57.850  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:13:57.850  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:13:57.850  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:03.891  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:03.891  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:03.892  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:03.892  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:07.679  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:07.679  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:07.679  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:07.679  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:11.443  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:11.443  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:11.444  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:11.444  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:15.197  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:15.197  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:15.197  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:15.197  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:18.929  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:18.929  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:18.930  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:18.930  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:22.679  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:22.679  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:22.679  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:22.679  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:25.484  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:25.484  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:25.484  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:25.484  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:25.493  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:25.493  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:25.493  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:25.493  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:26.444  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:26.444  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:26.444  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:26.444  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:30.191  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:30.191  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:30.191  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:30.191  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:35.901  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:35.901  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:35.901  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:35.901  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:14:39.653  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:14:39.653  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:14:39.653  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:14:39.653  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:15:25.708  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:15:25.708  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:15:25.708  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:15:25.708  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:15:25.721  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:15:25.721  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:15:25.721  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:15:25.721  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:15:25.733  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:15:25.733  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:15:25.733  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:15:25.733  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:16:25.966  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:16:25.966  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:16:25.966  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:16:25.966  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:16:25.976  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:16:25.977  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:16:25.977  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:16:25.977  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:16:25.989  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:16:25.989  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:16:25.989  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:16:25.989  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:16:30.889  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 24 MB -> 25 MB
+2026-05-11 07:17:24.564  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:17:24.564  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:17:24.565  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:17:24.565  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:28:55.917  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Global interval poll triggered (initial): Sync Interval
+2026-05-11 07:28:55.919  INFO baidu_netdisk_rust::autobackup::manager: 收到全局轮询事件: direction=Sync, poll_type=Interval
+2026-05-11 07:28:55.919  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询: 没有匹配的启用配置 (direction=Sync)
+2026-05-11 07:32:21.359  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:21.359  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:21.360  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:21.360  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:22.292  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:22.292  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:22.293  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:22.293  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:22.361  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:22.361  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:22.362  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:22.362  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:22.672  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:22.672  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:22.672  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:22.672  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:26.313  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:26.313  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:26.313  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:26.313  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:26.334  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:26.334  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:26.334  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:26.334  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:26.343  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:26.343  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:26.343  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:26.343  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:30.303  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:30.303  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:30.303  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:30.303  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:30.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:30.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:30.324  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:30.324  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:30.336  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:30.336  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:30.336  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:30.336  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:34.312  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:34.312  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:34.313  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:34.313  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:34.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:34.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:34.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:34.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:34.333  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:34.333  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:34.333  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:34.333  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:38.300  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:38.300  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:38.301  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:38.301  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:38.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:38.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:38.312  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:38.312  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:38.322  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:38.322  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:38.322  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:38.322  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:42.298  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:42.298  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:42.299  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:42.299  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:42.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:42.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:42.308  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:42.308  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:42.319  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:42.319  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:42.319  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:42.319  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:46.296  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:46.297  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:46.297  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:46.297  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:46.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:46.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:46.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:46.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:46.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:46.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:46.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:46.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:50.299  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:50.299  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:50.299  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:50.299  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:50.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:50.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:50.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:50.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:50.320  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:50.320  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:50.320  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:50.320  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:54.293  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:54.293  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:54.294  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:54.294  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:54.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:54.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:54.305  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:54.305  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:54.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:54.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:54.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:54.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:58.317  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:58.317  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:58.317  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:58.317  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:58.326  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:58.326  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:58.326  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:58.326  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:32:58.335  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:32:58.335  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:32:58.336  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:32:58.336  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:02.317  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:02.317  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:02.317  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:02.317  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:02.326  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:02.326  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:02.327  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:02.327  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:02.344  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:02.344  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:02.345  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:02.345  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:06.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:06.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:06.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:06.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:06.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:06.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:06.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:06.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:06.343  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:06.343  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:06.343  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:06.343  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:10.312  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:10.312  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:10.312  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:10.312  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:10.321  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:10.321  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:10.321  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:10.321  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:10.332  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:10.332  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:10.332  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:10.332  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:14.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:14.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:14.317  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:14.317  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:14.326  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:14.326  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:14.326  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:14.326  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:14.335  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:14.335  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:14.335  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:14.335  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:18.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:18.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:18.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:18.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:18.315  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:18.315  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:18.315  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:18.315  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:18.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:18.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:18.324  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:18.324  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:22.302  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:22.302  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:22.302  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:22.302  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:22.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:22.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:22.310  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:22.310  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:33:25.303  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:33:25.303  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:33:25.303  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:33:25.303  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:34:14.154  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Global interval poll triggered (initial): Upload Interval
+2026-05-11 07:34:14.154  INFO baidu_netdisk_rust::autobackup::manager: 收到全局轮询事件: direction=Upload, poll_type=Interval
+2026-05-11 07:34:14.154  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询: 没有匹配的启用配置 (direction=Upload)
+2026-05-11 07:34:23.318  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:34:23.318  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:34:23.318  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:34:23.318  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:34:23.328  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:34:23.328  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:34:23.329  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:34:23.329  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:34:25.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:34:25.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:34:25.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:34:25.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:35:24.327  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:35:24.327  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:35:24.327  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:35:24.327  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:35:24.339  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:35:24.339  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:35:24.339  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:35:24.339  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:35:25.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:35:25.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:35:25.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:35:25.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:36:25.310  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:36:25.310  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:36:25.320  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:36:25.320  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:36:25.328  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:36:25.328  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:36:25.328  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:36:25.328  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:36:25.337  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:36:25.337  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:36:25.337  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:36:25.337  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:25.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:25.305  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:25.305  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:25.305  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:25.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:25.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:25.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:25.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:25.322  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:25.322  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:25.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:25.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:31.478  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:31.478  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:31.479  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:31.479  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:31.759  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:31.759  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:31.759  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:31.759  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:33.837  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:33.837  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:33.838  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:33.838  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:34.312  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:34.312  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:34.312  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:34.312  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:37.854  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:37.854  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:37.854  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:37.854  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:38.302  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:38.302  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:38.302  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:38.302  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:42.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:42.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:42.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:42.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:42.315  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:42.315  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:42.315  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:42.315  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:46.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:46.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:46.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:46.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:46.317  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:46.317  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:46.318  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:46.318  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:50.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:50.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:50.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:50.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:50.327  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:50.327  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:50.327  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:50.327  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:54.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:54.305  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:54.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:54.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:54.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:54.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:54.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:54.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:58.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:58.305  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:58.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:58.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:37:58.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:37:58.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:37:58.324  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:37:58.324  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:02.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:02.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:02.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:02.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:02.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:02.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:02.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:02.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:06.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:06.305  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:06.305  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:06.305  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:06.313  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:06.313  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:06.313  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:06.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:10.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:10.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:10.305  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:10.305  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:10.324  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:10.324  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:10.324  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:10.324  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:14.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:14.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:14.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:14.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:14.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:14.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:14.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:14.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:18.302  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:18.302  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:18.302  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:18.302  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:18.312  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:18.312  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:18.312  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:18.312  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:22.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:22.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:22.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:22.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:22.315  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:22.315  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:22.315  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:22.315  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:25.310  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:25.310  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:25.310  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:25.310  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:26.303  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:26.303  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:26.303  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:26.303  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:26.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:26.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:26.312  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:26.312  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:30.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:30.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:30.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:30.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:30.318  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:30.318  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:30.318  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:30.318  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:34.303  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:34.303  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:34.303  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:34.303  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:38:38.307  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:38:38.307  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:38:38.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:38:38.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:39:25.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:39:25.305  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:39:25.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:39:25.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:39:25.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:39:25.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:39:25.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:39:25.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:39:25.321  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:39:25.321  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:39:25.321  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:39:25.321  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:40:25.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:40:25.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:40:25.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:40:25.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:40:25.319  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:40:25.319  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:40:25.319  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:40:25.319  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:40:25.327  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:40:25.327  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:40:25.327  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:40:25.327  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:41:25.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:41:25.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:41:25.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:41:25.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:41:25.315  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:41:25.315  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:41:25.315  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:41:25.315  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:41:25.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:41:25.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:41:25.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:41:25.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:41:43.626  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:41:43.626  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:41:43.627  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:41:43.627  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:41:46.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:41:46.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:41:46.315  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:41:46.315  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:41:50.307  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:41:50.307  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:41:50.308  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:41:50.308  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:41:54.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:41:54.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:41:54.304  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:41:54.304  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:41:58.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:41:58.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:41:58.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:41:58.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:02.313  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:02.313  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:02.313  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:02.313  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:06.315  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:06.315  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:06.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:06.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:10.322  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:10.322  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:10.322  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:10.322  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:14.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:14.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:14.317  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:14.317  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:18.307  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:18.307  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:18.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:18.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:22.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:22.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:22.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:22.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:25.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:25.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:25.308  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:25.308  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:25.319  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:25.319  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:25.319  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:25.319  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:26.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:26.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:26.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:26.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:30.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:30.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:30.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:30.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:34.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:34.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:34.308  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:34.308  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:38.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:38.307  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:38.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:38.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:42:42.313  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:42:42.313  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:42:42.313  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:42:42.313  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:43:25.322  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:43:25.322  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:43:25.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:43:25.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:43:25.332  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:43:25.332  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:43:25.332  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:43:25.332  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:43:25.342  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:43:25.342  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:43:25.343  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:43:25.343  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:23.344  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:23.344  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:23.345  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:23.345  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:25.598  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:25.598  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:25.598  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:25.598  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:29.598  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:29.598  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:29.599  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:29.599  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:34.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:34.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:34.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:34.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:38.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:38.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:38.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:38.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:42.302  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:42.302  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:42.302  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:42.302  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:46.302  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:46.302  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:46.303  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:46.303  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:50.312  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:50.312  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:50.313  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:50.313  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:54.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:54.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:54.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:54.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:53:58.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:53:58.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:53:58.304  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:53:58.304  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:54:02.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:54:02.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:54:02.305  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:54:02.305  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:54:06.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:54:06.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:54:06.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:54:06.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:54:10.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:54:10.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:54:10.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:54:10.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:54:14.319  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:54:14.319  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:54:14.320  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:54:14.320  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:54:18.322  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:54:18.322  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:54:18.322  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:54:18.322  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:54:22.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:54:22.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:54:22.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:54:22.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:54:26.307  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:54:26.307  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:54:26.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:54:26.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:54:30.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:54:30.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:54:30.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:54:30.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:55:25.310  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:55:25.310  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:55:25.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:55:25.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:56:25.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:56:25.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:56:25.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:56:25.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:57:25.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:57:25.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:57:25.313  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:57:25.313  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:58:25.315  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:58:25.315  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:58:25.315  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:58:25.315  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 07:59:25.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 07:59:25.305  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 07:59:25.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 07:59:25.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:00:25.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:00:25.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:00:25.312  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:00:25.312  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:01:25.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:01:25.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:01:25.308  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:01:25.308  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:02:22.460  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Global interval poll triggered: Upload Interval
+2026-05-11 08:02:22.460  INFO baidu_netdisk_rust::autobackup::manager: 收到全局轮询事件: direction=Upload, poll_type=Interval
+2026-05-11 08:02:22.460  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询: 没有匹配的启用配置 (direction=Upload)
+2026-05-11 08:02:25.315  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:02:25.315  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:02:25.316  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:02:25.316  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:03:25.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:03:25.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:03:25.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:03:25.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:04:25.326  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:04:25.326  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:04:25.326  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:04:25.326  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:04:35.149  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Global interval poll triggered: Sync Interval
+2026-05-11 08:04:35.149  INFO baidu_netdisk_rust::autobackup::manager: 收到全局轮询事件: direction=Sync, poll_type=Interval
+2026-05-11 08:04:35.149  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询: 没有匹配的启用配置 (direction=Sync)
+2026-05-11 08:05:25.310  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:05:25.310  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:05:25.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:05:25.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:06:14.927  INFO baidu_netdisk_rust::persistence::manager: 执行定期 WAL 清理检查...
+2026-05-11 08:06:14.928  INFO baidu_netdisk_rust::persistence::recovery: 开始清理过期任务（保留天数: 7）
+2026-05-11 08:06:25.307  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:06:25.307  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:06:25.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:06:25.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:07:25.317  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:07:25.317  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:07:25.317  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:07:25.317  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:08:25.310  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:08:25.310  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:08:25.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:08:25.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:09:25.317  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:09:25.317  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:09:25.317  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:09:25.317  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:10:25.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:10:25.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:10:25.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:10:25.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:11:25.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:11:25.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:11:25.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:11:25.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:25.316  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:25.316  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:25.317  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:25.317  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:29.538  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:29.538  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:29.538  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:29.538  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:34.315  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:34.315  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:34.315  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:34.315  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:38.323  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:38.323  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:38.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:38.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:42.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:42.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:42.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:42.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:46.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:46.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:46.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:46.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:50.313  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:50.313  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:50.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:50.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:54.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:54.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:54.307  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:54.307  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:12:58.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:12:58.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:12:58.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:12:58.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:13:02.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:13:02.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:13:02.305  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:13:02.305  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:13:06.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:13:06.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:13:06.315  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:13:06.315  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:13:10.303  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:13:10.303  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:13:10.303  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:13:10.303  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:13:14.311  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:13:14.311  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:13:14.311  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:13:14.311  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:13:18.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:13:18.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:13:18.305  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:13:18.305  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:13:22.308  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:13:22.308  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:13:22.308  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:13:22.308  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:13:26.322  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:13:26.322  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:13:26.323  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:13:26.323  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:13:30.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:13:30.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:13:30.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:13:30.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:14:25.306  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:14:25.306  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:14:25.306  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:14:25.306  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:15:25.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:15:25.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:15:25.304  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:15:25.304  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:16:25.325  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:16:25.325  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:16:25.325  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:16:25.325  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:17:25.309  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:17:25.309  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:17:25.309  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:17:25.309  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:18:25.305  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:18:25.305  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:18:25.305  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:18:25.305  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:19:25.314  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:19:25.314  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:19:25.314  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:19:25.314  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:20:25.324  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:20:25.324  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:20:25.325  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:20:25.325  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:21:25.318  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:21:25.318  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:21:25.318  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:21:25.318  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:22:20.062  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:22:20.062  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:22:20.062  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:22:20.062  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:22:21.427  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:22:21.427  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:22:21.428  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:22:21.428  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:22:21.978  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:22:21.978  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:22:21.978  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:22:21.978  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:22:22.304  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:22:22.304  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:22:22.304  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:22:22.304  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:22:22.921  INFO baidu_netdisk_rust::server::handlers::auth: 🔍 API: 获取当前用户信息
+2026-05-11 08:22:22.921  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:22:22.921  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:22:22.921  WARN baidu_netdisk_rust::server::handlers::auth: ❌ 未找到会话，用户未登录
+2026-05-11 08:29:14.347  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Global interval poll triggered: Upload Interval
+2026-05-11 08:29:14.347  INFO baidu_netdisk_rust::autobackup::manager: 收到全局轮询事件: direction=Upload, poll_type=Interval
+2026-05-11 08:29:14.347  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询: 没有匹配的启用配置 (direction=Upload)
+2026-05-11 08:30:20.738  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Global interval poll triggered: Sync Interval
+2026-05-11 08:30:20.738  INFO baidu_netdisk_rust::autobackup::manager: 收到全局轮询事件: direction=Sync, poll_type=Interval
+2026-05-11 08:30:20.738  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询: 没有匹配的启用配置 (direction=Sync)

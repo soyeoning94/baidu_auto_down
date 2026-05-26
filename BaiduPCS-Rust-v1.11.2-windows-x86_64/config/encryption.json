@@ -1,0 +1,10 @@
+{
+  "current_key": {
+    "master_key": "ZYk9tpbgTMO5M3D+t5FLZm8Yna2hs/KnKBso2lbHXsk=",
+    "algorithm": "AES256-GCM",
+    "key_version": 1,
+    "created_at": 1774168310015,
+    "last_used_at": null
+  },
+  "key_history": []
+}

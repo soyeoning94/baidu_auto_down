@@ -1,0 +1,59 @@
+2026-05-11 08:43:56.259  INFO baidu_netdisk_rust::logging: 日志系统初始化完成: 目录="logs", 保留天数=7, 级别=info, 单文件最大=50.0MB
+2026-05-11 08:43:56.262  INFO baidu_netdisk_rust: Baidu Netdisk Rust v1.3.0 启动中...
+2026-05-11 08:43:56.265  INFO baidu_netdisk_rust::config: 配置文件加载成功: config/app.toml
+2026-05-11 08:43:56.308  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-05-11 08:43:56.308  INFO baidu_netdisk_rust::persistence::manager: 历史数据库初始化成功: "./config/baidu-pcs.db"
+2026-05-11 08:43:56.308  INFO baidu_netdisk_rust::persistence::manager: 持久化管理器已创建，WAL 目录: "./wal"
+2026-05-11 08:43:56.313  INFO baidu_netdisk_rust::persistence::manager: 后台刷写任务已启动，刷写间隔: 200ms
+2026-05-11 08:43:56.313  INFO baidu_netdisk_rust::persistence::manager: 后台清理任务已启动，保留天数: 7 天
+2026-05-11 08:43:56.313  INFO baidu_netdisk_rust::persistence::manager: 后台归档任务已启动，归档时间: 02:00
+2026-05-11 08:43:56.313  INFO baidu_netdisk_rust::server::state: 持久化管理器已启动
+2026-05-11 08:43:56.313  INFO baidu_netdisk_rust::server::state: WebSocket 管理器已创建
+2026-05-11 08:43:56.329  INFO baidu_netdisk_rust::server::state: 快照管理器已创建
+2026-05-11 08:43:56.330  INFO baidu_netdisk_rust::server::state: 内存监控器已创建
+2026-05-11 08:43:56.336  INFO baidu_netdisk_rust: ✓ 下载目录权限验证通过: "/app/downloads"
+2026-05-11 08:43:56.337  INFO baidu_netdisk_rust: Web 认证状态初始化完成 (模式: None)
+2026-05-11 08:43:56.341  INFO baidu_netdisk_rust: ✓ 找到前端资源目录: "/app/frontend/dist"
+2026-05-11 08:43:56.341  INFO baidu_netdisk_rust::auth::session: 🔍 从文件加载会话: ./config/session.json
+2026-05-11 08:43:56.342  WARN baidu_netdisk_rust::auth::session: ❌ 会话文件不存在: ./config/session.json
+2026-05-11 08:43:56.342  INFO baidu_netdisk_rust::server::websocket::manager: WebSocket 批量发送器已启动
+2026-05-11 08:43:56.342  INFO baidu_netdisk_rust::server::state: WebSocket 批量发送器已启动
+2026-05-11 08:43:56.342  INFO baidu_netdisk_rust::server::state: 内存监控器已启动
+2026-05-11 08:43:56.342  INFO baidu_netdisk_rust::common::memory_monitor: 内存监控器启动，采样间隔: 30s，异常阈值: 500 MB，绝对阈值: 2048 MB
+2026-05-11 08:43:56.342  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 0 MB -> 18 MB
+2026-05-11 08:43:56.343  INFO baidu_netdisk_rust::autobackup::manager: 未找到已保存的加密密钥
+2026-05-11 08:43:56.350  INFO baidu_netdisk_rust::autobackup::persistence: 备份任务数据库表初始化完成
+2026-05-11 08:43:56.350  INFO baidu_netdisk_rust::autobackup::manager: 备份任务持久化管理器已创建
+2026-05-11 08:43:56.365  INFO baidu_netdisk_rust::autobackup::scan_cache: scan_cache 表初始化完成
+2026-05-11 08:43:56.366  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复的备份任务
+2026-05-11 08:43:56.371  INFO baidu_netdisk_rust::persistence::history_db: 历史数据库表初始化完成
+2026-05-11 08:43:56.372  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置 WebSocket 管理器（Weak 引用）
+2026-05-11 08:43:56.372  INFO baidu_netdisk_rust::autobackup::manager: 自动备份管理器已设置代理配置
+2026-05-11 08:43:56.372  INFO baidu_netdisk_rust::autobackup::manager: 更新自动备份全局触发配置
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Poll scheduler starting for global_upload_interval, initial delay: 1537.197361497s
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_interval
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传间隔轮询: 每 30 分钟
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_upload_scheduled
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::manager: 已创建上传指定时间轮询: 02:00
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_download_scheduled
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::manager: 已创建下载指定时间轮询: 02:00
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_sync_interval
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::manager: 已创建同步间隔轮询: 每 30 分钟
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Added poll schedule for config: global_sync_scheduled
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::manager: 已创建同步指定时间轮询: 02:00
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::manager: 全局轮询配置更新完成，当前活跃轮询数: 5
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::scheduler::poll_scheduler: Poll scheduler starting for global_sync_interval, initial delay: 1882.936184521s
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::manager: 没有需要恢复执行的 Queued 任务
+2026-05-11 08:43:56.373  WARN baidu_netdisk_rust::autobackup::manager: 上传管理器未设置，无法启动上传通知监听器
+2026-05-11 08:43:56.373  WARN baidu_netdisk_rust::autobackup::manager: 下载管理器未设置，无法启动下载通知监听器
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::server::state: 自动备份管理器初始化完成
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust: 应用状态初始化完成
+2026-05-11 08:43:56.373  INFO baidu_netdisk_rust::autobackup::manager: 自动备份事件消费循环已启动（使用 TaskController 并发控制）
+2026-05-11 08:43:56.374  INFO baidu_netdisk_rust::autobackup::manager: 🚀 备份任务统一通知监听循环已启动
+2026-05-11 08:43:56.374  INFO baidu_netdisk_rust::autobackup::manager: 备份任务统一通知监听循环已停止
+2026-05-11 08:43:56.374  INFO baidu_netdisk_rust: 服务器启动在: http://0.0.0.0:18888
+2026-05-11 08:43:56.374  INFO baidu_netdisk_rust: API 基础路径: http://0.0.0.0:18888/api/v1
+2026-05-11 08:43:56.374  INFO baidu_netdisk_rust: WebSocket: ws://0.0.0.0:18888/api/v1/ws
+2026-05-11 08:43:56.374  INFO baidu_netdisk_rust: 健康检查: http://0.0.0.0:18888/health
+2026-05-11 08:43:56.374  INFO baidu_netdisk_rust: 前端页面: http://0.0.0.0:18888/
+2026-05-11 08:44:28.516  INFO baidu_netdisk_rust::common::memory_monitor: 内存峰值更新: 18 MB -> 21 MB
