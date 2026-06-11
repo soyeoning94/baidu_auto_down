@@ -1,10 +1,10 @@
 # 后端运行时产生的临时文件
-BaiduPCS-Rust-v1.11.2-windows-x86_64/wal/
-BaiduPCS-Rust-v1.11.2-windows-x86_64/logs/
-BaiduPCS-Rust-v1.11.2-windows-x86_64/config/baidu-pcs.db
-BaiduPCS-Rust-v1.11.2-windows-x86_64/config/baidu-pcs.db-shm
-BaiduPCS-Rust-v1.11.2-windows-x86_64/config/baidu-pcs.db-wal
-BaiduPCS-Rust-v1.11.2-windows-x86_64/config/session.json
+BaiduPCS-Rust-v2.0.1-windows-x86_64/wal/
+BaiduPCS-Rust-v2.0.1-windows-x86_64/logs/
+BaiduPCS-Rust-v2.0.1-windows-x86_64/config/baidu-pcs.db
+BaiduPCS-Rust-v2.0.1-windows-x86_64/config/baidu-pcs.db-shm
+BaiduPCS-Rust-v2.0.1-windows-x86_64/config/baidu-pcs.db-wal
+BaiduPCS-Rust-v2.0.1-windows-x86_64/config/session.json
 
 # Bot运行时状态文件（本地记录，不需要提交）
 .tg_bot_state.json

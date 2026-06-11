@@ -84,6 +84,7 @@ APP_HTML = """
     .mini .v { font-size: 13px; line-height: 1.45; word-break: break-all; }
     .bar { height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 12px; }
     .fill { height: 100%; background: var(--accent); }
+    .progress-detail { color: var(--muted); font-size: 13px; margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
     .error { margin-top: 10px; color: #991b1b; background: #fee2e2; border-radius: var(--radius); padding: 10px; font-size: 13px; white-space: pre-wrap; }
     .auth-card { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
     .qr { width: 240px; height: 240px; border: 1px solid var(--line); border-radius: var(--radius); display: grid; place-items: center; background: #fff; overflow: hidden; }
@@ -185,6 +186,8 @@ APP_HTML = """
       auth: ["登录状态", "管理百度网盘登录和下载主机状态。"]
     };
     function esc(v) { return String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"); }
+    function fmtSize(b) { if (!b || b <= 0) return "0 B"; const u=["B","KB","MB","GB","TB"], i=Math.min(Math.floor(Math.log(b)/Math.log(1024)), u.length-1); return (b/Math.pow(1024,i)).toFixed(i>0?2:0)+" "+u[i]; }
+    function fmtSpeed(bps) { if (!bps || bps <= 0) return "0 B/s"; if (bps >= 1048576) return (bps/1048576).toFixed(2)+" MB/s"; if (bps >= 1024) return (bps/1024).toFixed(1)+" KB/s"; return bps.toFixed(0)+" B/s"; }
     function setPage(name) {
       for (const page of ["submit", "tasks", "auth"]) document.getElementById("page-" + page).style.display = page === name ? "" : "none";
       for (const btn of document.querySelectorAll("[data-page]")) btn.classList.toggle("active", btn.dataset.page === name);
@@ -236,7 +239,7 @@ APP_HTML = """
             <div class="mini"><div class="k">本地路径</div><div class="v">${esc(t.local_path)}</div></div>
             <div class="mini"><div class="k">解压状态</div><div class="v">${esc(t.extract_status || "未处理")}${t.extract_target ? "<br>" + esc(t.extract_target) : ""}</div></div>
           </div>
-          ${t.progress ? `<div class="bar"><div class="fill" style="width:${percent}%"></div></div><div class="muted" style="margin-top:7px">进度 ${percent.toFixed(1)}% · 速度 ${esc(p.speed || 0)} B/s</div>` : ""}
+          ${t.progress ? `<div class="bar"><div class="fill" style="width:${percent}%"></div></div><div class="progress-detail">进度: ${p.file_count || "-"} 个文件 · 已下载: ${fmtSize(p.downloaded)} · 总大小: ${fmtSize(p.total)} · 速度: ${fmtSpeed(p.speed)}</div>` : ""}
           ${err ? `<div class="error">${esc(err)}</div>` : ""}
         </article>`;
       }).join("");

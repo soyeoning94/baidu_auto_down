@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import platform
 import queue
 import re
 import subprocess
@@ -460,30 +461,58 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) ->
     print(f"{'=' * 60}")
 
     if not check_backend():
-        msg = "后端服务未运行，请先启动 baidu-netdisk-rust.exe"
+        backend_name = "baidu-netdisk-rust.exe" if platform.system() == "Windows" else "baidu-netdisk-rust"
+        msg = f"后端服务未运行，请先启动 {backend_name}"
         update_task(tid, status="failed", error=msg)
         notify("❌ 转存失败", msg)
         send_task_message(chat_id, f"❌ {msg}", markdown=False)
         return
 
-    cmd = [str(SCRIPT_DIR / "cli_transfer.exe"), url, password, save_path]
-    if local_path:
-        cmd += ["--download", local_path]
-    result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    print(result.stdout.strip())
-
-    if result.returncode != 0:
-        err = result.stderr.strip() or result.stdout.strip() or "CLI 转存失败"
-        update_task(tid, status="failed", error=err)
-        notify("❌ 转存失败", f"链接: {url}\n错误: {err}")
-        send_task_message(chat_id, f"❌ 转存失败\n`{err}`")
-        return
-
     task_id = None
-    for line in result.stdout.splitlines():
-        if "任务ID:" in line:
-            task_id = line.split("任务ID:")[-1].strip()
-            break
+    is_windows = platform.system() == "Windows"
+    if is_windows:
+        cli_path = SCRIPT_DIR / "cli_transfer.exe"
+        if not cli_path.exists():
+            update_task(tid, status="failed", error="cli_transfer.exe 不存在")
+            notify("❌ 转存失败", "cli_transfer.exe 不存在")
+            send_task_message(chat_id, "❌ cli_transfer.exe 不存在", markdown=False)
+            return
+        cmd = [str(cli_path), url, password, save_path]
+        if local_path:
+            cmd += ["--download", local_path]
+        result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        print(result.stdout.strip())
+        if result.returncode != 0:
+            err = result.stderr.strip() or result.stdout.strip() or "CLI 转存失败"
+            update_task(tid, status="failed", error=err)
+            notify("❌ 转存失败", f"链接: {url}\n错误: {err}")
+            send_task_message(chat_id, f"❌ 转存失败\n`{err}`")
+            return
+        for line in result.stdout.splitlines():
+            if "任务ID:" in line:
+                task_id = line.split("任务ID:")[-1].strip()
+                break
+    else:
+        body = {"share_url": url, "password": password, "save_path": save_path, "auto_download": True, "save_fs_id": 0}
+        if local_path:
+            body["local_download_path"] = local_path
+        try:
+            resp = backend_api("POST", "/transfers", json=body, timeout=30)
+            payload = resp.json()
+            if resp.status_code != 200 or payload.get("code") != 0:
+                err = payload.get("message", "API 转存失败")
+                update_task(tid, status="failed", error=err)
+                notify("❌ 转存失败", f"链接: {url}\n错误: {err}")
+                send_task_message(chat_id, f"❌ 转存失败\n`{err}`")
+                return
+            task_id = payload.get("data", {}).get("task_id") or payload.get("task_id")
+        except Exception as exc:
+            err = f"API 转存请求异常: {exc}"
+            update_task(tid, status="failed", error=err)
+            notify("❌ 转存失败", err)
+            send_task_message(chat_id, f"❌ {err}", markdown=False)
+            return
+
     if not task_id:
         update_task(tid, status="failed", error="未获取到任务ID")
         return

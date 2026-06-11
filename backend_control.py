@@ -26,7 +26,7 @@ def env_int(name: str, default: int) -> int:
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-BACKEND_DIR = SCRIPT_DIR / "BaiduPCS-Rust-v1.11.2-windows-x86_64"
+BACKEND_DIR = SCRIPT_DIR / "BaiduPCS-Rust-v2.0.1-windows-x86_64"
 BACKEND_CONFIG_DIR = Path(
     env_str("BACKEND_CONFIG_DIR", str(BACKEND_DIR / "config"))
 ).expanduser()
