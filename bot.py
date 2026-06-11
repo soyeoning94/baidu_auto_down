@@ -13,7 +13,9 @@ from pathlib import Path
 
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    _dotenv_path = Path(__file__).resolve().parent / ".env"
+    if _dotenv_path.exists():
+        load_dotenv(_dotenv_path)
 except ImportError:
     pass
 import time
