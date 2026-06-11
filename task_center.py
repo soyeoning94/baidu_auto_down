@@ -7,6 +7,7 @@ import os
 import platform
 import queue
 import re
+import requests
 import subprocess
 import threading
 from pathlib import Path
