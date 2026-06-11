@@ -42,9 +42,7 @@ MY_USER_ID = env_int("MY_USER_ID", 7140263320)
 POLL_INTERVAL = env_int("POLL_INTERVAL", 3)
 DEFAULT_SAVE_PATH = env_str("DEFAULT_SAVE_PATH", "/TG自动转存")
 DEFAULT_LOCAL_PATH = env_str("DEFAULT_LOCAL_PATH", r"G:\baidu_auto_down")
-PUSH_URL = env_str(
-    "PUSH_URL",
-    "",
+PUSH_URL = env_str("PUSH_URL", "")
 BACKEND_URL = env_str("BACKEND_URL", "http://127.0.0.1:18888").rstrip("/")
 DASHBOARD_PORT = env_int("DASHBOARD_PORT", 5000)
 DASHBOARD_PUBLIC_URL = env_str("DASHBOARD_PUBLIC_URL", f"http://127.0.0.1:{DASHBOARD_PORT}")

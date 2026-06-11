@@ -91,7 +91,7 @@ QR_LOCK = threading.Lock()
 
 APP_ROLE = env_str("APP_ROLE", "all").lower()
 ENABLE_TG_BOT = env_int("ENABLE_TG_BOT", 0)
-WEB_PASSWORD = env_str("WEB_PASSWORD", "admin")
+WEB_PASSWORD = env_str("WEB_PASSWORD", "666666")
 WEB_SECRET_KEY = env_str("WEB_SECRET_KEY", "change-me")
 AGENT_TOKEN = env_str("AGENT_TOKEN", "change-me")
 AGENT_SERVER_URL = env_str("AGENT_SERVER_URL", "").rstrip("/")
