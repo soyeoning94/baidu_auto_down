@@ -17,5 +17,6 @@ COPY bot.py ./
 COPY backend_control.py ./
 COPY dashboard.py ./
 COPY extractor.py ./
+COPY task_store.py ./
 
 CMD ["python", "-X", "utf8", "tg_bot.py"]

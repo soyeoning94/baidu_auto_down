@@ -1,359 +1,373 @@
 from __future__ import annotations
 
+from functools import wraps
 from typing import Any, Callable
 
 try:
-    from flask import Flask, jsonify, render_template_string, request
+    from flask import Flask, jsonify, redirect, render_template_string, request, session
 
     FLASK_AVAILABLE = True
 except ModuleNotFoundError:
     Flask = None  # type: ignore[assignment]
-    jsonify = render_template_string = request = None  # type: ignore[assignment]
+    jsonify = redirect = render_template_string = request = session = None  # type: ignore[assignment]
     FLASK_AVAILABLE = False
 
 
-DASHBOARD_HTML = """
+APP_HTML = """
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baidu Bot Console</title>
+  <title>百度网盘任务中心</title>
   <style>
     :root {
-      --bg: #09101b;
-      --bg2: #0f172a;
-      --panel: rgba(15, 23, 42, 0.58);
-      --line: rgba(255, 255, 255, 0.1);
-      --text: #e5eefb;
-      --sub: #9fb2cf;
-      --mint: #6ee7b7;
-      --blue: #7dd3fc;
-      --rose: #fda4af;
-      --violet: #c4b5fd;
-      --amber: #fcd34d;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
-      --radius: 24px;
+      --bg: #f6f8fb;
+      --side: #101828;
+      --surface: #ffffff;
+      --surface-2: #eef3f8;
+      --line: #d9e1ea;
+      --text: #172033;
+      --muted: #637083;
+      --accent: #2563eb;
+      --accent-2: #059669;
+      --danger: #dc2626;
+      --warn: #b45309;
+      --radius: 8px;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--text); }
-    body {
-      background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 30%),
-        radial-gradient(circle at top right, rgba(196, 181, 253, 0.18), transparent 28%),
-        radial-gradient(circle at bottom left, rgba(110, 231, 183, 0.12), transparent 30%),
-        linear-gradient(145deg, var(--bg) 0%, #111827 48%, var(--bg2) 100%);
-      padding: 28px;
-    }
-    .shell { max-width: 1500px; margin: 0 auto; display: grid; gap: 22px; }
-    .glass {
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    .hero { padding: 28px; display: grid; grid-template-columns: 2.2fr 1fr; gap: 18px; }
-    .title { font-size: 34px; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 10px; }
-    .subtitle { color: var(--sub); font-size: 15px; line-height: 1.7; max-width: 760px; }
-    .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-    .chip { padding: 10px 14px; border-radius: 999px; font-size: 13px; color: #dbeafe; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.04); }
-    .hero-side { border-left: 1px solid rgba(255,255,255,.08); padding-left: 18px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-    .meta-label { color: var(--sub); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
-    .meta-value { font-size: 16px; font-weight: 600; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .stat-card { padding: 22px; }
-    .stat-label { color: var(--sub); font-size: 13px; margin-bottom: 12px; }
-    .stat-value { font-size: 34px; font-weight: 700; }
-    .mint { color: var(--mint); } .blue { color: var(--blue); } .rose { color: var(--rose); } .violet { color: var(--violet); }
-    .grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
-    .panel { padding: 22px; }
-    .panel h2 { margin: 0 0 16px; font-size: 18px; font-weight: 700; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
-    button {
-      border: 0; border-radius: 14px; padding: 11px 16px; font-size: 14px; font-weight: 600; color: #eff6ff; cursor: pointer;
-      transition: transform .16s ease, opacity .16s ease, background .16s ease;
-      background: linear-gradient(135deg, rgba(96,165,250,.55), rgba(76, 29, 149, .55));
-      box-shadow: 0 14px 30px rgba(15, 23, 42, .25);
-    }
-    button.secondary { background: rgba(255,255,255,.08); }
-    button.warn { background: linear-gradient(135deg, rgba(251,191,36,.65), rgba(234,88,12,.6)); }
-    button.danger { background: linear-gradient(135deg, rgba(251,113,133,.65), rgba(190,24,93,.6)); }
-    button:hover { transform: translateY(-1px); opacity: .96; }
-    .status-box {
-      margin-top: 14px; padding: 14px 16px; border-radius: 18px; border: 1px solid rgba(255,255,255,.06);
-      background: rgba(255,255,255,.03); color: var(--sub); font-size: 14px; line-height: 1.65; min-height: 72px; white-space: pre-wrap;
-    }
-    .qr-wrap { display: grid; grid-template-columns: 190px 1fr; gap: 18px; align-items: center; }
-    .qr-box {
-      width: 190px; height: 190px; border-radius: 24px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .qr-box img { width: 100%; height: 100%; object-fit: contain; background: white; }
-    .qr-empty { color: var(--sub); font-size: 13px; text-align: center; padding: 20px; }
-    .kv { display: grid; gap: 10px; margin-top: 8px; }
-    .kv-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; font-size: 14px; }
-    .kv-row .k { color: var(--sub); }
-    .settings-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
-    .field { padding: 14px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); }
-    .field label { display: block; color: var(--sub); font-size: 13px; margin-bottom: 8px; }
-    .field input { width: 100%; border: none; outline: none; padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,.06); color: var(--text); font-size: 16px; }
-    .tasks { display: grid; gap: 16px; }
-    .task { padding: 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.035); }
-    .task-top { display: flex; gap: 12px; justify-content: space-between; align-items: start; margin-bottom: 14px; }
-    .task-title { font-size: 18px; font-weight: 700; }
-    .task-sub { color: var(--sub); font-size: 12px; margin-top: 6px; }
-    .pill { border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(148,163,184,.2); white-space: nowrap; }
-    .pill.done { background: rgba(34,197,94,.22); color: #86efac; }
-    .pill.run { background: rgba(59,130,246,.22); color: #93c5fd; }
-    .pill.err { background: rgba(244,63,94,.22); color: #fecdd3; }
-    .pill.wait { background: rgba(148,163,184,.18); color: #cbd5e1; }
-    .task-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
-    .mini { padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.05); }
-    .mini .k { color: var(--sub); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
-    .mini .v { font-size: 13px; word-break: break-all; line-height: 1.5; }
-    .progress { margin-top: 4px; border-top: 1px solid rgba(255,255,255,.06); padding-top: 14px; }
-    .bar { width: 100%; height: 10px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); margin-bottom: 10px; }
-    .fill { height: 100%; background: linear-gradient(90deg, #67e8f9, #818cf8, #a78bfa); border-radius: 999px; }
-    .progress-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--sub); }
-    .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .check { border-radius: 999px; padding: 8px 12px; font-size: 12px; background: rgba(255,255,255,.05); color: #b7c8df; }
-    .check.ok { color: var(--mint); }
-    .warn-box { margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: rgba(244,63,94,.12); color: #fecdd3; font-size: 13px; line-height: 1.55; white-space: pre-wrap; }
-    .empty { color: var(--sub); text-align: center; padding: 40px 12px; font-size: 14px; }
-    @media (max-width: 1180px) {
-      .hero, .grid { grid-template-columns: 1fr; }
-      .hero-side { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; }
-      .task-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 760px) {
-      body { padding: 16px; }
-      .stats, .settings-form, .task-grid, .qr-wrap { grid-template-columns: 1fr; }
-      .title { font-size: 28px; }
-      .qr-box { width: 100%; max-width: 260px; margin: 0 auto; }
-      .kv-row { grid-template-columns: 1fr; }
-      .task-top { flex-direction: column; }
+    html, body { margin: 0; min-height: 100%; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--text); background: var(--bg); }
+    button, input, textarea { font: inherit; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 232px 1fr; }
+    .sidebar { background: var(--side); color: #fff; padding: 22px 16px; display: flex; flex-direction: column; gap: 18px; }
+    .brand { font-size: 18px; font-weight: 700; padding: 0 8px 10px; }
+    .nav { display: grid; gap: 8px; }
+    .nav button { border: 0; border-radius: var(--radius); padding: 12px 14px; text-align: left; color: #cbd5e1; background: transparent; cursor: pointer; }
+    .nav button.active { background: #24324a; color: #fff; }
+    .main { padding: 24px; max-width: 1240px; width: 100%; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+    h1 { font-size: 24px; margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; gap: 16px; }
+    .two { grid-template-columns: 1fr 1fr; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .panel h2 { margin: 0 0 14px; font-size: 17px; }
+    .form { display: grid; gap: 13px; }
+    label { display: grid; gap: 7px; font-size: 13px; font-weight: 600; }
+    input, textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 12px; background: #fff; color: var(--text); outline: none; }
+    textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button.primary, button.secondary, button.danger, button.warn { border: 0; border-radius: var(--radius); padding: 11px 15px; font-weight: 700; cursor: pointer; }
+    button.primary { background: var(--accent); color: #fff; }
+    button.secondary { background: var(--surface-2); color: var(--text); }
+    button.danger { background: var(--danger); color: #fff; }
+    button.warn { background: #f59e0b; color: #111827; }
+    .advanced summary { cursor: pointer; color: var(--accent); font-weight: 700; margin: 4px 0 10px; }
+    .notice { border-radius: var(--radius); padding: 12px 14px; font-size: 14px; line-height: 1.6; background: var(--surface-2); color: var(--text); white-space: pre-wrap; }
+    .notice.ok { background: #dcfce7; color: #14532d; }
+    .notice.err { background: #fee2e2; color: #7f1d1d; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+    .stat .value { font-size: 26px; font-weight: 800; margin-top: 6px; }
+    .tasks { display: grid; gap: 12px; }
+    .task { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px; }
+    .task-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .task-title { font-weight: 800; word-break: break-word; }
+    .pill { white-space: nowrap; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; background: #e2e8f0; color: #334155; }
+    .pill.running, .pill.claimed, .pill.queued, .pill.stale { background: #dbeafe; color: #1d4ed8; }
+    .pill.completed { background: #dcfce7; color: #166534; }
+    .pill.failed, .pill.cancelled { background: #fee2e2; color: #991b1b; }
+    .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .mini { background: #f8fafc; border: 1px solid #e5edf5; border-radius: var(--radius); padding: 10px; min-width: 0; }
+    .mini .k { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+    .mini .v { font-size: 13px; line-height: 1.45; word-break: break-all; }
+    .bar { height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 12px; }
+    .fill { height: 100%; background: var(--accent); }
+    .error { margin-top: 10px; color: #991b1b; background: #fee2e2; border-radius: var(--radius); padding: 10px; font-size: 13px; white-space: pre-wrap; }
+    .auth-card { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
+    .qr { width: 240px; height: 240px; border: 1px solid var(--line); border-radius: var(--radius); display: grid; place-items: center; background: #fff; overflow: hidden; }
+    .qr img { width: 100%; height: 100%; object-fit: contain; }
+    .login { min-height: 100vh; display: grid; place-items: center; padding: 18px; }
+    .login .panel { width: min(420px, 100%); }
+    .mobile-tabs { display: none; }
+    @media (max-width: 820px) {
+      .app { display: block; padding-bottom: 72px; }
+      .sidebar { display: none; }
+      .main { padding: 16px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .two, .details, .auth-card, .stats { grid-template-columns: 1fr; }
+      .task-head { flex-direction: column; }
+      .qr { width: 100%; max-width: 280px; height: auto; aspect-ratio: 1; margin: 0 auto; }
+      .mobile-tabs { position: fixed; display: grid; grid-template-columns: repeat(3, 1fr); left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); z-index: 10; }
+      .mobile-tabs button { border: 0; background: #fff; color: var(--muted); padding: 11px 4px; font-size: 13px; font-weight: 800; }
+      .mobile-tabs button.active { color: var(--accent); }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <section class="hero glass">
-      <div>
-        <div class="title">Baidu Auto Console</div>
-        <div class="subtitle">
-          这是你的 TG 下载机器人控制台。这里会同时展示后端登录状态、二维码登录、下载并发设置、任务队列、自动解压结果，以及网页侧的一键控制能力。
-        </div>
-        <div class="chips" id="hero-chips"></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">百度网盘任务中心</div>
+      <nav class="nav">
+        <button data-page="submit" class="active">提交任务</button>
+        <button data-page="tasks">任务列表</button>
+        <button data-page="auth">登录状态</button>
+      </nav>
+      <div class="muted" id="side-status">加载中...</div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><h1 id="page-title">提交任务</h1><div class="muted" id="page-subtitle">粘贴百度网盘链接，服务器会先保存任务。</div></div>
+        <div class="actions"><button class="secondary" onclick="refreshAll()">刷新</button><button class="secondary" onclick="logoutWeb()">退出网页</button></div>
       </div>
-      <div class="hero-side">
-        <div><div class="meta-label">控制台地址</div><div class="meta-value" id="meta-url">-</div></div>
-        <div><div class="meta-label">最近刷新</div><div class="meta-value" id="meta-updated">-</div></div>
-        <div><div class="meta-label">当前执行</div><div class="meta-value" id="meta-current">空闲</div></div>
-      </div>
-    </section>
-    <section class="stats">
-      <div class="stat-card glass"><div class="stat-label">总任务</div><div class="stat-value violet" id="stat-total">0</div></div>
-      <div class="stat-card glass"><div class="stat-label">进行中 / 待下载</div><div class="stat-value blue" id="stat-running">0</div></div>
-      <div class="stat-card glass"><div class="stat-label">已完成</div><div class="stat-value mint" id="stat-done">0</div></div>
-      <div class="stat-card glass"><div class="stat-label">失败 / 超时</div><div class="stat-value rose" id="stat-error">0</div></div>
-    </section>
-    <section class="grid">
-      <div class="panel glass">
-        <h2>登录与控制</h2>
-        <div class="toolbar">
-          <button onclick="generateQr()">生成登录二维码</button>
-          <button class="secondary" onclick="checkQrStatus()">检查扫码状态</button>
-          <button class="secondary" onclick="sendQrToTelegram()">发到 Telegram</button>
-          <button class="danger" onclick="logoutBackend()">退出登录</button>
-        </div>
-        <div class="status-box" id="auth-status">等待加载登录状态…</div>
-        <div class="qr-wrap" style="margin-top:18px;">
-          <div class="qr-box" id="qr-box"><div class="qr-empty">点击“生成登录二维码”</div></div>
-          <div>
-            <div class="kv">
-              <div class="kv-row"><div class="k">当前登录状态</div><div id="user-text">-</div></div>
-              <div class="kv-row"><div class="k">二维码 sign</div><div id="qr-sign">-</div></div>
-              <div class="kv-row"><div class="k">二维码生成时间</div><div id="qr-time">-</div></div>
-              <div class="kv-row"><div class="k">最近二维码状态</div><div id="qr-status">-</div></div>
-            </div>
+
+      <section id="page-submit" class="grid two">
+        <div class="panel">
+          <h2>自动解析</h2>
+          <div class="form">
+            <label>粘贴整段分享内容<textarea id="raw-input" placeholder="例如：https://pan.baidu.com/s/1w6mOjyFYn9jo4R3qawbFhA?pwd=1234 解压码: abcd"></textarea></label>
+            <div class="actions"><button class="secondary" onclick="parseRaw()">自动解析</button></div>
+            <div id="parse-result" class="notice">解析结果会自动填入右侧表单。</div>
           </div>
         </div>
-      </div>
-      <div class="panel glass">
-        <h2>任务队列与下载设置</h2>
-        <div class="toolbar">
-          <button class="warn" onclick="pauseAll()">暂停全部任务</button>
-          <button onclick="resumeAll()">恢复全部任务</button>
-          <button class="secondary" onclick="clearCompleted()">清理已完成</button>
-          <button class="secondary" onclick="clearFailed()">清理失败</button>
-        </div>
-        <div class="status-box" id="queue-status">等待加载任务状态…</div>
-        <div class="settings-form">
-          <div class="field"><label>全局下载线程数</label><input id="threads-input" type="number" min="1" max="32" /></div>
-          <div class="field"><label>同时下载文件数</label><input id="concurrent-input" type="number" min="1" max="16" /></div>
-        </div>
-        <div class="toolbar" style="margin-top:14px;"><button onclick="saveSettings()">保存下载设置</button></div>
-        <div class="status-box" id="settings-status">修改后会写入后端 app.toml。为避免中断当前任务，这里默认不强制重启后端。</div>
-      </div>
-    </section>
-    <section class="panel glass">
-      <h2>任务明细</h2>
-      <div class="tasks" id="task-list"><div class="empty">暂无任务，等待 TG 消息进入队列。</div></div>
-    </section>
-  </div>
-  <script>
-    let latestState = null;
-    function esc(v) { return String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"); }
-    function statusPill(status) {
-      if (status === "已完成") return "pill done";
-      if (["下载中", "转存中", "等待中", "待下载"].includes(status)) return "pill run";
-      if (["错误", "转存失败", "下载失败", "超时"].includes(status)) return "pill err";
-      return "pill wait";
-    }
-    function checkChip(ok, label) { return `<span class="check ${ok ? "ok" : ""}">${ok ? "✅" : "⬜"} ${esc(label)}</span>`; }
-    function fmtSize(bytes) {
-      const n = Number(bytes || 0); if (!n) return "0 B";
-      const units = ["B", "KB", "MB", "GB", "TB"]; const idx = Math.floor(Math.log(n) / Math.log(1024));
-      return (n / Math.pow(1024, idx)).toFixed(2) + " " + units[idx];
-    }
-    function fmtSpeed(v) { const n = Number(v || 0); return n > 0 ? fmtSize(n) + "/s" : "0 B/s"; }
-    function fmtRemain(sec) {
-      const s = Number(sec || 0); if (!s) return "-";
-      if (s < 60) return `${s}秒`; if (s < 3600) return `${Math.floor(s / 60)}分${s % 60}秒`;
-      return `${Math.floor(s / 3600)}时${Math.floor((s % 3600) / 60)}分`;
-    }
-    function renderHero(state) {
-      const chips = [`后端：${state.backend_healthy ? "在线" : "离线"}`, `登录：${esc(state.backend_user_text)}`, `队列：${state.queue_paused ? "已暂停" : "运行中"}`, `待处理：${state.queue_size}`];
-      document.getElementById("hero-chips").innerHTML = chips.map(v => `<span class="chip">${v}</span>`).join("");
-      document.getElementById("meta-url").textContent = state.dashboard_url;
-      document.getElementById("meta-updated").textContent = state.updated_at;
-      document.getElementById("meta-current").textContent = state.current_task_id ? `${state.current_task_id} · ${state.current_action || "处理中"}` : "空闲";
-    }
-    function renderStats(tasks) {
-      document.getElementById("stat-total").textContent = tasks.length;
-      document.getElementById("stat-running").textContent = tasks.filter(t => ["下载中", "转存中", "等待中", "待下载"].includes(t.status)).length;
-      document.getElementById("stat-done").textContent = tasks.filter(t => t.status === "已完成").length;
-      document.getElementById("stat-error").textContent = tasks.filter(t => ["错误", "转存失败", "下载失败", "超时"].includes(t.status)).length;
-    }
-    function renderAuth(state) {
-      document.getElementById("auth-status").textContent =
-        `后端状态：${state.backend_healthy ? "在线" : "离线"}\n` +
-        `百度登录：${state.backend_user_text}\n` +
-        `提示：Docker 部署时可以直接打开 Web 页面扫码，也可以点“发到 Telegram”把二维码发到当前 Bot 对话。`;
-      const qr = state.qr_state || {};
-      document.getElementById("user-text").textContent = state.backend_user_text || "-";
-      document.getElementById("qr-sign").textContent = qr.sign || "-";
-      document.getElementById("qr-time").textContent = qr.created_at ? new Date(qr.created_at * 1000).toLocaleString("zh-CN") : "-";
-      document.getElementById("qr-status").textContent = qr.last_status || "-";
-      const qrBox = document.getElementById("qr-box");
-      qrBox.innerHTML = qr.image_base64 ? `<img alt="qr" src="${qr.image_base64}" />` : `<div class="qr-empty">点击“生成登录二维码”</div>`;
-    }
-    function renderQueue(state) {
-      const current = state.current_task_id ? `${state.current_task_id} · ${state.current_action || "处理中"}` : "空闲";
-      document.getElementById("queue-status").textContent = `队列状态：${state.queue_paused ? "已暂停" : "运行中"}\n排队任务数：${state.queue_size}\n当前执行：${current}`;
-      document.getElementById("threads-input").value = state.settings.max_global_threads ?? "";
-      document.getElementById("concurrent-input").value = state.settings.max_concurrent_tasks ?? "";
-    }
-    function renderTasks(tasks) {
-      const wrap = document.getElementById("task-list");
-      if (!tasks.length) { wrap.innerHTML = `<div class="empty">暂无任务，等待 TG 消息进入队列。</div>`; return; }
-      wrap.innerHTML = tasks.map(t => {
-        const p = t.progress;
-        return `
-          <article class="task">
-            <div class="task-top">
-              <div>
-                <div class="task-title">${esc(t.file_name || "（等待文件名）")}</div>
-                <div class="task-sub">任务ID ${esc(t.id)} · 创建 ${esc(t.created_at)} · 更新 ${esc(t.updated_at)}${t.elapsed ? ` · 耗时 ${esc(t.elapsed)}` : ""}</div>
+        <div class="panel">
+          <h2>提交下载任务</h2>
+          <div class="form">
+            <label>百度网盘链接<input id="url" placeholder="https://pan.baidu.com/s/xxxxxxx" /></label>
+            <label>提取码<input id="share-code" maxlength="16" placeholder="例如 1234" /></label>
+            <label>解压码<input id="extract-code" placeholder="不填则不自动解压" /></label>
+            <details class="advanced">
+              <summary>高级保存路径</summary>
+              <div class="form">
+                <label>网盘保存路径<input id="save-path" /></label>
+                <label>本地保存路径<input id="local-path" /></label>
               </div>
-              <div class="${statusPill(t.status)}">${esc(t.status)}</div>
+            </details>
+            <div class="actions"><button class="primary" onclick="submitTask()">提交任务</button></div>
+            <div id="submit-result" class="notice">下载主机离线时，任务会先留在服务器队列中。</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-tasks" style="display:none">
+        <div class="stats" id="stats"></div>
+        <div class="tasks" id="task-list" style="margin-top:14px"></div>
+      </section>
+
+      <section id="page-auth" class="grid">
+        <div class="panel auth-card">
+          <div class="qr" id="qr-box">未生成二维码</div>
+          <div class="grid">
+            <h2>百度网盘登录与主机状态</h2>
+            <div id="auth-status" class="notice">加载中...</div>
+            <div class="actions">
+              <button class="primary" onclick="generateQr()">生成登录二维码</button>
+              <button class="secondary" onclick="checkQr()">检查扫码状态</button>
+              <button class="danger" onclick="logoutBackend()">退出百度登录</button>
             </div>
-            <div class="task-grid">
-              <div class="mini"><div class="k">分享链接</div><div class="v">${esc(t.url)}</div></div>
-              <div class="mini"><div class="k">网盘保存目录</div><div class="v">${esc(t.save_path)}</div></div>
-              <div class="mini"><div class="k">本地保存目录</div><div class="v">${esc(t.local_path)}</div></div>
-              <div class="mini"><div class="k">提取码</div><div class="v">${esc(t.password || "-")}</div></div>
-              <div class="mini"><div class="k">解压码</div><div class="v">${esc(t.extract_code || "-")}</div></div>
-              <div class="mini"><div class="k">解压状态</div><div class="v">${esc(t.extract_status || "未处理")}${t.extract_target ? `<br><span style="color:#9fb2cf">${esc(t.extract_target)}</span>` : ""}</div></div>
-            </div>
-            ${p ? `<div class="progress"><div class="bar"><div class="fill" style="width:${Math.min(Number(p.percent || 0), 100)}%"></div></div><div class="progress-meta"><span>进度 ${Number(p.percent || 0).toFixed(1)}%</span><span>已下载 ${fmtSize(p.downloaded)}</span><span>总大小 ${fmtSize(p.total)}</span><span>速度 ${fmtSpeed(p.speed)}</span><span>剩余 ${fmtRemain(p.remaining_sec)}</span><span>文件数 ${p.file_count}</span></div></div>` : ""}
-            <div class="checks">
-              ${checkChip(t.bot_received, "Bot 已收到")}
-              ${checkChip(t.downloading, "正在下载")}
-              ${checkChip(t.notify_downloading, "已推送下载中")}
-              ${checkChip(t.download_done, "下载完成")}
-              ${checkChip(t.notify_done, "已推送完成")}
-            </div>
-            ${(t.error || t.extract_error) ? `<div class="warn-box">${esc(t.error || t.extract_error)}</div>` : ""}
-          </article>
-        `;
-      }).join("");
+            <div id="auth-action" class="notice">二维码用于登录下载主机上的 BaiduPCS-Rust 后端。</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <nav class="mobile-tabs">
+    <button data-page="submit" class="active">提交</button>
+    <button data-page="tasks">任务</button>
+    <button data-page="auth">登录</button>
+  </nav>
+  <script>
+    let state = null;
+    const titles = {
+      submit: ["提交任务", "粘贴百度网盘链接，服务器会先保存任务。"],
+      tasks: ["任务列表", "查看等待、下载、完成和解压失败状态。"],
+      auth: ["登录状态", "管理百度网盘登录和下载主机状态。"]
+    };
+    function esc(v) { return String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"); }
+    function setPage(name) {
+      for (const page of ["submit", "tasks", "auth"]) document.getElementById("page-" + page).style.display = page === name ? "" : "none";
+      for (const btn of document.querySelectorAll("[data-page]")) btn.classList.toggle("active", btn.dataset.page === name);
+      document.getElementById("page-title").textContent = titles[name][0];
+      document.getElementById("page-subtitle").textContent = titles[name][1];
     }
-    async function fetchState() {
-      const resp = await fetch("/api/state"); latestState = await resp.json();
-      renderHero(latestState); renderStats(latestState.tasks || []); renderAuth(latestState); renderQueue(latestState); renderTasks(latestState.tasks || []);
-    }
-    async function postJson(url, body) {
-      const resp = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : "{}" });
+    document.querySelectorAll("[data-page]").forEach(btn => btn.addEventListener("click", () => setPage(btn.dataset.page)));
+    async function api(url, opts = {}) {
+      const resp = await fetch(url, opts);
+      if (resp.status === 401) location.href = "/login";
       return await resp.json();
     }
-    async function generateQr() { const data = await postJson("/api/auth/qrcode/generate"); document.getElementById("auth-status").textContent = data.message || "二维码已生成"; await fetchState(); }
-    async function checkQrStatus() {
-      const sign = latestState?.qr_state?.sign; const resp = await fetch("/api/auth/qrcode/status" + (sign ? `?sign=${encodeURIComponent(sign)}` : ""));
-      const data = await resp.json(); document.getElementById("auth-status").textContent = data.message || JSON.stringify(data.payload || {}, null, 2); await fetchState();
+    async function refreshAll() {
+      state = await api("/api/state");
+      renderDefaults(); renderStatus(); renderTasks(); renderAuth();
     }
-    async function sendQrToTelegram() { const data = await postJson("/api/actions/send-qrcode-to-tg"); document.getElementById("auth-status").textContent = data.message || "已发送"; await fetchState(); }
-    async function logoutBackend() { const data = await postJson("/api/auth/logout"); document.getElementById("auth-status").textContent = data.message || "已退出登录"; await fetchState(); }
-    async function pauseAll() { const data = await postJson("/api/actions/pause-all"); document.getElementById("queue-status").textContent = data.message || "已暂停"; await fetchState(); }
-    async function resumeAll() { const data = await postJson("/api/actions/resume-all"); document.getElementById("queue-status").textContent = data.message || "已恢复"; await fetchState(); }
-    async function clearCompleted() { const data = await postJson("/api/actions/clear-completed"); document.getElementById("queue-status").textContent = data.message || "已清理"; await fetchState(); }
-    async function clearFailed() { const data = await postJson("/api/actions/clear-failed"); document.getElementById("queue-status").textContent = data.message || "已清理"; await fetchState(); }
-    async function saveSettings() {
-      const threads = Number(document.getElementById("threads-input").value || 0);
-      const concurrent = Number(document.getElementById("concurrent-input").value || 0);
-      const data = await postJson("/api/actions/settings", { max_global_threads: threads, max_concurrent_tasks: concurrent });
-      document.getElementById("settings-status").textContent = data.message || "设置已保存"; await fetchState();
+    function renderDefaults() {
+      if (!document.getElementById("save-path").value) document.getElementById("save-path").value = state.defaults.save_path || "";
+      if (!document.getElementById("local-path").value) document.getElementById("local-path").value = state.defaults.local_path || "";
     }
-    fetchState(); setInterval(fetchState, 4000);
+    function renderStatus() {
+      const text = `后端：${state.backend_healthy ? "在线" : "离线"}\\n百度登录：${state.backend_user_text}\\n下载主机：${state.agent_online ? "在线" : "离线"}\\n队列：${state.counts.queued} 个等待`;
+      document.getElementById("side-status").textContent = `主机${state.agent_online ? "在线" : "离线"} · 等待 ${state.counts.queued}`;
+      document.getElementById("auth-status").textContent = text;
+    }
+    function statusClass(s) { return "pill " + (s || "").toLowerCase(); }
+    function statusText(s) {
+      return {queued:"等待中", claimed:"已领取", running:"下载中", completed:"已完成", failed:"失败", cancelled:"已取消", stale:"等待重试"}[s] || s || "-";
+    }
+    function renderTasks() {
+      const tasks = state.tasks || [];
+      const counts = state.counts || {};
+      document.getElementById("stats").innerHTML = [
+        ["总任务", tasks.length], ["等待", counts.queued || 0], ["进行中", (counts.claimed || 0) + (counts.running || 0)], ["失败", counts.failed || 0]
+      ].map(([k,v]) => `<div class="stat"><div class="muted">${k}</div><div class="value">${v}</div></div>`).join("");
+      const wrap = document.getElementById("task-list");
+      if (!tasks.length) { wrap.innerHTML = `<div class="panel muted">暂无任务。</div>`; return; }
+      wrap.innerHTML = tasks.map(t => {
+        const p = t.progress || {};
+        const percent = Math.min(Number(p.percent || 0), 100);
+        const err = t.error || t.extract_error || "";
+        return `<article class="task">
+          <div class="task-head"><div><div class="task-title">${esc(t.file_name || t.url)}</div><div class="muted">ID ${esc(t.id)} · 创建 ${esc(t.created_at)} · 更新 ${esc(t.updated_at)}${t.elapsed ? " · " + esc(t.elapsed) : ""}</div></div><div class="${statusClass(t.status)}">${statusText(t.status)}</div></div>
+          <div class="details">
+            <div class="mini"><div class="k">链接</div><div class="v">${esc(t.url)}</div></div>
+            <div class="mini"><div class="k">提取码</div><div class="v">${esc(t.share_code || "-")}</div></div>
+            <div class="mini"><div class="k">解压码</div><div class="v">${esc(t.extract_code || "未填写，不自动解压")}</div></div>
+            <div class="mini"><div class="k">网盘路径</div><div class="v">${esc(t.save_path)}</div></div>
+            <div class="mini"><div class="k">本地路径</div><div class="v">${esc(t.local_path)}</div></div>
+            <div class="mini"><div class="k">解压状态</div><div class="v">${esc(t.extract_status || "未处理")}${t.extract_target ? "<br>" + esc(t.extract_target) : ""}</div></div>
+          </div>
+          ${t.progress ? `<div class="bar"><div class="fill" style="width:${percent}%"></div></div><div class="muted" style="margin-top:7px">进度 ${percent.toFixed(1)}% · 速度 ${esc(p.speed || 0)} B/s</div>` : ""}
+          ${err ? `<div class="error">${esc(err)}</div>` : ""}
+        </article>`;
+      }).join("");
+    }
+    function renderAuth() {
+      const qr = state.qr_state || {};
+      document.getElementById("qr-box").innerHTML = qr.image_base64 ? `<img alt="登录二维码" src="${qr.image_base64}" />` : "未生成二维码";
+    }
+    async function parseRaw() {
+      const data = await api("/api/parse", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text: document.getElementById("raw-input").value}) });
+      document.getElementById("url").value = data.url || "";
+      document.getElementById("share-code").value = data.share_code || "";
+      document.getElementById("extract-code").value = data.extract_code || "";
+      document.getElementById("parse-result").className = data.url ? "notice ok" : "notice err";
+      document.getElementById("parse-result").textContent = data.url ? "已解析并填入表单。" : "没有识别到百度网盘链接。";
+    }
+    async function submitTask() {
+      const body = {
+        url: document.getElementById("url").value.trim(),
+        share_code: document.getElementById("share-code").value.trim(),
+        extract_code: document.getElementById("extract-code").value.trim(),
+        save_path: document.getElementById("save-path").value.trim(),
+        local_path: document.getElementById("local-path").value.trim()
+      };
+      const data = await api("/api/tasks", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body) });
+      const box = document.getElementById("submit-result");
+      box.className = data.ok ? "notice ok" : "notice err";
+      box.textContent = data.ok ? `已接收任务：${data.task.id}\\n下载主机离线也会保留在服务器队列。` : data.message;
+      if (data.ok) await refreshAll();
+    }
+    async function generateQr() { const data = await api("/api/auth/qrcode/generate", {method:"POST"}); document.getElementById("auth-action").textContent = data.message; await refreshAll(); }
+    async function checkQr() { const data = await api("/api/auth/qrcode/status"); document.getElementById("auth-action").textContent = data.message || "状态已刷新"; await refreshAll(); }
+    async function logoutBackend() { const data = await api("/api/auth/logout", {method:"POST"}); document.getElementById("auth-action").textContent = data.message; await refreshAll(); }
+    async function logoutWeb() { await api("/api/auth/logout-web", {method:"POST"}); location.href = "/login"; }
+    refreshAll(); setInterval(refreshAll, 5000);
   </script>
 </body>
 </html>
 """
 
 
+LOGIN_HTML = """
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>登录</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f8fb;font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#172033}.panel{width:min(420px,calc(100% - 32px));background:#fff;border:1px solid #d9e1ea;border-radius:8px;padding:22px}label{display:grid;gap:8px;font-weight:700}input{border:1px solid #d9e1ea;border-radius:8px;padding:12px;font:inherit}button{margin-top:14px;width:100%;border:0;border-radius:8px;background:#2563eb;color:#fff;padding:12px;font-weight:800}.err{color:#b91c1c;margin-top:10px;white-space:pre-wrap}</style>
+</head><body><form class="panel" method="post"><h1>百度网盘任务中心</h1><label>访问密码<input name="password" type="password" autofocus></label><button>登录</button>{% if error %}<div class="err">{{ error }}</div>{% endif %}</form></body></html>
+"""
+
+
 def create_dashboard_app(
     *,
     build_state_payload: Callable[[], dict[str, Any]],
+    parse_text: Callable[[str], dict[str, str]],
+    create_web_task: Callable[[dict[str, Any]], tuple[bool, str, dict[str, Any] | None]],
+    claim_next_task: Callable[[str], dict[str, Any] | None],
+    agent_heartbeat: Callable[[str, str], None],
+    agent_ping: Callable[[dict[str, Any]], None],
+    agent_update_task: Callable[[str, dict[str, Any]], None],
     generate_login_qrcode: Callable[[], dict[str, Any]],
     poll_login_qrcode_status: Callable[[str | None, int], dict[str, Any]],
     get_backend_user: Callable[[], dict[str, Any] | None],
     logout_backend: Callable[[], tuple[bool, str]],
-    send_login_qrcode_to_tg: Callable[[int], tuple[bool, str, dict[str, Any] | None]],
-    pause_all: Callable[[], tuple[bool, str]],
-    resume_all: Callable[[], tuple[bool, str]],
-    clear_completed: Callable[[], tuple[bool, str]],
-    clear_failed: Callable[[], tuple[bool, str]],
-    save_settings: Callable[[int | None, int | None], tuple[bool, str]],
-    queue_pause: Callable[[], None],
-    queue_resume: Callable[[], None],
-    tg_user_id: int,
+    web_password: str,
+    secret_key: str,
+    agent_token: str,
 ):
     if not FLASK_AVAILABLE:
         return None
 
     app = Flask(__name__)
+    app.secret_key = secret_key
+
+    def require_login(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            if not session.get("logged_in"):
+                if request.path.startswith("/api/"):
+                    return jsonify({"ok": False, "message": "未登录"}), 401
+                return redirect("/login")
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    def require_agent(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            token = request.headers.get("X-Agent-Token", "")
+            if agent_token and token != agent_token:
+                return jsonify({"ok": False, "message": "agent token invalid"}), 401
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    @app.route("/login", methods=["GET", "POST"])
+    def login():
+        if request.method == "POST":
+            if request.form.get("password", "") == web_password:
+                session["logged_in"] = True
+                return redirect("/")
+            return render_template_string(LOGIN_HTML, error="密码错误")
+        return render_template_string(LOGIN_HTML, error="")
 
     @app.route("/")
+    @require_login
     def dashboard() -> str:
-        return render_template_string(DASHBOARD_HTML)
+        return render_template_string(APP_HTML)
 
     @app.route("/api/state")
+    @require_login
     def api_state():
         return jsonify(build_state_payload())
 
+    @app.route("/api/parse", methods=["POST"])
+    @require_login
+    def api_parse():
+        payload = request.get_json(silent=True) or {}
+        return jsonify(parse_text(payload.get("text", "")))
+
+    @app.route("/api/tasks", methods=["POST"])
+    @require_login
+    def api_create_task():
+        ok, message, task = create_web_task(request.get_json(silent=True) or {})
+        return jsonify({"ok": ok, "message": message, "task": task}), 200 if ok else 400
+
+    @app.route("/api/tasks")
+    @require_login
+    def api_tasks():
+        return jsonify({"tasks": build_state_payload().get("tasks", [])})
+
     @app.route("/api/auth/qrcode/generate", methods=["POST"])
+    @require_login
     def api_auth_qrcode_generate():
         try:
             data = generate_login_qrcode()
@@ -362,55 +376,56 @@ def create_dashboard_app(
             return jsonify({"ok": False, "message": f"生成二维码失败: {exc}"}), 500
 
     @app.route("/api/auth/qrcode/status")
+    @require_login
     def api_auth_qrcode_status():
-        sign = request.args.get("sign") or None
-        result = poll_login_qrcode_status(sign, 6)
+        result = poll_login_qrcode_status(request.args.get("sign") or None, 6)
         user = get_backend_user()
         if user:
             result["message"] = f"当前已登录: {user.get('nickname') or user.get('username') or '未知用户'}"
         return jsonify(result)
 
     @app.route("/api/auth/logout", methods=["POST"])
+    @require_login
     def api_auth_logout():
         ok, message = logout_backend()
         return jsonify({"ok": ok, "message": message})
 
-    @app.route("/api/actions/send-qrcode-to-tg", methods=["POST"])
-    def api_send_qrcode_to_tg():
-        ok, message, _ = send_login_qrcode_to_tg(tg_user_id)
-        return jsonify({"ok": ok, "message": message})
+    @app.route("/api/auth/logout-web", methods=["POST"])
+    @require_login
+    def api_auth_logout_web():
+        session.clear()
+        return jsonify({"ok": True})
 
-    @app.route("/api/actions/pause-all", methods=["POST"])
-    def api_pause_all():
-        queue_pause()
-        ok, message = pause_all()
-        return jsonify({"ok": ok, "message": f"任务队列已暂停。{message}"})
+    @app.route("/api/agent/config")
+    @require_agent
+    def api_agent_config():
+        state = build_state_payload()
+        return jsonify({"ok": True, "defaults": state.get("defaults", {})})
 
-    @app.route("/api/actions/resume-all", methods=["POST"])
-    def api_resume_all():
-        queue_resume()
-        ok, message = resume_all()
-        return jsonify({"ok": ok, "message": f"任务队列已恢复。{message}"})
+    @app.route("/api/agent/ping", methods=["POST"])
+    @require_agent
+    def api_agent_ping():
+        agent_ping(request.get_json(silent=True) or {})
+        return jsonify({"ok": True})
 
-    @app.route("/api/actions/clear-completed", methods=["POST"])
-    def api_clear_completed():
-        ok, message = clear_completed()
-        return jsonify({"ok": ok, "message": message})
+    @app.route("/api/agent/tasks/next")
+    @require_agent
+    def api_agent_next():
+        worker_id = request.args.get("worker_id") or "worker"
+        task = claim_next_task(worker_id)
+        return jsonify({"ok": True, "task": task})
 
-    @app.route("/api/actions/clear-failed", methods=["POST"])
-    def api_clear_failed():
-        ok, message = clear_failed()
-        return jsonify({"ok": ok, "message": message})
-
-    @app.route("/api/actions/settings", methods=["POST"])
-    def api_save_settings():
+    @app.route("/api/agent/tasks/<task_id>/heartbeat", methods=["POST"])
+    @require_agent
+    def api_agent_heartbeat(task_id: str):
         payload = request.get_json(silent=True) or {}
-        threads = payload.get("max_global_threads")
-        concurrent = payload.get("max_concurrent_tasks")
-        ok, message = save_settings(
-            int(threads) if threads is not None else None,
-            int(concurrent) if concurrent is not None else None,
-        )
-        return jsonify({"ok": ok, "message": message})
+        agent_heartbeat(task_id, payload.get("worker_id") or "worker")
+        return jsonify({"ok": True})
+
+    @app.route("/api/agent/tasks/<task_id>/status", methods=["POST"])
+    @require_agent
+    def api_agent_status(task_id: str):
+        agent_update_task(task_id, request.get_json(silent=True) or {})
+        return jsonify({"ok": True})
 
     return app

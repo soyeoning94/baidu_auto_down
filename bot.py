@@ -51,9 +51,12 @@ from backend_control import (
     settings_menu_markup,
     write_download_settings,
     _save_json,
+    env_int,
+    env_str,
 )
 from dashboard import FLASK_AVAILABLE, create_dashboard_app
 from extractor import maybe_extract_archives
+from task_store import TaskStore, parse_baidu_text
 
 os.environ.setdefault("PYTHONUTF8", "1")
 os.environ.setdefault("PYTHONIOENCODING", "utf-8:replace")
@@ -85,6 +88,18 @@ QR_LOGIN_STATE = {
     "last_payload": None,
 }
 QR_LOCK = threading.Lock()
+
+APP_ROLE = env_str("APP_ROLE", "all").lower()
+ENABLE_TG_BOT = env_int("ENABLE_TG_BOT", 0)
+WEB_PASSWORD = env_str("WEB_PASSWORD", "admin")
+WEB_SECRET_KEY = env_str("WEB_SECRET_KEY", "change-me")
+AGENT_TOKEN = env_str("AGENT_TOKEN", "change-me")
+AGENT_SERVER_URL = env_str("AGENT_SERVER_URL", "").rstrip("/")
+AGENT_WORKER_ID = env_str("AGENT_WORKER_ID", os.uname().nodename if hasattr(os, "uname") else "windows-worker")
+AGENT_POLL_INTERVAL = env_int("AGENT_POLL_INTERVAL", 10)
+TASK_DB_FILE = Path(env_str("TASK_DB_FILE", str(SCRIPT_DIR / "tasks.sqlite3"))).expanduser()
+TASK_STORE = TaskStore(TASK_DB_FILE)
+REMOTE_REPORT_TASK_ID = ""
 
 
 def save_runtime_state() -> None:
@@ -124,17 +139,25 @@ def load_tasks() -> None:
 
 
 def new_task(url: str, password: str, extract_code: str, save_path: str, local_path: str) -> str:
-    tid = str(int(time.time() * 1000))[-8:]
+    stored = TASK_STORE.create_task(
+        url=url,
+        share_code=password,
+        extract_code=extract_code,
+        save_path=save_path,
+        local_path=local_path,
+    )
+    tid = stored["id"]
     with TASKS_LOCK:
         TASKS[tid] = {
             "id": tid,
             "url": url,
             "password": password,
+            "share_code": password,
             "extract_code": extract_code,
             "save_path": save_path,
             "local_path": local_path,
             "file_name": "",
-            "status": "等待中",
+            "status": "queued",
             "bot_received": True,
             "transfer_status": "",
             "downloading": False,
@@ -157,6 +180,18 @@ def new_task(url: str, password: str, extract_code: str, save_path: str, local_p
 
 
 def update_task(tid: str, **kwargs: Any) -> None:
+    global REMOTE_REPORT_TASK_ID
+    TASK_STORE.update_task(tid, **kwargs)
+    if REMOTE_REPORT_TASK_ID == tid and AGENT_SERVER_URL:
+        try:
+            requests.post(
+                f"{AGENT_SERVER_URL}/api/agent/tasks/{tid}/status",
+                json=kwargs,
+                headers={"X-Agent-Token": AGENT_TOKEN},
+                timeout=10,
+            )
+        except Exception as exc:
+            print(f"[Agent] 状态回传失败: {exc}")
     with TASKS_LOCK:
         if tid not in TASKS:
             return
@@ -231,32 +266,9 @@ def generate_login_qrcode_and_store() -> dict[str, Any]:
 
 
 def parse_baidu_link(text: str) -> dict[str, Any] | None:
-    url_match = re.search(r"https?://pan\.baidu\.com/s/[\w\-\?=&]+", text)
-    if not url_match:
+    parsed = parse_baidu_text(text)
+    if not parsed.get("url"):
         return None
-    url = url_match.group(0).strip()
-
-    pwd_in_url = re.search(r"[?&]pwd=([a-zA-Z0-9]+)", url)
-    password = pwd_in_url.group(1) if pwd_in_url else None
-
-    if not password:
-        for pattern in [
-            r"提取码[：:]\s*([a-zA-Z0-9]{4})",
-            r"pwd=([a-zA-Z0-9]{4})",
-            r"密码[：:]\s*([a-zA-Z0-9]{4})",
-        ]:
-            match = re.search(pattern, text)
-            if match:
-                password = match.group(1)
-                break
-
-    if not password:
-        text_no_url = text.replace(url_match.group(0), "")
-        match = re.search(r"\b([a-zA-Z0-9]{4})\b", text_no_url)
-        if match:
-            password = match.group(1)
-
-    url_clean = re.sub(r"[?&]pwd=[a-zA-Z0-9]+", "", url).rstrip("?&")
 
     save_path = DEFAULT_SAVE_PATH
     match = re.search(r"保存到[：:]\s*(\S+)", text)
@@ -268,19 +280,10 @@ def parse_baidu_link(text: str) -> dict[str, Any] | None:
     if match:
         local_path = match.group(1)
 
-    extract_code = ""
-    match = re.search(r"\{([^}]+)\}", text)
-    if match:
-        extract_code = match.group(1).strip()
-    else:
-        match = re.search(r"(?:解压码|压缩密码|解压密码)[：:]\s*(\S+)", text)
-        if match:
-            extract_code = match.group(1).strip()
-
     return {
-        "url": url_clean,
-        "password": password or "",
-        "extract_code": extract_code,
+        "url": parsed["url"],
+        "password": parsed.get("share_code", ""),
+        "extract_code": parsed.get("extract_code", ""),
         "save_path": save_path,
         "local_path": local_path,
     }
@@ -425,7 +428,12 @@ def handle_menu_command(text: str, chat_id: int) -> bool:
     return False
 
 
-def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
+def send_task_message(chat_id: int | None, text: str, *, markdown: bool = True) -> None:
+    if chat_id:
+        send_tg_safe(chat_id, text, markdown=markdown)
+
+
+def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) -> None:
     wait_if_queue_paused()
     url = parsed["url"]
     password = parsed["password"]
@@ -440,7 +448,7 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
         RUNTIME_STATE["current_action"] = "转存中"
     save_runtime_state()
 
-    update_task(tid, status="转存中", transfer_status="提交中")
+    update_task(tid, status="running", transfer_status="提交中")
     print(f"\n{'=' * 60}")
     print(f"[{started_clock.strftime('%H:%M:%S')}] 开始处理任务 {tid}")
     print(f"  链接: {url}")
@@ -453,9 +461,9 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
 
     if not check_backend():
         msg = "后端服务未运行，请先启动 baidu-netdisk-rust.exe"
-        update_task(tid, status="错误", error=msg)
+        update_task(tid, status="failed", error=msg)
         notify("❌ 转存失败", msg)
-        send_tg_safe(chat_id, f"❌ {msg}", markdown=False)
+        send_task_message(chat_id, f"❌ {msg}", markdown=False)
         return
 
     cmd = [str(SCRIPT_DIR / "cli_transfer.exe"), url, password, save_path]
@@ -466,9 +474,9 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
 
     if result.returncode != 0:
         err = result.stderr.strip() or result.stdout.strip() or "CLI 转存失败"
-        update_task(tid, status="错误", error=err)
+        update_task(tid, status="failed", error=err)
         notify("❌ 转存失败", f"链接: {url}\n错误: {err}")
-        send_tg_safe(chat_id, f"❌ 转存失败\n`{err}`")
+        send_task_message(chat_id, f"❌ 转存失败\n`{err}`")
         return
 
     task_id = None
@@ -477,7 +485,7 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
             task_id = line.split("任务ID:")[-1].strip()
             break
     if not task_id:
-        update_task(tid, status="错误", error="未获取到任务ID")
+        update_task(tid, status="failed", error="未获取到任务ID")
         return
 
     update_task(tid, transfer_status="轮询中")
@@ -500,9 +508,9 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
         wait_if_queue_paused()
         elapsed = int(time.time() - task_started_at)
         if elapsed > 1800:
-            update_task(tid, status="超时", error="等待超过30分钟")
+            update_task(tid, status="failed", error="等待超过30分钟")
             notify(f"❌ {file_name} 超时", "等待超过30分钟")
-            send_tg_safe(chat_id, f"❌ {file_name} 超时", markdown=False)
+            send_task_message(chat_id, f"❌ {file_name} 超时", markdown=False)
             return
 
         try:
@@ -519,24 +527,24 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
 
                 if status in ("failed", "transfer_failed"):
                     err = data.get("error", "转存失败")
-                    update_task(tid, status="转存失败", error=err)
+                    update_task(tid, status="failed", error=err)
                     notify(f"❌ {file_name} 转存失败", err)
-                    send_tg_safe(chat_id, f"❌ *{file_name}* 转存失败\n`{err}`")
+                    send_task_message(chat_id, f"❌ *{file_name}* 转存失败\n`{err}`")
                     return
 
                 ids = data.get("download_task_ids", [])
                 if ids and not download_task_id:
                     raw_id = ids[0]
                     download_task_id = raw_id.split(":", 1)[-1] if ":" in raw_id else raw_id
-                    update_task(tid, status="下载中", downloading=True, notify_downloading=True, _dl_task_id=download_task_id)
+                    update_task(tid, status="running", downloading=True, notify_downloading=True, _dl_task_id=download_task_id)
                     notify(f"⏬ {file_name} 正在下载", f"保存到: {local_path}\n时间: {started_clock:%H:%M:%S}")
-                    send_tg_safe(chat_id, f"⏬ *{file_name}* 正在下载\n保存到: `{local_path}`")
+                    send_task_message(chat_id, f"⏬ *{file_name}* 正在下载\n保存到: `{local_path}`")
 
                 if status == "completed" and not ids and not download_task_id:
                     elapsed_str = f"{elapsed // 60}分{elapsed % 60}秒" if elapsed >= 60 else f"{elapsed}秒"
-                    update_task(tid, status="已完成", elapsed=elapsed_str, download_done=False, notify_done=False)
+                    update_task(tid, status="completed", elapsed=elapsed_str, download_done=False, notify_done=False)
                     notify(f"✅ {file_name} 转存完成", f"已保存到网盘: {save_path}\n耗时: {elapsed_str}")
-                    send_tg_safe(chat_id, f"✅ *{file_name}* 转存完成\n耗时: {elapsed_str}")
+                    send_task_message(chat_id, f"✅ *{file_name}* 转存完成\n耗时: {elapsed_str}")
                     return
         except Exception as exc:
             print(f"[轮询异常-transfer] {exc}")
@@ -552,9 +560,9 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
                         if any(s in ("failed", "cancelled") for s in statuses):
                             err_task = next((t for t in group_tasks if t.get("status") in ("failed", "cancelled")), group_tasks[0])
                             err = err_task.get("error", "下载失败")
-                            update_task(tid, status="下载失败", error=err)
+                            update_task(tid, status="failed", error=err)
                             notify(f"❌ {file_name} 下载失败", err)
-                            send_tg_safe(chat_id, f"❌ *{file_name}* 下载失败\n`{err}`")
+                            send_task_message(chat_id, f"❌ *{file_name}* 下载失败\n`{err}`")
                             return
 
                         total = sum(t.get("total_size", 0) for t in group_tasks)
@@ -577,33 +585,7 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
                         if all(s == "completed" for s in statuses) and not download_notified:
                             download_notified = True
                             elapsed_str = f"{elapsed // 60}分{elapsed % 60}秒" if elapsed >= 60 else f"{elapsed}秒"
-                            extraction = maybe_extract_archives(
-                                update_task=update_task,
-                                tid=tid,
-                                file_name=file_name,
-                                local_path=local_path,
-                                extract_code=extract_code,
-                                task_started_at=task_started_at,
-                            )
-                            update_task(tid, status="已完成", download_done=True, notify_done=True, elapsed=elapsed_str)
-
-                            if extraction["status"] == "已解压":
-                                notify(f"✅ {file_name} 下载并解压完成", f"保存位置: {local_path}\n解压目录: {extraction['target']}\n耗时: {elapsed_str}")
-                                send_tg_safe(chat_id, f"✅ *{file_name}* 下载并解压完成\n解压到: `{extraction['target']}`\n耗时: {elapsed_str}")
-                            elif extraction["status"] in ("解压失败", "部分解压失败"):
-                                notify(f"⚠️ {file_name} 下载完成，但解压异常", f"保存位置: {local_path}\n状态: {extraction['status']}\n错误: {extraction['error']}")
-                                send_tg_safe(chat_id, f"⚠️ *{file_name}* 下载完成，但自动解压异常\n状态: `{extraction['status']}`\n错误: `{extraction['error']}`")
-                            else:
-                                notify(f"✅ {file_name} 下载完成", f"保存位置: {local_path}\n耗时: {elapsed_str}\n完成时间: {datetime.now():%H:%M:%S}")
-                                send_tg_safe(chat_id, f"✅ *{file_name}* 下载完成\n耗时: {elapsed_str}")
-                            return
-                    else:
-                        tr_resp = backend_api("GET", f"/transfers/{task_id}", timeout=10)
-                        if tr_resp.status_code == 200:
-                            tr_data = tr_resp.json().get("data", {})
-                            if tr_data.get("status") == "completed" and not download_notified:
-                                download_notified = True
-                                elapsed_str = f"{elapsed // 60}分{elapsed % 60}秒" if elapsed >= 60 else f"{elapsed}秒"
+                            if extract_code:
                                 extraction = maybe_extract_archives(
                                     update_task=update_task,
                                     tid=tid,
@@ -612,13 +594,47 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int) -> None:
                                     extract_code=extract_code,
                                     task_started_at=task_started_at,
                                 )
-                                update_task(tid, status="已完成", download_done=True, notify_done=True, elapsed=elapsed_str)
-                                if extraction["status"] == "已解压":
-                                    send_tg_safe(chat_id, f"✅ *{file_name}* 下载并解压完成\n解压到: `{extraction['target']}`\n耗时: {elapsed_str}")
-                                elif extraction["status"] in ("解压失败", "部分解压失败"):
-                                    send_tg_safe(chat_id, f"⚠️ *{file_name}* 下载完成，但自动解压异常\n状态: `{extraction['status']}`\n错误: `{extraction['error']}`")
+                            else:
+                                extraction = {"status": "未解压", "target": "", "error": ""}
+                                update_task(tid, extract_status="未解压")
+                            update_task(tid, status="completed", download_done=True, notify_done=True, elapsed=elapsed_str)
+
+                            if extraction["status"] == "已解压":
+                                notify(f"✅ {file_name} 下载并解压完成", f"保存位置: {local_path}\n解压目录: {extraction['target']}\n耗时: {elapsed_str}")
+                                send_task_message(chat_id, f"✅ *{file_name}* 下载并解压完成\n解压到: `{extraction['target']}`\n耗时: {elapsed_str}")
+                            elif extraction["status"] in ("解压失败", "部分解压失败"):
+                                notify(f"⚠️ {file_name} 下载完成，但解压异常", f"保存位置: {local_path}\n状态: {extraction['status']}\n错误: {extraction['error']}")
+                                send_task_message(chat_id, f"⚠️ *{file_name}* 下载完成，但自动解压异常\n状态: `{extraction['status']}`\n错误: `{extraction['error']}`")
+                            else:
+                                notify(f"✅ {file_name} 下载完成", f"保存位置: {local_path}\n耗时: {elapsed_str}\n完成时间: {datetime.now():%H:%M:%S}")
+                                send_task_message(chat_id, f"✅ *{file_name}* 下载完成\n耗时: {elapsed_str}")
+                            return
+                    else:
+                        tr_resp = backend_api("GET", f"/transfers/{task_id}", timeout=10)
+                        if tr_resp.status_code == 200:
+                            tr_data = tr_resp.json().get("data", {})
+                            if tr_data.get("status") == "completed" and not download_notified:
+                                download_notified = True
+                                elapsed_str = f"{elapsed // 60}分{elapsed % 60}秒" if elapsed >= 60 else f"{elapsed}秒"
+                                if extract_code:
+                                    extraction = maybe_extract_archives(
+                                        update_task=update_task,
+                                        tid=tid,
+                                        file_name=file_name,
+                                        local_path=local_path,
+                                        extract_code=extract_code,
+                                        task_started_at=task_started_at,
+                                    )
                                 else:
-                                    send_tg_safe(chat_id, f"✅ *{file_name}* 下载完成\n耗时: {elapsed_str}")
+                                    extraction = {"status": "未解压", "target": "", "error": ""}
+                                    update_task(tid, extract_status="未解压")
+                                update_task(tid, status="completed", download_done=True, notify_done=True, elapsed=elapsed_str)
+                                if extraction["status"] == "已解压":
+                                    send_task_message(chat_id, f"✅ *{file_name}* 下载并解压完成\n解压到: `{extraction['target']}`\n耗时: {elapsed_str}")
+                                elif extraction["status"] in ("解压失败", "部分解压失败"):
+                                    send_task_message(chat_id, f"⚠️ *{file_name}* 下载完成，但自动解压异常\n状态: `{extraction['status']}`\n错误: `{extraction['error']}`")
+                                else:
+                                    send_task_message(chat_id, f"✅ *{file_name}* 下载完成\n耗时: {elapsed_str}")
                                 return
             except Exception as exc:
                 print(f"[轮询异常-download] {exc}")
@@ -639,7 +655,7 @@ def process_message(message: dict[str, Any]) -> None:
     parsed = parse_baidu_link(text)
     if parsed:
         tid = new_task(parsed["url"], parsed["password"], parsed.get("extract_code", ""), parsed["save_path"], parsed["local_path"])
-        update_task(tid, status="待下载")
+        update_task(tid, status="queued")
         queue_size = TASK_QUEUE.qsize()
         TASK_QUEUE.put((tid, parsed, chat_id))
         message_text = (
@@ -662,7 +678,7 @@ def queue_worker() -> None:
             do_transfer(tid, parsed, chat_id)
         except Exception as exc:
             print(f"[队列] 任务异常: {exc}")
-            update_task(tid, status="错误", error=str(exc))
+            update_task(tid, status="failed", error=str(exc))
         finally:
             TASK_QUEUE.task_done()
             with RUNTIME_LOCK:
@@ -672,27 +688,92 @@ def queue_worker() -> None:
             save_runtime_state()
 
 
+def create_web_task(payload: dict[str, Any]) -> tuple[bool, str, dict[str, Any] | None]:
+    url = str(payload.get("url") or "").strip()
+    share_code = str(payload.get("share_code") or "").strip()
+    extract_code = str(payload.get("extract_code") or "").strip()
+    save_path = str(payload.get("save_path") or DEFAULT_SAVE_PATH).strip() or DEFAULT_SAVE_PATH
+    local_path = str(payload.get("local_path") or DEFAULT_LOCAL_PATH).strip() or DEFAULT_LOCAL_PATH
+
+    parsed = parse_baidu_text(f"{url} pwd={share_code}" if share_code else url)
+    if not parsed.get("url"):
+        return False, "请输入有效的百度网盘分享链接", None
+    if not share_code:
+        share_code = parsed.get("share_code", "")
+
+    task = TASK_STORE.create_task(
+        url=parsed["url"],
+        share_code=share_code,
+        extract_code=extract_code,
+        save_path=save_path,
+        local_path=local_path,
+    )
+    return True, "已接收任务", task
+
+
+def claim_next_task(worker_id: str) -> dict[str, Any] | None:
+    return TASK_STORE.claim_next(worker_id=worker_id)
+
+
+def agent_heartbeat(task_id: str, worker_id: str) -> None:
+    TASK_STORE.heartbeat(task_id, worker_id=worker_id)
+
+
+def agent_ping(payload: dict[str, Any]) -> None:
+    TASK_STORE.update_agent(
+        str(payload.get("worker_id") or "worker"),
+        backend_healthy=bool(payload.get("backend_healthy")),
+        backend_user_text=str(payload.get("backend_user_text") or ""),
+    )
+
+
+def agent_update_task(task_id: str, payload: dict[str, Any]) -> None:
+    worker_id = str(payload.pop("worker_id", "") or "")
+    if worker_id:
+        TASK_STORE.heartbeat(task_id, worker_id=worker_id)
+    TASK_STORE.update_task(task_id, **payload)
+
+
+def task_counts(tasks: list[dict[str, Any]]) -> dict[str, int]:
+    counts = {"queued": 0, "claimed": 0, "running": 0, "completed": 0, "failed": 0, "cancelled": 0, "stale": 0}
+    for task in tasks:
+        status = task.get("status") or "queued"
+        counts[status] = counts.get(status, 0) + 1
+    return counts
+
+
 def build_state_payload() -> dict[str, Any]:
-    with TASKS_LOCK:
-        tasks = [dict(item) for item in TASKS.values()]
+    tasks = TASK_STORE.list_tasks()
     user = get_backend_user()
     settings = read_download_settings()
     with QR_LOCK:
         qr_state = dict(QR_LOGIN_STATE)
     with RUNTIME_LOCK:
         runtime = dict(RUNTIME_STATE)
-    tasks.sort(key=lambda item: item.get("created_at", ""), reverse=True)
+    latest_agent = TASK_STORE.latest_agent()
+    last_heartbeat = latest_agent.get("heartbeat_at", "") if latest_agent else max((task.get("heartbeat_at") or "" for task in tasks), default="")
+    agent_online = False
+    if last_heartbeat:
+        try:
+            heartbeat_ts = datetime.strptime(last_heartbeat, "%Y-%m-%d %H:%M:%S").timestamp()
+            agent_online = time.time() - heartbeat_ts < 90
+        except ValueError:
+            agent_online = False
     return {
         "tasks": tasks,
-        "queue_size": TASK_QUEUE.qsize(),
+        "queue_size": task_counts(tasks).get("queued", 0),
         "queue_paused": runtime["queue_paused"],
         "current_task_id": runtime["current_task_id"],
         "current_action": runtime["current_action"],
-        "backend_healthy": check_backend(),
+        "backend_healthy": latest_agent.get("backend_healthy") if latest_agent else check_backend(),
         "backend_user": user,
-        "backend_user_text": describe_backend_user(user),
+        "backend_user_text": latest_agent.get("backend_user_text") if latest_agent else describe_backend_user(user),
         "settings": settings,
         "qr_state": qr_state,
+        "counts": task_counts(tasks),
+        "agent_online": agent_online,
+        "agent": latest_agent,
+        "defaults": {"save_path": DEFAULT_SAVE_PATH, "local_path": DEFAULT_LOCAL_PATH},
         "dashboard_url": DASHBOARD_PUBLIC_URL,
         "updated_at": datetime.now().strftime("%H:%M:%S"),
     }
@@ -701,19 +782,19 @@ def build_state_payload() -> dict[str, Any]:
 def start_dashboard() -> None:
     app = create_dashboard_app(
         build_state_payload=build_state_payload,
+        parse_text=parse_baidu_text,
+        create_web_task=create_web_task,
+        claim_next_task=claim_next_task,
+        agent_heartbeat=agent_heartbeat,
+        agent_ping=agent_ping,
+        agent_update_task=agent_update_task,
         generate_login_qrcode=generate_login_qrcode_and_store,
         poll_login_qrcode_status=poll_login_qrcode_status,
         get_backend_user=get_backend_user,
         logout_backend=logout_backend,
-        send_login_qrcode_to_tg=send_login_qrcode_to_tg,
-        pause_all=pause_all_downloads,
-        resume_all=resume_all_downloads,
-        clear_completed=clear_completed_downloads,
-        clear_failed=clear_failed_downloads,
-        save_settings=write_download_settings,
-        queue_pause=queue_pause,
-        queue_resume=queue_resume,
-        tg_user_id=MY_USER_ID,
+        web_password=WEB_PASSWORD,
+        secret_key=WEB_SECRET_KEY,
+        agent_token=AGENT_TOKEN,
     )
     if app is None:
         print("[控制台] 未安装 Flask，网页控制台不可用。可执行: python -m pip install -r requirements.txt")
@@ -724,37 +805,118 @@ def start_dashboard() -> None:
     app.run(host="0.0.0.0", port=DASHBOARD_PORT, debug=False, use_reloader=False)
 
 
+def remote_agent_request(method: str, path: str, **kwargs: Any) -> dict[str, Any]:
+    headers = kwargs.pop("headers", {})
+    headers["X-Agent-Token"] = AGENT_TOKEN
+    resp = requests.request(method, f"{AGENT_SERVER_URL}{path}", headers=headers, timeout=20, **kwargs)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def run_claimed_task(task: dict[str, Any]) -> None:
+    global REMOTE_REPORT_TASK_ID
+    parsed = {
+        "url": task["url"],
+        "password": task.get("share_code") or task.get("password") or "",
+        "extract_code": task.get("extract_code") or "",
+        "save_path": task.get("save_path") or DEFAULT_SAVE_PATH,
+        "local_path": task.get("local_path") or DEFAULT_LOCAL_PATH,
+    }
+    REMOTE_REPORT_TASK_ID = task["id"] if AGENT_SERVER_URL else ""
+    try:
+        update_task(task["id"], status="running", worker_id=AGENT_WORKER_ID)
+        do_transfer(task["id"], parsed, None)
+    finally:
+        REMOTE_REPORT_TASK_ID = ""
+
+
+def local_worker_loop() -> None:
+    while True:
+        user = get_backend_user()
+        TASK_STORE.update_agent(
+            AGENT_WORKER_ID,
+            backend_healthy=check_backend(),
+            backend_user_text=describe_backend_user(user),
+        )
+        task = TASK_STORE.claim_next(worker_id=AGENT_WORKER_ID)
+        if not task:
+            time.sleep(AGENT_POLL_INTERVAL)
+            continue
+        run_claimed_task(task)
+
+
+def remote_worker_loop() -> None:
+    while True:
+        try:
+            user = get_backend_user()
+            remote_agent_request(
+                "POST",
+                "/api/agent/ping",
+                json={
+                    "worker_id": AGENT_WORKER_ID,
+                    "backend_healthy": check_backend(),
+                    "backend_user_text": describe_backend_user(user),
+                },
+            )
+            payload = remote_agent_request("GET", f"/api/agent/tasks/next?worker_id={AGENT_WORKER_ID}")
+            task = payload.get("task")
+            if not task:
+                time.sleep(AGENT_POLL_INTERVAL)
+                continue
+            remote_agent_request("POST", f"/api/agent/tasks/{task['id']}/heartbeat", json={"worker_id": AGENT_WORKER_ID})
+            run_claimed_task(task)
+        except Exception as exc:
+            print(f"[Agent] 拉取/执行任务失败: {exc}")
+            time.sleep(AGENT_POLL_INTERVAL)
+
+
 def main() -> None:
-    load_tasks()
+    if ENABLE_TG_BOT:
+        load_tasks()
     load_runtime_state()
 
     print("=" * 60)
-    print("百度网盘 TG Bot 启动")
+    print("百度网盘任务中心启动")
     print("=" * 60)
-    print(f"Bot Token: {BOT_TOKEN[:20]}...")
-    print(f"只响应用户ID: {MY_USER_ID}")
+    print(f"运行角色: {APP_ROLE}")
+    print(f"TG提交入口: {'启用' if ENABLE_TG_BOT else '停用'}")
     print(f"默认网盘路径: {DEFAULT_SAVE_PATH}")
     print(f"默认本地路径: {DEFAULT_LOCAL_PATH}")
     print(f"后端地址: {BACKEND_URL}")
+    print(f"任务数据库: {TASK_DB_FILE}")
     if FLASK_AVAILABLE:
         print(f"控制台地址: {DASHBOARD_PUBLIC_URL}")
     else:
         print("控制台地址: Flask 未安装，网页控制台当前不可用")
     print("=" * 60)
-    print("等待消息中... (Ctrl+C 停止)\n")
+    print("等待网页提交或下载主机拉取任务... (Ctrl+C 停止)\n")
 
-    threading.Thread(target=start_dashboard, daemon=True).start()
-    threading.Thread(target=queue_worker, daemon=True).start()
+    if APP_ROLE in ("all", "server"):
+        threading.Thread(target=start_dashboard, daemon=True).start()
+    if APP_ROLE in ("all", "worker"):
+        worker_target = remote_worker_loop if AGENT_SERVER_URL else local_worker_loop
+        threading.Thread(target=worker_target, daemon=True).start()
+    if ENABLE_TG_BOT:
+        threading.Thread(target=queue_worker, daemon=True).start()
 
-    try:
-        send_tg_safe(
-            MY_USER_ID,
-            "🤖 Bot 已启动，等待接收百度网盘链接...",
-            markdown=False,
-            reply_markup=main_menu_markup(),
-        )
-    except Exception:
-        pass
+    if ENABLE_TG_BOT:
+        try:
+            send_tg_safe(
+                MY_USER_ID,
+                "🤖 Bot 已启动，等待接收百度网盘链接...",
+                markdown=False,
+                reply_markup=main_menu_markup(),
+            )
+        except Exception:
+            pass
+
+    if not ENABLE_TG_BOT:
+        try:
+            while True:
+                time.sleep(3600)
+        except KeyboardInterrupt:
+            print("\n任务中心已停止")
+        return
 
     last_update_id = load_state()
     while True:
