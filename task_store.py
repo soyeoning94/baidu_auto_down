@@ -146,6 +146,24 @@ class TaskStore:
                 )
                 """
             )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS agent_commands (
+                    id TEXT PRIMARY KEY,
+                    worker_id TEXT NOT NULL,
+                    command_type TEXT NOT NULL,
+                    payload_json TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'queued',
+                    result_json TEXT NOT NULL DEFAULT '',
+                    error TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                )
+                """
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_agent_commands_worker_status ON agent_commands(worker_id, status, created_at)"
+            )
 
     def create_task(
         self,
@@ -315,6 +333,73 @@ class TaskStore:
             "updated_at": row["updated_at"],
         }
 
+    def create_agent_command(self, worker_id: str, command_type: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+        command_id = "cmd-" + uuid.uuid4().hex[:12]
+        timestamp = now_text()
+        with self.db() as conn:
+            conn.execute(
+                """
+                INSERT INTO agent_commands (
+                    id, worker_id, command_type, payload_json, status, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, 'queued', ?, ?)
+                """,
+                (command_id, worker_id, command_type, json.dumps(payload or {}, ensure_ascii=False), timestamp, timestamp),
+            )
+        return self.get_agent_command(command_id) or {}
+
+    def get_agent_command(self, command_id: str) -> dict[str, Any] | None:
+        with self.db() as conn:
+            row = conn.execute(
+                """
+                SELECT id, worker_id, command_type, payload_json, status, result_json, error, created_at, updated_at
+                  FROM agent_commands
+                 WHERE id = ?
+                """,
+                (command_id,),
+            ).fetchone()
+        return self.row_to_agent_command(row) if row else None
+
+    def claim_agent_command(self, worker_id: str) -> dict[str, Any] | None:
+        timestamp = now_text()
+        with self.db() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                """
+                SELECT id, worker_id, command_type, payload_json, status, result_json, error, created_at, updated_at
+                  FROM agent_commands
+                 WHERE worker_id = ? AND status = 'queued'
+                 ORDER BY created_at ASC
+                 LIMIT 1
+                """,
+                (worker_id,),
+            ).fetchone()
+            if not row:
+                return None
+            cursor = conn.execute(
+                """
+                UPDATE agent_commands
+                   SET status = 'running', updated_at = ?
+                 WHERE id = ? AND status = 'queued'
+                """,
+                (timestamp, row["id"]),
+            )
+            if cursor.rowcount == 0:
+                return None
+        return self.get_agent_command(row["id"])
+
+    def finish_agent_command(self, command_id: str, *, ok: bool, result: dict[str, Any] | None = None, error: str = "") -> None:
+        timestamp = now_text()
+        status = "completed" if ok else "failed"
+        with self.db() as conn:
+            conn.execute(
+                """
+                UPDATE agent_commands
+                   SET status = ?, result_json = ?, error = ?, updated_at = ?
+                 WHERE id = ?
+                """,
+                (status, json.dumps(result or {}, ensure_ascii=False), error, timestamp, command_id),
+            )
+
     @staticmethod
     def row_to_task(row: sqlite3.Row) -> dict[str, Any]:
         task = {key: row[key] for key in TASK_COLUMNS}
@@ -329,3 +414,27 @@ class TaskStore:
             except json.JSONDecodeError:
                 task[target_key] = fallback
         return task
+
+    @staticmethod
+    def row_to_agent_command(row: sqlite3.Row) -> dict[str, Any]:
+        payload_raw = row["payload_json"] or ""
+        result_raw = row["result_json"] or ""
+        try:
+            payload = json.loads(payload_raw) if payload_raw else {}
+        except json.JSONDecodeError:
+            payload = {}
+        try:
+            result = json.loads(result_raw) if result_raw else {}
+        except json.JSONDecodeError:
+            result = {}
+        return {
+            "id": row["id"],
+            "worker_id": row["worker_id"],
+            "command_type": row["command_type"],
+            "payload": payload,
+            "status": row["status"],
+            "result": result,
+            "error": row["error"],
+            "created_at": row["created_at"],
+            "updated_at": row["updated_at"],
+        }

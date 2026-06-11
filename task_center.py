@@ -38,16 +38,16 @@ from backend_control import (
     TELEGRAM_API,
     TG_PROXIES,
     backend_api,
-    check_backend,
+    check_backend as raw_check_backend,
     clear_completed_downloads,
     clear_failed_downloads,
     describe_backend_user,
     extract_data_url_bytes,
-    generate_login_qrcode,
-    get_backend_user,
+    generate_login_qrcode as raw_generate_login_qrcode,
+    get_backend_user as raw_get_backend_user,
     get_updates,
     load_state,
-    logout_backend,
+    logout_backend as raw_logout_backend,
     main_menu_markup,
     make_system_status_text,
     notify,
@@ -218,6 +218,35 @@ def heartbeat_claimed_task(tid: str) -> None:
     TASK_STORE.heartbeat(tid, worker_id=AGENT_WORKER_ID)
 
 
+def latest_online_agent() -> dict[str, Any] | None:
+    agent = TASK_STORE.latest_agent()
+    if not agent:
+        return None
+    try:
+        heartbeat_ts = datetime.strptime(agent["heartbeat_at"], "%Y-%m-%d %H:%M:%S").timestamp()
+    except ValueError:
+        return None
+    return agent if time.time() - heartbeat_ts < 90 else None
+
+
+def run_remote_agent_command(command_type: str, payload: dict[str, Any] | None = None, wait_timeout: int = 20) -> dict[str, Any]:
+    agent = latest_online_agent()
+    if not agent:
+        raise RuntimeError("下载主机当前不在线")
+    command = TASK_STORE.create_agent_command(agent["id"], command_type, payload or {})
+    deadline = time.time() + wait_timeout
+    while time.time() < deadline:
+        current = TASK_STORE.get_agent_command(command["id"])
+        if not current:
+            break
+        if current["status"] == "completed":
+            return current["result"]
+        if current["status"] == "failed":
+            raise RuntimeError(current["error"] or "下载主机执行命令失败")
+        time.sleep(1)
+    raise RuntimeError("等待下载主机处理超时")
+
+
 def queue_pause() -> None:
     with RUNTIME_LOCK:
         RUNTIME_STATE["queue_paused"] = True
@@ -243,7 +272,10 @@ def wait_if_queue_paused() -> None:
 def poll_login_qrcode_status(sign: str | None = None, wait_timeout: int = 8) -> dict[str, Any]:
     with QR_LOCK:
         sign = sign or QR_LOGIN_STATE.get("sign", "")
-    result = raw_poll_login_qrcode_status(sign, wait_timeout)
+    if APP_ROLE == "server" and not raw_check_backend():
+        result = run_remote_agent_command("auth_qrcode_status", {"sign": sign, "wait_timeout": wait_timeout}, wait_timeout + 12)
+    else:
+        result = raw_poll_login_qrcode_status(sign, wait_timeout)
     with QR_LOCK:
         QR_LOGIN_STATE["last_payload"] = result.get("payload")
         QR_LOGIN_STATE["last_status"] = result.get("message", "状态已更新")
@@ -268,7 +300,10 @@ def send_login_qrcode_to_tg(chat_id: int) -> tuple[bool, str, dict[str, Any] | N
 
 
 def generate_login_qrcode_and_store() -> dict[str, Any]:
-    data = generate_login_qrcode()
+    if APP_ROLE == "server" and not raw_check_backend():
+        data = run_remote_agent_command("auth_generate_qrcode", {}, 25)
+    else:
+        data = raw_generate_login_qrcode()
     with QR_LOCK:
         QR_LOGIN_STATE.update(
             {
@@ -281,6 +316,29 @@ def generate_login_qrcode_and_store() -> dict[str, Any]:
             }
         )
     return data
+
+
+def check_backend() -> bool:
+    if APP_ROLE == "server" and not raw_check_backend():
+        agent = latest_online_agent()
+        return bool(agent and agent.get("backend_healthy"))
+    return raw_check_backend()
+
+
+def get_backend_user() -> dict[str, Any] | None:
+    if APP_ROLE == "server" and not raw_check_backend():
+        return None
+    return raw_get_backend_user()
+
+
+def logout_backend() -> tuple[bool, str]:
+    if APP_ROLE == "server" and not raw_check_backend():
+        try:
+            result = run_remote_agent_command("auth_logout", {}, 20)
+            return bool(result.get("ok")), str(result.get("message") or "")
+        except Exception as exc:
+            return False, str(exc)
+    return raw_logout_backend()
 
 
 def parse_baidu_link(text: str) -> dict[str, Any] | None:
@@ -788,6 +846,19 @@ def agent_update_task(task_id: str, payload: dict[str, Any]) -> None:
     TASK_STORE.update_task(task_id, **payload)
 
 
+def agent_next_command(worker_id: str) -> dict[str, Any] | None:
+    return TASK_STORE.claim_agent_command(worker_id)
+
+
+def agent_finish_command(command_id: str, payload: dict[str, Any]) -> None:
+    TASK_STORE.finish_agent_command(
+        command_id,
+        ok=bool(payload.get("ok")),
+        result=payload.get("result") or {},
+        error=str(payload.get("error") or ""),
+    )
+
+
 def task_counts(tasks: list[dict[str, Any]]) -> dict[str, int]:
     counts = {"queued": 0, "claimed": 0, "running": 0, "completed": 0, "failed": 0, "cancelled": 0, "stale": 0}
     for task in tasks:
@@ -842,6 +913,8 @@ def start_dashboard() -> None:
         agent_heartbeat=agent_heartbeat,
         agent_ping=agent_ping,
         agent_update_task=agent_update_task,
+        agent_next_command=agent_next_command,
+        agent_finish_command=agent_finish_command,
         generate_login_qrcode=generate_login_qrcode_and_store,
         poll_login_qrcode_status=poll_login_qrcode_status,
         get_backend_user=get_backend_user,
@@ -914,6 +987,35 @@ def remote_worker_loop() -> None:
             )
             payload = remote_agent_request("GET", f"/api/agent/tasks/next?worker_id={AGENT_WORKER_ID}")
             task = payload.get("task")
+            command_payload = remote_agent_request("GET", f"/api/agent/commands/next?worker_id={AGENT_WORKER_ID}")
+            command = command_payload.get("command")
+            if command:
+                result: dict[str, Any] = {}
+                ok = True
+                error = ""
+                try:
+                    if command["command_type"] == "auth_generate_qrcode":
+                        result = raw_generate_login_qrcode()
+                    elif command["command_type"] == "auth_qrcode_status":
+                        result = raw_poll_login_qrcode_status(
+                            str((command.get("payload") or {}).get("sign") or ""),
+                            int((command.get("payload") or {}).get("wait_timeout") or 8),
+                        )
+                    elif command["command_type"] == "auth_logout":
+                        ok, message = raw_logout_backend()
+                        result = {"ok": ok, "message": message}
+                        error = "" if ok else message
+                    else:
+                        ok = False
+                        error = f"unknown command type: {command['command_type']}"
+                except Exception as exc:
+                    ok = False
+                    error = str(exc)
+                remote_agent_request(
+                    "POST",
+                    f"/api/agent/commands/{command['id']}/result",
+                    json={"ok": ok, "result": result, "error": error},
+                )
             if not task:
                 time.sleep(AGENT_POLL_INTERVAL)
                 continue

@@ -298,6 +298,8 @@ def create_dashboard_app(
     agent_heartbeat: Callable[[str, str], None],
     agent_ping: Callable[[dict[str, Any]], None],
     agent_update_task: Callable[[str, dict[str, Any]], None],
+    agent_next_command: Callable[[str], dict[str, Any] | None],
+    agent_finish_command: Callable[[str, dict[str, Any]], None],
     generate_login_qrcode: Callable[[], dict[str, Any]],
     poll_login_qrcode_status: Callable[[str | None, int], dict[str, Any]],
     get_backend_user: Callable[[], dict[str, Any] | None],
@@ -429,6 +431,19 @@ def create_dashboard_app(
     @require_agent
     def api_agent_status(task_id: str):
         agent_update_task(task_id, request.get_json(silent=True) or {})
+        return jsonify({"ok": True})
+
+    @app.route("/api/agent/commands/next")
+    @require_agent
+    def api_agent_command_next():
+        worker_id = request.args.get("worker_id") or "worker"
+        command = agent_next_command(worker_id)
+        return jsonify({"ok": True, "command": command})
+
+    @app.route("/api/agent/commands/<command_id>/result", methods=["POST"])
+    @require_agent
+    def api_agent_command_result(command_id: str):
+        agent_finish_command(command_id, request.get_json(silent=True) or {})
         return jsonify({"ok": True})
 
     return app
