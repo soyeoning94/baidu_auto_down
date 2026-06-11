@@ -16,3 +16,5 @@ runtime_logs/
 # Python缓存
 __pycache__/
 *.pyc
+
+doc/*.db*
