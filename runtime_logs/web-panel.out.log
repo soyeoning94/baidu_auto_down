@@ -1,0 +1,15 @@
+============================================================
+百度网盘任务中心启动
+============================================================
+运行角色: server
+TG提交入口: 停用
+默认网盘路径: /TG自动转存
+默认本地路径: G:\baidu_auto_down
+后端地址: http://127.0.0.1:18888
+任务数据库: D:\SoftwareDevelopment\Project\baidu_atuo_down\full_project_baidu_atuo_down\runtime_logs\tasks.sqlite3
+控制台地址: http://127.0.0.1:5000
+============================================================
+等待网页提交或下载主机拉取任务... (Ctrl+C 停止)
+
+ * Serving Flask app 'dashboard'
+ * Debug mode: off
