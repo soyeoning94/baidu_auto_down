@@ -5,7 +5,7 @@
 ```
 韩国服务器 (43.108.42.40)              PVE Ubuntu (192.168.1.177)
 ┌─────────────────────────────┐       ┌──────────────────────────────┐
-│ Flask Dashboard (server)    │ ←──── │ Bot Worker                   │
+│ Flask Dashboard (server)    │ ←──── │ Worker                       │
 │ baiduautodown.xinx.space    │ 轮询  │ BaiduPCS-Rust Docker 后端    │
 │ :5000 → nginx HTTPS :443    │ 领任务 │ :18888 (实际下载引擎)         │
 │ 任务队列 SQLite              │       │ 下载文件存储                  │
@@ -28,12 +28,14 @@
 
 **部署步骤：**
 1. 创建项目目录 `/data/baidu_auto_down`
-2. 上传源码（bot.py, dashboard.py, backend_control.py, task_store.py, tg_bot.py, extractor.py）
+2. 上传源码（app.py, task_center.py, dashboard.py, backend_control.py, task_store.py, extractor.py）
 3. 上传 `.env`（server 模式配置）
 4. 安装依赖
 5. 配置 nginx 站点 `baiduautodown.xinx.space` → 反向代理到 `127.0.0.1:5000`
 6. 配置 SSL（已通过 certbot 获取证书）
-7. 启动 Bot：`cd /data/baidu_auto_down && nohup python3 -X utf8 tg_bot.py > bot.log 2>&1 &`
+7. 启动任务中心服务：
+   - 临时方式：`cd /data/baidu_auto_down && setsid ./start_service.sh > app.log 2>&1 &`
+   - 更推荐：使用 `systemd` 托管，避免 ssh 断开或环境变量差异导致进程退出
 
 **.env 配置：**
 ```env
@@ -63,13 +65,13 @@ AGENT_TOKEN=<与Worker一致>
 
 **部署步骤：**
 1. 创建项目目录 `/data/baidu_auto_down`
-2. 上传源码（同上 + start_worker.sh）
+2. 上传源码（同上 + start_service.sh）
 3. 上传 `.env`（worker 模式配置）
 4. 上传 `docker-compose.yml`
 5. 安装 Python 依赖
 6. 启动 BaiduPCS-Rust Docker 后端
 7. 导入登录态（`baidu-pcs.db`）
-8. 启动 Worker
+8. 启动 Worker：`cd /data/baidu_auto_down && setsid ./start_service.sh > worker.log 2>&1 &`
 9. 验证 Worker 能连接到韩国服务器领取任务
 
 **.env 配置：**

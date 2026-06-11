@@ -3,7 +3,7 @@
 这套项目在 Linux 上推荐拆成两个容器：
 
 - `backend`：使用上游 `komorebicarry/baidupcs-rust:latest`
-- `bot`：运行当前仓库里的 Telegram Bot、控制台和自动解压逻辑
+- `app`：运行当前仓库里的任务中心服务、worker 和自动解压逻辑
 
 ## 1. 准备文件
 
@@ -73,14 +73,14 @@ docker compose up -d --build
 查看日志：
 
 ```bash
-docker compose logs -f bot
+docker compose logs -f app
 docker compose logs -f backend
 ```
 
 重启：
 
 ```bash
-docker compose restart bot
+docker compose restart app
 docker compose restart backend
 ```
 

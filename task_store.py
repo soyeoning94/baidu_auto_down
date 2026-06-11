@@ -191,6 +191,7 @@ class TaskStore:
         lease_until = now_epoch + lease_seconds
         timestamp = now_text()
         with self.db() as conn:
+            conn.execute("BEGIN IMMEDIATE")
             conn.execute(
                 """
                 UPDATE tasks
@@ -211,7 +212,7 @@ class TaskStore:
             if not row:
                 return None
             task_id = row["id"]
-            conn.execute(
+            claim_cursor = conn.execute(
                 """
                 UPDATE tasks
                    SET status = 'claimed',
@@ -220,10 +221,12 @@ class TaskStore:
                        heartbeat_at = ?,
                        lease_until = ?,
                        updated_at = ?
-                 WHERE id = ?
+                 WHERE id = ? AND status IN ('queued', 'stale')
                 """,
                 (worker_id, timestamp, timestamp, lease_until, timestamp, task_id),
             )
+            if claim_cursor.rowcount == 0:
+                return None
         return self.get_task(task_id)
 
     def heartbeat(self, task_id: str, *, worker_id: str, lease_seconds: int = 300) -> None:

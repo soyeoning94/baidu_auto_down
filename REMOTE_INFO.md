@@ -17,7 +17,7 @@
 | 本地路径 | `D:\SoftwareDevelopment\Project\baidu_auto_down\full_project_baidu_atuo_down` |
 | 默认分支 | `main` |
 | 创建时间 | 2026-06-11 |
-| 描述 | 百度网盘自动转存下载系统 - Telegram Bot + Web 控制台 |
+| 描述 | 百度网盘自动转存下载系统 - 任务中心网页 + Worker |
 
 本地 Git 远端配置：
 

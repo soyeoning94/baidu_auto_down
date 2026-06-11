@@ -12,11 +12,11 @@ services:
       - ./docker/backend/logs:/app/logs
       - ./docker/backend/wal:/app/wal
 
-  bot:
+  app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: baidu-netdisk-bot
+    container_name: baidu-netdisk-app
     restart: unless-stopped
     depends_on:
       - backend
@@ -41,4 +41,4 @@ services:
       sh -c "ln -sf /app/state/.tg_bot_state.json /app/.tg_bot_state.json &&
              ln -sf /app/state/.tg_bot_tasks.json /app/.tg_bot_tasks.json &&
              ln -sf /app/state/.bot_runtime.json /app/.bot_runtime.json &&
-             python -X utf8 tg_bot.py"
+             python -X utf8 app.py"

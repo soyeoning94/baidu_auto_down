@@ -12,6 +12,7 @@ BaiduPCS-Rust-v2.0.1-windows-x86_64/config/session.json
 .bot_runtime.json
 .env
 runtime_logs/
+tasks.sqlite3
 
 # Python缓存
 __pycache__/

@@ -65,11 +65,11 @@ apt-get install -y python3-flask python3-requests
 
 ### 2. .env 文件无法自动加载
 
-**现象：** Bot 启动后显示的是代码默认值而非 `.env` 中的配置（如 APP_ROLE=all 而非 worker）
+**现象：** 任务中心服务启动后显示的是代码默认值而非 `.env` 中的配置（如 APP_ROLE=all 而非 worker）
 
 **原因：** Python 的 `os.getenv()` 不会自动读取 `.env` 文件，需要安装 `python-dotenv` 并显式调用 `load_dotenv()`
 
-**解决方式：** 在 `bot.py` 入口处加入：
+**解决方式：** 在 `task_center.py` 入口处加入：
 ```python
 from dotenv import load_dotenv
 from pathlib import Path
@@ -84,33 +84,33 @@ if _dotenv_path.exists():
 
 ### 1. nohup 后台进程无法启动
 
-**现象：** 通过 `nohup python3 tg_bot.py > bot.log 2>&1 &` 启动 Bot 后进程立即消失
+**现象：** 通过 `nohup python3 app.py > bot.log 2>&1 &` 启动任务中心服务后进程立即消失
 
 **原因：** sudo + nohup + env 的组合在 ssh-manager 环境下表现不稳定
 
 **解决方式：** 使用独立的 shell 启动脚本：
 ```bash
-# start_worker.sh
+# start_service.sh
 #!/bin/bash
 export APP_ROLE=worker
 export PYTHONUNBUFFERED=1
 cd /data/baidu_auto_down
-exec python3 -X utf8 tg_bot.py >> worker.log 2>&1
+exec python3 -X utf8 app.py >> worker.log 2>&1
 
 # 启动
-chmod +x start_worker.sh
-setsid ./start_worker.sh &
+chmod +x start_service.sh
+setsid ./start_service.sh &
 ```
 
-**教训：** 复杂环境变量场景下，用独立的 shell 脚本 + `exec` 替换进程比直接 nohup 更可靠。
+**教训：** 复杂环境变量场景下，用独立的 shell 脚本 + `exec` 替换进程比直接 nohup 更可靠；仓库现已包含 `start_service.sh`，并保留 `start_worker.sh` 兼容转发。
 
 ### 2. 端口占用
 
-**现象：** Bot 启动报错 "Port 5000 is in use"
+**现象：** 任务中心服务启动报错 "Port 5000 is in use"
 
-**原因：** 多次启动 Bot 导致旧进程残留，或 Docker 容器占用了 5000 端口
+**原因：** 多次启动任务中心服务导致旧进程残留，或 Docker 容器占用了 5000 端口
 
-**解决方式：** 启动前先 `pkill -f tg_bot.py` 清理旧进程
+**解决方式：** 启动前先 `pkill -f app.py` 清理旧进程
 
 ## 四、登录态问题
 
@@ -126,6 +126,6 @@ setsid ./start_worker.sh &
 
 ## 五、综合建议
 
-1. **使用 systemd 管理 Bot 进程**：不依赖 nohup，支持开机自启和崩溃重启
-2. **安装 python-dotenv**：让 .env 配置在所有部署环境中都能自动加载
+1. **使用 systemd 管理任务中心服务进程**：不依赖 nohup，支持开机自启和崩溃重启
+2. **安装 python-dotenv**：让 .env 配置在所有部署环境中都能自动加载（现已加入 `requirements.txt`）
 3. **统一镜像源适配**：考虑到国内网络环境，维护一个可用的 Docker 镜像源或离线包方案

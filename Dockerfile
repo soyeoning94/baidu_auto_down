@@ -12,6 +12,8 @@ RUN apt-get update \
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
+COPY app.py ./
+COPY task_center.py ./
 COPY tg_bot.py ./
 COPY bot.py ./
 COPY backend_control.py ./
@@ -19,4 +21,4 @@ COPY dashboard.py ./
 COPY extractor.py ./
 COPY task_store.py ./
 
-CMD ["python", "-X", "utf8", "tg_bot.py"]
+CMD ["python", "-X", "utf8", "app.py"]
