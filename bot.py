@@ -9,9 +9,15 @@ import queue
 import re
 import subprocess
 import threading
+from pathlib import Path
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 import time
 from datetime import datetime
-from pathlib import Path
 from typing import Any
 
 from backend_control import (
