@@ -30,21 +30,19 @@ APP_HTML = """
       --text: #172033;
       --muted: #637083;
       --accent: #2563eb;
-      --accent-2: #059669;
       --danger: #dc2626;
-      --warn: #b45309;
-      --radius: 8px;
+      --radius: 10px;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--text); background: var(--bg); }
-    button, input, textarea { font: inherit; }
+    button, input, textarea, select { font: inherit; }
     .app { min-height: 100vh; display: grid; grid-template-columns: 232px 1fr; }
     .sidebar { background: var(--side); color: #fff; padding: 22px 16px; display: flex; flex-direction: column; gap: 18px; }
     .brand { font-size: 18px; font-weight: 700; padding: 0 8px 10px; }
     .nav { display: grid; gap: 8px; }
     .nav button { border: 0; border-radius: var(--radius); padding: 12px 14px; text-align: left; color: #cbd5e1; background: transparent; cursor: pointer; }
     .nav button.active { background: #24324a; color: #fff; }
-    .main { padding: 24px; max-width: 1240px; width: 100%; }
+    .main { padding: 24px; max-width: 1280px; width: 100%; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
     h1 { font-size: 24px; margin: 0; }
     .muted { color: var(--muted); font-size: 13px; }
@@ -54,9 +52,9 @@ APP_HTML = """
     .panel h2 { margin: 0 0 14px; font-size: 17px; }
     .form { display: grid; gap: 13px; }
     label { display: grid; gap: 7px; font-size: 13px; font-weight: 600; }
-    input, textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 12px; background: #fff; color: var(--text); outline: none; }
-    textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
-    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+    input, textarea, select { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 12px; background: #fff; color: var(--text); outline: none; }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     button.primary, button.secondary, button.danger, button.warn { border: 0; border-radius: var(--radius); padding: 11px 15px; font-weight: 700; cursor: pointer; }
     button.primary { background: var(--accent); color: #fff; }
@@ -78,7 +76,7 @@ APP_HTML = """
     .pill.running, .pill.claimed, .pill.queued, .pill.stale { background: #dbeafe; color: #1d4ed8; }
     .pill.completed { background: #dcfce7; color: #166534; }
     .pill.failed, .pill.cancelled { background: #fee2e2; color: #991b1b; }
-    .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
     .mini { background: #f8fafc; border: 1px solid #e5edf5; border-radius: var(--radius); padding: 10px; min-width: 0; }
     .mini .k { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
     .mini .v { font-size: 13px; line-height: 1.45; word-break: break-all; }
@@ -89,8 +87,26 @@ APP_HTML = """
     .auth-card { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
     .qr { width: 240px; height: 240px; border: 1px solid var(--line); border-radius: var(--radius); display: grid; place-items: center; background: #fff; overflow: hidden; }
     .qr img { width: 100%; height: 100%; object-fit: contain; }
-    .login { min-height: 100vh; display: grid; place-items: center; padding: 18px; }
-    .login .panel { width: min(420px, 100%); }
+    .picker-input { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .picker-input input { cursor: pointer; }
+    .picker-input button { white-space: nowrap; }
+    .modal-mask { position: fixed; inset: 0; background: rgba(15, 23, 42, .52); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 30; }
+    .modal-mask.show { display: flex; }
+    .modal { width: min(760px, 100%); max-height: min(82vh, 760px); background: #fff; border-radius: 14px; border: 1px solid var(--line); display: grid; grid-template-rows: auto auto auto 1fr auto; overflow: hidden; }
+    .modal-head, .modal-foot { padding: 16px 18px; border-bottom: 1px solid var(--line); background: #fff; }
+    .modal-foot { border-bottom: 0; border-top: 1px solid var(--line); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .picker-path { padding: 0 18px 14px; color: var(--muted); font-size: 13px; word-break: break-all; }
+    .picker-toolbar, .picker-create { padding: 0 18px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .picker-toolbar button, .picker-create button { border: 0; border-radius: var(--radius); padding: 9px 12px; cursor: pointer; background: var(--surface-2); }
+    .picker-list { padding: 0 18px 18px; overflow: auto; display: grid; gap: 8px; }
+    .picker-item { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; align-items: center; background: #fff; }
+    .picker-item:hover { border-color: var(--accent); background: #f8fbff; }
+    .picker-item.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+    .picker-item small { color: var(--muted); display: block; margin-top: 3px; }
+    .picker-empty { padding: 26px 12px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
+    .loading { color: var(--muted); }
     .mobile-tabs { display: none; }
     @media (max-width: 820px) {
       .app { display: block; padding-bottom: 72px; }
@@ -100,6 +116,7 @@ APP_HTML = """
       .two, .details, .auth-card, .stats { grid-template-columns: 1fr; }
       .task-head { flex-direction: column; }
       .qr { width: 100%; max-width: 280px; height: auto; aspect-ratio: 1; margin: 0 auto; }
+      .picker-input { grid-template-columns: 1fr; }
       .mobile-tabs { position: fixed; display: grid; grid-template-columns: repeat(3, 1fr); left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); z-index: 10; }
       .mobile-tabs button { border: 0; background: #fff; color: var(--muted); padding: 11px 4px; font-size: 13px; font-weight: 800; }
       .mobile-tabs button.active { color: var(--accent); }
@@ -127,7 +144,7 @@ APP_HTML = """
         <div class="panel">
           <h2>自动解析</h2>
           <div class="form">
-            <label>粘贴整段分享内容<textarea id="raw-input" placeholder="例如：https://pan.baidu.com/s/1w6mOjyFYn9jo4R3qawbFhA?pwd=1234 解压码: abcd"></textarea></label>
+            <label>粘贴整段分享内容<textarea id="raw-input" placeholder="例如：https://pan.baidu.com/s/xxxxxxx?pwd=1234 解压码: abcd"></textarea></label>
             <div class="actions"><button class="secondary" onclick="parseRaw()">自动解析</button></div>
             <div id="parse-result" class="notice">解析结果会自动填入右侧表单。</div>
           </div>
@@ -137,14 +154,26 @@ APP_HTML = """
           <div class="form">
             <label>百度网盘链接<input id="url" placeholder="https://pan.baidu.com/s/xxxxxxx" /></label>
             <label>提取码<input id="share-code" maxlength="16" placeholder="例如 1234" /></label>
-            <label>解压码<input id="extract-code" placeholder="不填则不自动解压" /></label>
-            <details class="advanced">
-              <summary>高级保存路径</summary>
-              <div class="form">
-                <label>网盘保存路径<input id="save-path" /></label>
-                <label>本地保存路径<input id="local-path" /></label>
+            <label>解压码<input id="extract-code" placeholder="可以不填" /></label>
+            <label>是否自动解压
+              <select id="auto-extract">
+                <option value="false" selected>否，先只下载保存</option>
+                <option value="true">是，下载后尝试自动解压</option>
+              </select>
+            </label>
+            <label>网盘保存路径
+              <div class="picker-input">
+                <input id="save-path" readonly onclick="openPicker('netdisk', 'save-path', '选择网盘保存路径')" />
+                <button type="button" class="secondary" onclick="openPicker('netdisk', 'save-path', '选择网盘保存路径')">选择文件夹</button>
               </div>
-            </details>
+            </label>
+            <label>本地保存路径
+              <div class="picker-input">
+                <input id="local-path" readonly onclick="openPicker('local', 'local-path', '选择 Ubuntu 本地保存路径')" />
+                <button type="button" class="secondary" onclick="openPicker('local', 'local-path', '选择 Ubuntu 本地保存路径')">选择文件夹</button>
+              </div>
+            </label>
+            <label>备注<textarea id="remark" placeholder="记录资源来源网页、帖子地址或补充说明，方便后续回找。"></textarea></label>
             <div class="actions"><button class="primary" onclick="submitTask()">提交任务</button></div>
             <div id="submit-result" class="notice">下载主机离线时，任务会先留在服务器队列中。</div>
           </div>
@@ -173,6 +202,33 @@ APP_HTML = """
       </section>
     </main>
   </div>
+
+  <div id="picker-mask" class="modal-mask">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="picker-title">选择目录</div>
+        <button class="secondary" onclick="closePicker()">关闭</button>
+      </div>
+      <div class="picker-path" id="picker-path">当前目录：</div>
+      <div class="picker-toolbar">
+        <button type="button" onclick="pickerGoRoot()">返回根目录</button>
+        <button type="button" onclick="pickerGoParent()">上级目录</button>
+        <div class="muted" id="picker-hint">单击选中，双击进入目录。</div>
+      </div>
+      <div class="picker-create">
+        <input id="picker-folder-name" placeholder="新建文件夹名称" />
+        <button type="button" onclick="pickerCreateFolder()">新建文件夹</button>
+      </div>
+      <div class="picker-list" id="picker-list"></div>
+      <div class="modal-foot">
+        <div class="actions">
+          <button class="secondary" onclick="closePicker()">取消</button>
+          <button class="primary" onclick="pickerConfirm()">确定使用当前选中目录</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <nav class="mobile-tabs">
     <button data-page="submit" class="active">提交</button>
     <button data-page="tasks">任务</button>
@@ -180,9 +236,10 @@ APP_HTML = """
   </nav>
   <script>
     let state = null;
+    let pickerState = null;
     const titles = {
       submit: ["提交任务", "粘贴百度网盘链接，服务器会先保存任务。"],
-      tasks: ["任务列表", "查看等待、下载、完成和解压失败状态。"],
+      tasks: ["任务列表", "查看等待、下载、完成和解压状态。"],
       auth: ["登录状态", "管理百度网盘登录和下载主机状态。"]
     };
     function esc(v) { return String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"); }
@@ -195,86 +252,267 @@ APP_HTML = """
       document.getElementById("page-subtitle").textContent = titles[name][1];
     }
     document.querySelectorAll("[data-page]").forEach(btn => btn.addEventListener("click", () => setPage(btn.dataset.page)));
+
     async function api(url, opts = {}) {
       const resp = await fetch(url, opts);
-      if (resp.status === 401) location.href = "/login";
-      return await resp.json();
+      if (resp.status === 401) {
+        location.href = "/login";
+        throw new Error("未登录");
+      }
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.message || "请求失败");
+      return data;
     }
+
     async function refreshAll() {
-      state = await api("/api/state");
-      renderDefaults(); renderStatus(); renderTasks(); renderAuth();
+      try {
+        state = await api("/api/state");
+        renderDefaults();
+        renderStatus();
+        renderTasks();
+        renderAuth();
+      } catch (err) {
+        console.error(err);
+      }
     }
+
     function renderDefaults() {
       if (!document.getElementById("save-path").value) document.getElementById("save-path").value = state.defaults.save_path || "";
       if (!document.getElementById("local-path").value) document.getElementById("local-path").value = state.defaults.local_path || "";
     }
+
     function renderStatus() {
       const text = `后端：${state.backend_healthy ? "在线" : "离线"}\\n百度登录：${state.backend_user_text}\\n下载主机：${state.agent_online ? "在线" : "离线"}\\n队列：${state.counts.queued} 个等待`;
       document.getElementById("side-status").textContent = `主机${state.agent_online ? "在线" : "离线"} · 等待 ${state.counts.queued}`;
       document.getElementById("auth-status").textContent = text;
     }
+
     function statusClass(s) { return "pill " + (s || "").toLowerCase(); }
     function statusText(s) {
       return {queued:"等待中", claimed:"已领取", running:"下载中", completed:"已完成", failed:"失败", cancelled:"已取消", stale:"等待重试"}[s] || s || "-";
     }
+
     function renderTasks() {
       const tasks = state.tasks || [];
       const counts = state.counts || {};
       document.getElementById("stats").innerHTML = [
         ["总任务", tasks.length], ["等待", counts.queued || 0], ["进行中", (counts.claimed || 0) + (counts.running || 0)], ["失败", counts.failed || 0]
-      ].map(([k,v]) => `<div class="stat"><div class="muted">${k}</div><div class="value">${v}</div></div>`).join("");
+      ].map(([k, v]) => `<div class="stat"><div class="muted">${k}</div><div class="value">${v}</div></div>`).join("");
+
       const wrap = document.getElementById("task-list");
-      if (!tasks.length) { wrap.innerHTML = `<div class="panel muted">暂无任务。</div>`; return; }
+      if (!tasks.length) {
+        wrap.innerHTML = '<div class="panel muted">暂无任务。</div>';
+        return;
+      }
+
       wrap.innerHTML = tasks.map(t => {
         const p = t.progress || {};
         const percent = Math.min(Number(p.percent || 0), 100);
         const err = t.error || t.extract_error || "";
+        const extractLabel = t.auto_extract ? "开启" : "关闭";
+        const remarkHtml = t.remark ? esc(t.remark) : "未填写";
         return `<article class="task">
-          <div class="task-head"><div><div class="task-title">${esc(t.file_name || t.url)}</div><div class="muted">ID ${esc(t.id)} · 创建 ${esc(t.created_at)} · 更新 ${esc(t.updated_at)}${t.elapsed ? " · " + esc(t.elapsed) : ""}</div></div><div class="${statusClass(t.status)}">${statusText(t.status)}</div></div>
+          <div class="task-head">
+            <div>
+              <div class="task-title">${esc(t.file_name || t.url)}</div>
+              <div class="muted">ID ${esc(t.id)} · 创建 ${esc(t.created_at)} · 更新 ${esc(t.updated_at)}${t.elapsed ? " · " + esc(t.elapsed) : ""}</div>
+            </div>
+            <div class="${statusClass(t.status)}">${statusText(t.status)}</div>
+          </div>
           <div class="details">
             <div class="mini"><div class="k">链接</div><div class="v">${esc(t.url)}</div></div>
             <div class="mini"><div class="k">提取码</div><div class="v">${esc(t.share_code || "-")}</div></div>
-            <div class="mini"><div class="k">解压码</div><div class="v">${esc(t.extract_code || "未填写，不自动解压")}</div></div>
+            <div class="mini"><div class="k">解压码</div><div class="v">${esc(t.extract_code || "-")}</div></div>
+            <div class="mini"><div class="k">自动解压</div><div class="v">${extractLabel}</div></div>
             <div class="mini"><div class="k">网盘路径</div><div class="v">${esc(t.save_path)}</div></div>
             <div class="mini"><div class="k">本地路径</div><div class="v">${esc(t.local_path)}</div></div>
             <div class="mini"><div class="k">解压状态</div><div class="v">${esc(t.extract_status || "未处理")}${t.extract_target ? "<br>" + esc(t.extract_target) : ""}</div></div>
+            <div class="mini"><div class="k">备注</div><div class="v">${remarkHtml}</div></div>
           </div>
           ${t.progress ? `<div class="bar"><div class="fill" style="width:${percent}%"></div></div><div class="progress-detail">进度: ${p.file_count || "-"} 个文件 · 已下载: ${fmtSize(p.downloaded)} · 总大小: ${fmtSize(p.total)} · 速度: ${fmtSpeed(p.speed)}</div>` : ""}
           ${err ? `<div class="error">${esc(err)}</div>` : ""}
         </article>`;
       }).join("");
     }
+
     function renderAuth() {
       const qr = state.qr_state || {};
       document.getElementById("qr-box").innerHTML = qr.image_base64 ? `<img alt="登录二维码" src="${qr.image_base64}" />` : "未生成二维码";
     }
+
     async function parseRaw() {
-      const data = await api("/api/parse", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({text: document.getElementById("raw-input").value}) });
-      document.getElementById("url").value = data.url || "";
-      document.getElementById("share-code").value = data.share_code || "";
-      document.getElementById("extract-code").value = data.extract_code || "";
-      document.getElementById("parse-result").className = data.url ? "notice ok" : "notice err";
-      document.getElementById("parse-result").textContent = data.url ? "已解析并填入表单。" : "没有识别到百度网盘链接。";
+      const result = document.getElementById("parse-result");
+      try {
+        const data = await api("/api/parse", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({text: document.getElementById("raw-input").value})
+        });
+        document.getElementById("url").value = data.url || "";
+        document.getElementById("share-code").value = data.share_code || "";
+        document.getElementById("extract-code").value = data.extract_code || "";
+        result.className = data.url ? "notice ok" : "notice err";
+        result.textContent = data.url ? "已解析并填入表单。" : "没有识别到百度网盘链接。";
+      } catch (err) {
+        result.className = "notice err";
+        result.textContent = err.message || "解析失败";
+      }
     }
+
     async function submitTask() {
+      const box = document.getElementById("submit-result");
       const body = {
         url: document.getElementById("url").value.trim(),
         share_code: document.getElementById("share-code").value.trim(),
         extract_code: document.getElementById("extract-code").value.trim(),
+        auto_extract: document.getElementById("auto-extract").value === "true",
         save_path: document.getElementById("save-path").value.trim(),
-        local_path: document.getElementById("local-path").value.trim()
+        local_path: document.getElementById("local-path").value.trim(),
+        remark: document.getElementById("remark").value.trim()
       };
-      const data = await api("/api/tasks", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body) });
-      const box = document.getElementById("submit-result");
-      box.className = data.ok ? "notice ok" : "notice err";
-      box.textContent = data.ok ? `已接收任务：${data.task.id}\\n下载主机离线也会保留在服务器队列。` : data.message;
-      if (data.ok) await refreshAll();
+      try {
+        const data = await api("/api/tasks", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(body)
+        });
+        box.className = "notice ok";
+        box.textContent = `已接收任务：${data.task.id}\\n下载主机离线也会保留在服务器队列。`;
+        await refreshAll();
+      } catch (err) {
+        box.className = "notice err";
+        box.textContent = err.message || "提交失败";
+      }
     }
-    async function generateQr() { const data = await api("/api/auth/qrcode/generate", {method:"POST"}); document.getElementById("auth-action").textContent = data.message; await refreshAll(); }
-    async function checkQr() { const data = await api("/api/auth/qrcode/status"); document.getElementById("auth-action").textContent = data.message || "状态已刷新"; await refreshAll(); }
-    async function logoutBackend() { const data = await api("/api/auth/logout", {method:"POST"}); document.getElementById("auth-action").textContent = data.message; await refreshAll(); }
-    async function logoutWeb() { await api("/api/auth/logout-web", {method:"POST"}); location.href = "/login"; }
-    refreshAll(); setInterval(refreshAll, 5000);
+
+    async function openPicker(kind, targetId, title) {
+      pickerState = {
+        kind,
+        targetId,
+        title,
+        selectedPath: document.getElementById(targetId).value.trim() || (state && state.defaults ? state.defaults[targetId === "save-path" ? "save_path" : "local_path"] : "")
+      };
+      document.getElementById("picker-title").textContent = title;
+      document.getElementById("picker-folder-name").value = "";
+      document.getElementById("picker-mask").classList.add("show");
+      await loadPicker(pickerState.selectedPath);
+    }
+
+    async function loadPicker(path) {
+      if (!pickerState) return;
+      const list = document.getElementById("picker-list");
+      list.innerHTML = '<div class="loading">正在加载目录...</div>';
+      try {
+        const endpoint = pickerState.kind === "netdisk" ? "/api/picker/netdisk" : "/api/picker/local";
+        const result = await api(`${endpoint}?path=${encodeURIComponent(path || "")}`);
+        const data = result.data;
+        pickerState.path = data.path;
+        pickerState.parentPath = data.parent_path;
+        pickerState.rootPath = data.root_path || data.path;
+        pickerState.rootLabel = data.root_label || "根目录";
+        pickerState.entries = data.entries || [];
+        pickerState.selectedPath = data.path;
+        renderPicker();
+      } catch (err) {
+        list.innerHTML = `<div class="picker-empty">${esc(err.message || "读取目录失败")}</div>`;
+      }
+    }
+
+    function renderPicker() {
+      if (!pickerState) return;
+      document.getElementById("picker-path").textContent = `当前目录：${pickerState.path || ""}`;
+      const list = document.getElementById("picker-list");
+      if (!pickerState.entries.length) {
+        list.innerHTML = '<div class="picker-empty">当前目录下暂无可选文件夹。</div>';
+        return;
+      }
+      list.innerHTML = pickerState.entries.map(entry => `
+        <div class="picker-item ${pickerState.selectedPath === entry.path ? "active" : ""}" onclick='pickerSelect(${JSON.stringify(entry.path)})' ondblclick='pickerOpen(${JSON.stringify(entry.path)})'>
+          <div>
+            <strong>${esc(entry.name)}</strong>
+            <small>${esc(entry.path)}</small>
+          </div>
+          <span class="muted">进入</span>
+        </div>
+      `).join("");
+    }
+
+    function pickerSelect(path) {
+      if (!pickerState) return;
+      pickerState.selectedPath = path;
+      renderPicker();
+    }
+
+    async function pickerOpen(path) {
+      if (!pickerState) return;
+      await loadPicker(path);
+    }
+
+    async function pickerGoParent() {
+      if (!pickerState) return;
+      if (!pickerState.parentPath) return;
+      await loadPicker(pickerState.parentPath);
+    }
+
+    async function pickerGoRoot() {
+      if (!pickerState) return;
+      await loadPicker(pickerState.rootPath || "");
+    }
+
+    async function pickerCreateFolder() {
+      if (!pickerState) return;
+      const folderName = document.getElementById("picker-folder-name").value.trim();
+      if (!folderName) return;
+      try {
+        const endpoint = pickerState.kind === "netdisk" ? "/api/picker/netdisk/folder" : "/api/picker/local/folder";
+        await api(endpoint, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({parent_path: pickerState.path, folder_name: folderName})
+        });
+        document.getElementById("picker-folder-name").value = "";
+        await loadPicker(pickerState.path);
+      } catch (err) {
+        alert(err.message || "新建文件夹失败");
+      }
+    }
+
+    function pickerConfirm() {
+      if (!pickerState) return;
+      document.getElementById(pickerState.targetId).value = pickerState.selectedPath || pickerState.path || "";
+      closePicker();
+    }
+
+    function closePicker() {
+      pickerState = null;
+      document.getElementById("picker-mask").classList.remove("show");
+    }
+
+    async function generateQr() {
+      const data = await api("/api/auth/qrcode/generate", {method: "POST"});
+      document.getElementById("auth-action").textContent = data.message;
+      await refreshAll();
+    }
+
+    async function checkQr() {
+      const data = await api("/api/auth/qrcode/status");
+      document.getElementById("auth-action").textContent = data.message || "状态已刷新";
+      await refreshAll();
+    }
+
+    async function logoutBackend() {
+      const data = await api("/api/auth/logout", {method: "POST"});
+      document.getElementById("auth-action").textContent = data.message;
+      await refreshAll();
+    }
+
+    async function logoutWeb() {
+      await api("/api/auth/logout-web", {method: "POST"});
+      location.href = "/login";
+    }
+
+    refreshAll();
+    setInterval(refreshAll, 5000);
   </script>
 </body>
 </html>
@@ -294,6 +532,10 @@ def create_dashboard_app(
     build_state_payload: Callable[[], dict[str, Any]],
     parse_text: Callable[[str], dict[str, str]],
     create_web_task: Callable[[dict[str, Any]], tuple[bool, str, dict[str, Any] | None]],
+    list_netdisk_dirs: Callable[[str | None], dict[str, Any]],
+    create_netdisk_dir: Callable[[str, str], dict[str, Any]],
+    list_local_dirs: Callable[[str | None], dict[str, Any]],
+    create_local_dir: Callable[[str, str], dict[str, Any]],
     claim_next_task: Callable[[str], dict[str, Any] | None],
     agent_heartbeat: Callable[[str, str], None],
     agent_ping: Callable[[dict[str, Any]], None],
@@ -370,6 +612,42 @@ def create_dashboard_app(
     @require_login
     def api_tasks():
         return jsonify({"tasks": build_state_payload().get("tasks", [])})
+
+    @app.route("/api/picker/netdisk")
+    @require_login
+    def api_picker_netdisk():
+        try:
+            return jsonify({"ok": True, "data": list_netdisk_dirs(request.args.get("path") or None)})
+        except Exception as exc:
+            return jsonify({"ok": False, "message": str(exc)}), 400
+
+    @app.route("/api/picker/netdisk/folder", methods=["POST"])
+    @require_login
+    def api_picker_netdisk_folder():
+        payload = request.get_json(silent=True) or {}
+        try:
+            data = create_netdisk_dir(str(payload.get("parent_path") or "/"), str(payload.get("folder_name") or ""))
+            return jsonify({"ok": True, "data": data})
+        except Exception as exc:
+            return jsonify({"ok": False, "message": str(exc)}), 400
+
+    @app.route("/api/picker/local")
+    @require_login
+    def api_picker_local():
+        try:
+            return jsonify({"ok": True, "data": list_local_dirs(request.args.get("path") or None)})
+        except Exception as exc:
+            return jsonify({"ok": False, "message": str(exc)}), 400
+
+    @app.route("/api/picker/local/folder", methods=["POST"])
+    @require_login
+    def api_picker_local_folder():
+        payload = request.get_json(silent=True) or {}
+        try:
+            data = create_local_dir(str(payload.get("parent_path") or ""), str(payload.get("folder_name") or ""))
+            return jsonify({"ok": True, "data": data})
+        except Exception as exc:
+            return jsonify({"ok": False, "message": str(exc)}), 400
 
     @app.route("/api/auth/qrcode/generate", methods=["POST"])
     @require_login

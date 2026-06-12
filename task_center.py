@@ -113,6 +113,174 @@ REMOTE_REPORT_TASK_ID = ""
 TASK_HEARTBEAT_INTERVAL = 30
 
 
+def parse_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value != 0
+    text = str(value or "").strip().lower()
+    return text in {"1", "true", "yes", "on", "auto", "enabled"}
+
+
+def normalize_netdisk_path(path: str | None) -> str:
+    raw = str(path or "/").strip() or "/"
+    normalized = "/" + raw.strip("/")
+    normalized = re.sub(r"/{2,}", "/", normalized)
+    return normalized or "/"
+
+
+def join_netdisk_path(parent_path: str, folder_name: str) -> str:
+    parent = normalize_netdisk_path(parent_path)
+    child = folder_name.strip().strip("/")
+    return f"{parent.rstrip('/')}/{child}" if parent != "/" else f"/{child}"
+
+
+def netdisk_parent_path(path: str) -> str | None:
+    normalized = normalize_netdisk_path(path)
+    if normalized == "/":
+        return None
+    parent = normalized.rsplit("/", 1)[0]
+    return parent or "/"
+
+
+def normalize_local_path(path: str | None) -> Path:
+    raw = str(path or "").strip()
+    if not raw:
+        raw = DEFAULT_LOCAL_PATH if APP_ROLE != "server" else "/"
+    candidate = Path(raw).expanduser()
+    if os.name != "nt" and not candidate.is_absolute():
+        candidate = Path("/") / raw.lstrip("/").lstrip("\\")
+    return candidate.resolve(strict=False)
+
+
+def local_root_path(path: Path) -> Path:
+    if os.name == "nt":
+        drive = path.drive or Path.cwd().drive
+        return Path(f"{drive}\\") if drive else path.anchor and Path(path.anchor) or path
+    return Path("/")
+
+
+def ensure_valid_folder_name(name: str) -> str:
+    cleaned = str(name or "").strip()
+    if not cleaned:
+        raise RuntimeError("请输入新建文件夹名称")
+    if any(char in cleaned for char in ('/', '\\', ':', '*', '?', '"', '<', '>', '|')):
+        raise RuntimeError("文件夹名称不能包含非法字符")
+    if cleaned in {".", ".."}:
+        raise RuntimeError("文件夹名称不能为 . 或 ..")
+    return cleaned
+
+
+def list_netdisk_directories(path: str | None = None, *, page: int = 1, page_size: int = 100) -> dict[str, Any]:
+    normalized = normalize_netdisk_path(path)
+    if APP_ROLE == "server" and not raw_check_backend():
+        return run_remote_agent_command(
+            "browse_netdisk_dirs",
+            {"path": normalized, "page": page, "page_size": page_size},
+            25,
+        )
+
+    resp = backend_api("GET", "/files", params={"dir": normalized, "page": page, "page_size": page_size}, timeout=15)
+    payload = resp.json()
+    if resp.status_code != 200 or payload.get("code") != 0 or not payload.get("data"):
+        raise RuntimeError(payload.get("message") or "读取网盘目录失败")
+    data = payload["data"]
+    items = []
+    for item in data.get("list", []):
+        if item.get("isdir") != 1:
+            continue
+        items.append(
+            {
+                "name": item.get("server_filename") or item.get("path", "").split("/")[-1] or "/",
+                "path": normalize_netdisk_path(item.get("path") or normalized),
+                "fs_id": item.get("fs_id") or 0,
+            }
+        )
+    return {
+        "path": normalized,
+        "parent_path": netdisk_parent_path(normalized),
+        "root_path": "/",
+        "root_label": "根目录",
+        "entries": items,
+        "page": data.get("page", page),
+        "has_more": bool(data.get("has_more")),
+    }
+
+
+def create_netdisk_directory(parent_path: str, folder_name: str) -> dict[str, Any]:
+    name = ensure_valid_folder_name(folder_name)
+    normalized_parent = normalize_netdisk_path(parent_path)
+    target_path = join_netdisk_path(normalized_parent, name)
+    if APP_ROLE == "server" and not raw_check_backend():
+        return run_remote_agent_command(
+            "mkdir_netdisk_dir",
+            {"parent_path": normalized_parent, "folder_name": name},
+            25,
+        )
+
+    resp = backend_api("POST", "/files/folder", json={"path": target_path}, timeout=15)
+    payload = resp.json()
+    if resp.status_code != 200 or payload.get("code") != 0:
+        raise RuntimeError(payload.get("message") or "创建网盘文件夹失败")
+    return {"path": target_path, "name": name}
+
+
+def list_local_directories(path: str | None = None) -> dict[str, Any]:
+    if APP_ROLE == "server":
+        return run_remote_agent_command("browse_local_dirs", {"path": path or ""}, 20)
+
+    current = normalize_local_path(path)
+    if not current.exists():
+        raise RuntimeError(f"目录不存在: {current}")
+    if not current.is_dir():
+        raise RuntimeError(f"不是目录: {current}")
+
+    entries: list[dict[str, Any]] = []
+    try:
+        children = sorted((child for child in current.iterdir() if child.is_dir()), key=lambda item: item.name.lower())
+    except PermissionError as exc:
+        raise RuntimeError(f"没有权限访问目录: {current}") from exc
+
+    for child in children:
+        try:
+            stat = child.stat()
+            updated_at = datetime.fromtimestamp(stat.st_mtime).strftime("%Y-%m-%d %H:%M:%S")
+        except OSError:
+            updated_at = ""
+        entries.append({"name": child.name, "path": str(child), "updated_at": updated_at})
+
+    root = local_root_path(current)
+    parent = None if current == root else str(current.parent)
+    return {
+        "path": str(current),
+        "parent_path": parent,
+        "root_path": str(root),
+        "root_label": str(root),
+        "entries": entries,
+        "page": 1,
+        "has_more": False,
+    }
+
+
+def create_local_directory(parent_path: str, folder_name: str) -> dict[str, Any]:
+    if APP_ROLE == "server":
+        return run_remote_agent_command(
+            "mkdir_local_dir",
+            {"parent_path": parent_path, "folder_name": folder_name},
+            20,
+        )
+
+    name = ensure_valid_folder_name(folder_name)
+    parent = normalize_local_path(parent_path)
+    if not parent.exists() or not parent.is_dir():
+        raise RuntimeError(f"父目录不存在: {parent}")
+    target = parent / name
+    if target.exists():
+        raise RuntimeError("该文件夹已存在")
+    target.mkdir(parents=False, exist_ok=False)
+    return {"path": str(target), "name": name}
+
+
 def save_runtime_state() -> None:
     with RUNTIME_LOCK:
         _save_json(BOT_RUNTIME_FILE, RUNTIME_STATE)
@@ -149,15 +317,26 @@ def load_tasks() -> None:
         print(f"[任务持久化] 加载失败: {exc}")
 
 
-def new_task(url: str, password: str, extract_code: str, save_path: str, local_path: str) -> str:
+def new_task(
+    url: str,
+    password: str,
+    extract_code: str,
+    save_path: str,
+    local_path: str,
+    auto_extract: bool = False,
+    remark: str = "",
+) -> str:
     stored = TASK_STORE.create_task(
         url=url,
         share_code=password,
         extract_code=extract_code,
+        auto_extract=auto_extract,
+        remark=remark,
         save_path=save_path,
         local_path=local_path,
     )
     tid = stored["id"]
+    extract_status = "待自动解压" if auto_extract else "未启用"
     with TASKS_LOCK:
         TASKS[tid] = {
             "id": tid,
@@ -165,6 +344,8 @@ def new_task(url: str, password: str, extract_code: str, save_path: str, local_p
             "password": password,
             "share_code": password,
             "extract_code": extract_code,
+            "auto_extract": auto_extract,
+            "remark": remark,
             "save_path": save_path,
             "local_path": local_path,
             "file_name": "",
@@ -175,7 +356,7 @@ def new_task(url: str, password: str, extract_code: str, save_path: str, local_p
             "notify_downloading": False,
             "download_done": False,
             "notify_done": False,
-            "extract_status": "未处理",
+            "extract_status": extract_status,
             "extract_target": "",
             "extract_error": "",
             "archive_files": [],
@@ -514,6 +695,8 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) ->
     url = parsed["url"]
     password = parsed["password"]
     extract_code = parsed.get("extract_code", "")
+    auto_extract = parse_bool(parsed.get("auto_extract"))
+    remark = str(parsed.get("remark") or "").strip()
     save_path = parsed["save_path"]
     local_path = parsed["local_path"]
     task_started_at = time.time()
@@ -531,8 +714,11 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) ->
     print(f"  提取码: {password}")
     if extract_code:
         print(f"  解压码: {extract_code}")
+    print(f"  自动解压: {'开启' if auto_extract else '关闭'}")
     print(f"  网盘路径: {save_path}")
     print(f"  本地路径: {local_path}")
+    if remark:
+        print(f"  备注: {remark}")
     print(f"{'=' * 60}")
 
     if not check_backend():
@@ -697,7 +883,7 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) ->
                         if all(s == "completed" for s in statuses) and not download_notified:
                             download_notified = True
                             elapsed_str = f"{elapsed // 60}分{elapsed % 60}秒" if elapsed >= 60 else f"{elapsed}秒"
-                            if extract_code:
+                            if auto_extract:
                                 extraction = maybe_extract_archives(
                                     update_task=update_task,
                                     tid=tid,
@@ -707,8 +893,8 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) ->
                                     task_started_at=task_started_at,
                                 )
                             else:
-                                extraction = {"status": "未解压", "target": "", "error": ""}
-                                update_task(tid, extract_status="未解压")
+                                extraction = {"status": "未启用", "target": "", "error": ""}
+                                update_task(tid, extract_status="未启用")
                             update_task(tid, status="completed", download_done=True, notify_done=True, elapsed=elapsed_str)
 
                             if extraction["status"] == "已解压":
@@ -728,7 +914,7 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) ->
                             if tr_data.get("status") == "completed" and not download_notified:
                                 download_notified = True
                                 elapsed_str = f"{elapsed // 60}分{elapsed % 60}秒" if elapsed >= 60 else f"{elapsed}秒"
-                                if extract_code:
+                                if auto_extract:
                                     extraction = maybe_extract_archives(
                                         update_task=update_task,
                                         tid=tid,
@@ -738,8 +924,8 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) ->
                                         task_started_at=task_started_at,
                                     )
                                 else:
-                                    extraction = {"status": "未解压", "target": "", "error": ""}
-                                    update_task(tid, extract_status="未解压")
+                                    extraction = {"status": "未启用", "target": "", "error": ""}
+                                    update_task(tid, extract_status="未启用")
                                 update_task(tid, status="completed", download_done=True, notify_done=True, elapsed=elapsed_str)
                                 if extraction["status"] == "已解压":
                                     send_task_message(chat_id, f"✅ *{file_name}* 下载并解压完成\n解压到: `{extraction['target']}`\n耗时: {elapsed_str}")
@@ -804,6 +990,8 @@ def create_web_task(payload: dict[str, Any]) -> tuple[bool, str, dict[str, Any] 
     url = str(payload.get("url") or "").strip()
     share_code = str(payload.get("share_code") or "").strip()
     extract_code = str(payload.get("extract_code") or "").strip()
+    auto_extract = parse_bool(payload.get("auto_extract"))
+    remark = str(payload.get("remark") or "").strip()
     save_path = str(payload.get("save_path") or DEFAULT_SAVE_PATH).strip() or DEFAULT_SAVE_PATH
     local_path = str(payload.get("local_path") or DEFAULT_LOCAL_PATH).strip() or DEFAULT_LOCAL_PATH
 
@@ -817,6 +1005,8 @@ def create_web_task(payload: dict[str, Any]) -> tuple[bool, str, dict[str, Any] 
         url=parsed["url"],
         share_code=share_code,
         extract_code=extract_code,
+        auto_extract=auto_extract,
+        remark=remark,
         save_path=save_path,
         local_path=local_path,
     )
@@ -919,6 +1109,10 @@ def start_dashboard() -> None:
         poll_login_qrcode_status=poll_login_qrcode_status,
         get_backend_user=get_backend_user,
         logout_backend=logout_backend,
+        list_netdisk_dirs=list_netdisk_directories,
+        create_netdisk_dir=create_netdisk_directory,
+        list_local_dirs=list_local_directories,
+        create_local_dir=create_local_directory,
         web_password=WEB_PASSWORD,
         secret_key=WEB_SECRET_KEY,
         agent_token=AGENT_TOKEN,
@@ -946,6 +1140,8 @@ def run_claimed_task(task: dict[str, Any]) -> None:
         "url": task["url"],
         "password": task.get("share_code") or task.get("password") or "",
         "extract_code": task.get("extract_code") or "",
+        "auto_extract": bool(task.get("auto_extract")),
+        "remark": task.get("remark") or "",
         "save_path": task.get("save_path") or DEFAULT_SAVE_PATH,
         "local_path": task.get("local_path") or DEFAULT_LOCAL_PATH,
     }
@@ -1005,6 +1201,24 @@ def remote_worker_loop() -> None:
                         ok, message = raw_logout_backend()
                         result = {"ok": ok, "message": message}
                         error = "" if ok else message
+                    elif command["command_type"] == "browse_netdisk_dirs":
+                        result = list_netdisk_directories(
+                            str((command.get("payload") or {}).get("path") or "/"),
+                            page=int((command.get("payload") or {}).get("page") or 1),
+                            page_size=int((command.get("payload") or {}).get("page_size") or 100),
+                        )
+                    elif command["command_type"] == "mkdir_netdisk_dir":
+                        result = create_netdisk_directory(
+                            str((command.get("payload") or {}).get("parent_path") or "/"),
+                            str((command.get("payload") or {}).get("folder_name") or ""),
+                        )
+                    elif command["command_type"] == "browse_local_dirs":
+                        result = list_local_directories(str((command.get("payload") or {}).get("path") or ""))
+                    elif command["command_type"] == "mkdir_local_dir":
+                        result = create_local_directory(
+                            str((command.get("payload") or {}).get("parent_path") or ""),
+                            str((command.get("payload") or {}).get("folder_name") or ""),
+                        )
                     else:
                         ok = False
                         error = f"unknown command type: {command['command_type']}"

@@ -16,6 +16,8 @@ TASK_COLUMNS = (
     "url",
     "share_code",
     "extract_code",
+    "auto_extract",
+    "remark",
     "save_path",
     "local_path",
     "status",
@@ -113,6 +115,8 @@ class TaskStore:
                     url TEXT NOT NULL,
                     share_code TEXT NOT NULL DEFAULT '',
                     extract_code TEXT NOT NULL DEFAULT '',
+                    auto_extract INTEGER NOT NULL DEFAULT 0,
+                    remark TEXT NOT NULL DEFAULT '',
                     save_path TEXT NOT NULL DEFAULT '',
                     local_path TEXT NOT NULL DEFAULT '',
                     status TEXT NOT NULL DEFAULT 'queued',
@@ -133,6 +137,13 @@ class TaskStore:
                     updated_at TEXT NOT NULL
                 )
                 """
+            )
+            self._ensure_task_columns(
+                conn,
+                {
+                    "auto_extract": "INTEGER NOT NULL DEFAULT 0",
+                    "remark": "TEXT NOT NULL DEFAULT ''",
+                },
             )
             conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status, lease_until)")
             conn.execute(
@@ -165,26 +176,48 @@ class TaskStore:
                 "CREATE INDEX IF NOT EXISTS idx_agent_commands_worker_status ON agent_commands(worker_id, status, created_at)"
             )
 
+    @staticmethod
+    def _ensure_task_columns(conn: sqlite3.Connection, columns: dict[str, str]) -> None:
+        existing = {row["name"] for row in conn.execute("PRAGMA table_info(tasks)").fetchall()}
+        for name, ddl in columns.items():
+            if name not in existing:
+                conn.execute(f"ALTER TABLE tasks ADD COLUMN {name} {ddl}")
+
     def create_task(
         self,
         *,
         url: str,
         share_code: str,
         extract_code: str,
+        auto_extract: bool,
+        remark: str,
         save_path: str,
         local_path: str,
     ) -> dict[str, Any]:
         task_id = datetime.now().strftime("%Y%m%d%H%M%S") + "-" + uuid.uuid4().hex[:6]
         timestamp = now_text()
+        extract_status = "待自动解压" if auto_extract else "未启用"
         with self.db() as conn:
             conn.execute(
                 """
                 INSERT INTO tasks (
-                    id, url, share_code, extract_code, save_path, local_path,
-                    status, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, 'queued', ?, ?)
+                    id, url, share_code, extract_code, auto_extract, remark, save_path, local_path,
+                    status, extract_status, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'queued', ?, ?, ?)
                 """,
-                (task_id, url, share_code, extract_code, save_path, local_path, timestamp, timestamp),
+                (
+                    task_id,
+                    url,
+                    share_code,
+                    extract_code,
+                    1 if auto_extract else 0,
+                    remark,
+                    save_path,
+                    local_path,
+                    extract_status,
+                    timestamp,
+                    timestamp,
+                ),
             )
         return self.get_task(task_id) or {}
 
@@ -261,6 +294,8 @@ class TaskStore:
 
     def update_task(self, task_id: str, **updates: Any) -> None:
         allowed = {
+            "auto_extract",
+            "remark",
             "status",
             "file_name",
             "transfer_status",
@@ -278,6 +313,8 @@ class TaskStore:
         for key, value in updates.items():
             if key == "password":
                 mapped["share_code"] = value
+            elif key == "auto_extract":
+                mapped["auto_extract"] = 1 if value else 0
             elif key == "progress":
                 mapped["progress_json"] = json.dumps(value or {}, ensure_ascii=False)
             elif key == "archive_files":
@@ -404,6 +441,7 @@ class TaskStore:
     def row_to_task(row: sqlite3.Row) -> dict[str, Any]:
         task = {key: row[key] for key in TASK_COLUMNS}
         task["password"] = task["share_code"]
+        task["auto_extract"] = bool(task.get("auto_extract"))
         for source_key, target_key, fallback in (
             ("progress_json", "progress", None),
             ("archive_files_json", "archive_files", []),
