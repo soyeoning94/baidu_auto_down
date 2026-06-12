@@ -4,7 +4,7 @@ port = 18888
 cors_origins = ["*"]
 
 [download]
-download_dir = "/app/downloads"
+download_dir = "/data/disk2/baiduautodown"
 ask_each_time = true
 max_global_threads = 10
 chunk_size_mb = 5

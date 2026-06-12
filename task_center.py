@@ -107,6 +107,7 @@ AGENT_TOKEN = env_str("AGENT_TOKEN", "change-me")
 AGENT_SERVER_URL = env_str("AGENT_SERVER_URL", "").rstrip("/")
 AGENT_WORKER_ID = env_str("AGENT_WORKER_ID", os.uname().nodename if hasattr(os, "uname") else "windows-worker")
 AGENT_POLL_INTERVAL = env_int("AGENT_POLL_INTERVAL", 10)
+AGENT_COMMAND_POLL_INTERVAL = env_int("AGENT_COMMAND_POLL_INTERVAL", 2)
 TASK_DB_FILE = Path(env_str("TASK_DB_FILE", str(SCRIPT_DIR / "tasks.sqlite3"))).expanduser()
 TASK_STORE = TaskStore(TASK_DB_FILE)
 REMOTE_REPORT_TASK_ID = ""
@@ -145,6 +146,8 @@ def netdisk_parent_path(path: str) -> str | None:
 
 def normalize_local_path(path: str | None) -> Path:
     raw = str(path or "").strip()
+    if os.name != "nt" and re.match(r"^[A-Za-z]:[\\/]", raw):
+        raw = DEFAULT_LOCAL_PATH if APP_ROLE != "server" else "/"
     if not raw:
         raw = DEFAULT_LOCAL_PATH if APP_ROLE != "server" else "/"
     candidate = Path(raw).expanduser()
@@ -1231,13 +1234,13 @@ def remote_worker_loop() -> None:
                     json={"ok": ok, "result": result, "error": error},
                 )
             if not task:
-                time.sleep(AGENT_POLL_INTERVAL)
+                time.sleep(AGENT_COMMAND_POLL_INTERVAL)
                 continue
             remote_agent_request("POST", f"/api/agent/tasks/{task['id']}/heartbeat", json={"worker_id": AGENT_WORKER_ID})
             run_claimed_task(task)
         except Exception as exc:
             print(f"[Agent] 拉取/执行任务失败: {exc}")
-            time.sleep(AGENT_POLL_INTERVAL)
+            time.sleep(AGENT_COMMAND_POLL_INTERVAL)
 
 
 def main() -> None:

@@ -9,6 +9,7 @@ services:
       - ./docker/backend/config:/app/config
       - ./docker/backend/data:/app/data
       - ./docker/backend/downloads:/app/downloads
+      - /data/disk2/baiduautodown:/data/disk2/baiduautodown
       - ./docker/backend/logs:/app/logs
       - ./docker/backend/wal:/app/wal
 
@@ -24,7 +25,7 @@ services:
       - .env
     environment:
       BACKEND_URL: http://backend:18888
-      DEFAULT_LOCAL_PATH: /app/downloads
+      DEFAULT_LOCAL_PATH: /data/disk2/baiduautodown
       DASHBOARD_PORT: 5000
       BACKEND_CONFIG_DIR: /app/backend-config
       APP_ROLE: all
@@ -34,6 +35,7 @@ services:
       - "5000:5000"
     volumes:
       - ./docker/backend/downloads:/app/downloads
+      - /data/disk2/baiduautodown:/data/disk2/baiduautodown
       - ./docker/backend/config:/app/backend-config
       - ./docker/bot/state:/app/state
     working_dir: /app
