@@ -74,6 +74,8 @@ os.environ.setdefault("PYTHONIOENCODING", "utf-8:replace")
 TASKS: dict[str, dict[str, Any]] = {}
 TASKS_LOCK = threading.Lock()
 TASK_QUEUE: queue.Queue[tuple[str, dict[str, Any], int]] = queue.Queue()
+REMOTE_STATUS_BUFFER: dict[str, dict[str, Any]] = {}
+REMOTE_STATUS_LOCK = threading.Lock()
 
 RUNTIME_STATE = {
     "queue_paused": False,
@@ -385,14 +387,41 @@ def update_task(tid: str, **kwargs: Any) -> None:
                 headers={"X-Agent-Token": AGENT_TOKEN},
                 timeout=10,
             )
+            with REMOTE_STATUS_LOCK:
+                REMOTE_STATUS_BUFFER.pop(tid, None)
         except Exception as exc:
             print(f"[Agent] 状态回传失败: {exc}")
+            with REMOTE_STATUS_LOCK:
+                pending = REMOTE_STATUS_BUFFER.setdefault(tid, {})
+                pending.update(kwargs)
     with TASKS_LOCK:
         if tid not in TASKS:
             return
         TASKS[tid].update(kwargs)
         TASKS[tid]["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         _save_tasks_file()
+
+
+def flush_remote_status_updates() -> None:
+    if not AGENT_SERVER_URL:
+        return
+    with REMOTE_STATUS_LOCK:
+        pending_items = [(tid, dict(payload)) for tid, payload in REMOTE_STATUS_BUFFER.items() if payload]
+    for tid, payload in pending_items:
+        try:
+            requests.post(
+                f"{AGENT_SERVER_URL}/api/agent/tasks/{tid}/status",
+                json=payload,
+                headers={"X-Agent-Token": AGENT_TOKEN},
+                timeout=10,
+            )
+            with REMOTE_STATUS_LOCK:
+                current = REMOTE_STATUS_BUFFER.get(tid)
+                if current is not None:
+                    current.clear()
+                    REMOTE_STATUS_BUFFER.pop(tid, None)
+        except Exception as exc:
+            print(f"[Agent] 补发状态失败: {exc}")
 
 
 def heartbeat_claimed_task(tid: str) -> None:
@@ -802,6 +831,7 @@ def do_transfer(tid: str, parsed: dict[str, Any], chat_id: int | None = None) ->
         wait_if_queue_paused()
         elapsed = int(time.time() - task_started_at)
         now_ts = time.time()
+        flush_remote_status_updates()
         if now_ts - last_heartbeat_at >= TASK_HEARTBEAT_INTERVAL:
             try:
                 heartbeat_claimed_task(tid)
@@ -1077,6 +1107,9 @@ def build_state_payload() -> dict[str, Any]:
             agent_online = time.time() - heartbeat_ts < 90
         except ValueError:
             agent_online = False
+    latest_task = tasks[0] if tasks else None
+    default_save_path = (latest_task or {}).get("save_path") or DEFAULT_SAVE_PATH
+    default_local_path = (latest_task or {}).get("local_path") or DEFAULT_LOCAL_PATH
     return {
         "tasks": tasks,
         "queue_size": task_counts(tasks).get("queued", 0),
@@ -1091,7 +1124,7 @@ def build_state_payload() -> dict[str, Any]:
         "counts": task_counts(tasks),
         "agent_online": agent_online,
         "agent": latest_agent,
-        "defaults": {"save_path": DEFAULT_SAVE_PATH, "local_path": DEFAULT_LOCAL_PATH},
+        "defaults": {"save_path": default_save_path, "local_path": default_local_path},
         "dashboard_url": DASHBOARD_PUBLIC_URL,
         "updated_at": datetime.now().strftime("%H:%M:%S"),
     }
@@ -1175,6 +1208,7 @@ def remote_worker_loop() -> None:
     while True:
         try:
             user = get_backend_user()
+            flush_remote_status_updates()
             remote_agent_request(
                 "POST",
                 "/api/agent/ping",
