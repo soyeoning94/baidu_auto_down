@@ -1130,11 +1130,16 @@ def build_state_payload() -> dict[str, Any]:
     }
 
 
+def delete_web_task(task_id: str) -> tuple[bool, str]:
+    return TASK_STORE.delete_task(task_id)
+
+
 def start_dashboard() -> None:
     app = create_dashboard_app(
         build_state_payload=build_state_payload,
         parse_text=parse_baidu_text,
         create_web_task=create_web_task,
+        delete_web_task=delete_web_task,
         claim_next_task=claim_next_task,
         agent_heartbeat=agent_heartbeat,
         agent_ping=agent_ping,

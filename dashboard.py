@@ -71,12 +71,20 @@ APP_HTML = """
     .tasks { display: grid; gap: 12px; }
     .task { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px; }
     .task-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .task-head-main { min-width: 0; flex: 1; }
+    .task-head-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
     .task-title { font-weight: 800; word-break: break-word; }
     .pill { white-space: nowrap; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; background: #e2e8f0; color: #334155; }
     .pill.running, .pill.claimed, .pill.queued, .pill.stale { background: #dbeafe; color: #1d4ed8; }
     .pill.completed { background: #dcfce7; color: #166534; }
     .pill.failed, .pill.cancelled { background: #fee2e2; color: #991b1b; }
     .details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .task-more { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: #fbfdff; }
+    .task-more summary { cursor: pointer; list-style: none; padding: 12px 14px; font-size: 13px; font-weight: 700; color: var(--accent); }
+    .task-more summary::-webkit-details-marker { display: none; }
+    .task-more summary::after { content: "展开"; float: right; color: var(--muted); font-weight: 600; }
+    .task-more[open] summary::after { content: "收起"; }
+    .task-more-body { padding: 0 12px 12px; }
     .mini { background: #f8fafc; border: 1px solid #e5edf5; border-radius: var(--radius); padding: 10px; min-width: 0; }
     .mini .k { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
     .mini .v { font-size: 13px; line-height: 1.45; word-break: break-all; }
@@ -114,7 +122,7 @@ APP_HTML = """
       .main { padding: 16px; }
       .topbar { align-items: flex-start; flex-direction: column; }
       .two, .details, .auth-card, .stats { grid-template-columns: 1fr; }
-      .task-head { flex-direction: column; }
+      .task-head, .task-head-side { flex-direction: column; align-items: flex-start; }
       .qr { width: 100%; max-width: 280px; height: auto; aspect-ratio: 1; margin: 0 auto; }
       .picker-input { grid-template-columns: 1fr; }
       .mobile-tabs { position: fixed; display: grid; grid-template-columns: repeat(3, 1fr); left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); z-index: 10; }
@@ -313,26 +321,45 @@ APP_HTML = """
         const remarkHtml = t.remark ? esc(t.remark) : "未填写";
         return `<article class="task">
           <div class="task-head">
-            <div>
+            <div class="task-head-main">
               <div class="task-title">${esc(t.file_name || t.url)}</div>
               <div class="muted">ID ${esc(t.id)} · 创建 ${esc(t.created_at)} · 更新 ${esc(t.updated_at)}${t.elapsed ? " · " + esc(t.elapsed) : ""}</div>
             </div>
-            <div class="${statusClass(t.status)}">${statusText(t.status)}</div>
+            <div class="task-head-side">
+              <div class="${statusClass(t.status)}">${statusText(t.status)}</div>
+              <button class="danger" type="button" onclick='deleteTask(${JSON.stringify(t.id)})'>删除任务</button>
+            </div>
           </div>
-          <div class="details">
-            <div class="mini"><div class="k">链接</div><div class="v">${esc(t.url)}</div></div>
-            <div class="mini"><div class="k">提取码</div><div class="v">${esc(t.share_code || "-")}</div></div>
-            <div class="mini"><div class="k">解压码</div><div class="v">${esc(t.extract_code || "-")}</div></div>
-            <div class="mini"><div class="k">自动解压</div><div class="v">${extractLabel}</div></div>
-            <div class="mini"><div class="k">网盘路径</div><div class="v">${esc(t.save_path)}</div></div>
-            <div class="mini"><div class="k">本地路径</div><div class="v">${esc(t.local_path)}</div></div>
-            <div class="mini"><div class="k">解压状态</div><div class="v">${esc(t.extract_status || "未处理")}${t.extract_target ? "<br>" + esc(t.extract_target) : ""}</div></div>
-            <div class="mini"><div class="k">备注</div><div class="v">${remarkHtml}</div></div>
-          </div>
+          <details class="task-more">
+            <summary>查看任务详情</summary>
+            <div class="task-more-body">
+              <div class="details">
+                <div class="mini"><div class="k">链接</div><div class="v">${esc(t.url)}</div></div>
+                <div class="mini"><div class="k">提取码</div><div class="v">${esc(t.share_code || "-")}</div></div>
+                <div class="mini"><div class="k">解压码</div><div class="v">${esc(t.extract_code || "-")}</div></div>
+                <div class="mini"><div class="k">自动解压</div><div class="v">${extractLabel}</div></div>
+                <div class="mini"><div class="k">网盘路径</div><div class="v">${esc(t.save_path)}</div></div>
+                <div class="mini"><div class="k">本地路径</div><div class="v">${esc(t.local_path)}</div></div>
+                <div class="mini"><div class="k">解压状态</div><div class="v">${esc(t.extract_status || "未处理")}${t.extract_target ? "<br>" + esc(t.extract_target) : ""}</div></div>
+                <div class="mini"><div class="k">备注</div><div class="v">${remarkHtml}</div></div>
+              </div>
+            </div>
+          </details>
           ${t.progress ? `<div class="bar"><div class="fill" style="width:${percent}%"></div></div><div class="progress-detail">进度: ${p.file_count || "-"} 个文件 · 已下载: ${fmtSize(p.downloaded)} · 总大小: ${fmtSize(p.total)} · 速度: ${fmtSpeed(p.speed)}</div>` : ""}
           ${err ? `<div class="error">${esc(err)}</div>` : ""}
         </article>`;
       }).join("");
+    }
+
+    async function deleteTask(taskId) {
+      if (!taskId) return;
+      if (!confirm(`确认删除任务 ${taskId} 吗？`)) return;
+      try {
+        await api(`/api/tasks/${encodeURIComponent(taskId)}`, {method: "DELETE"});
+        await refreshAll();
+      } catch (err) {
+        alert(err.message || "删除失败");
+      }
     }
 
     function renderAuth() {
@@ -532,6 +559,7 @@ def create_dashboard_app(
     build_state_payload: Callable[[], dict[str, Any]],
     parse_text: Callable[[str], dict[str, str]],
     create_web_task: Callable[[dict[str, Any]], tuple[bool, str, dict[str, Any] | None]],
+    delete_web_task: Callable[[str], tuple[bool, str]],
     list_netdisk_dirs: Callable[[str | None], dict[str, Any]],
     create_netdisk_dir: Callable[[str, str], dict[str, Any]],
     list_local_dirs: Callable[[str | None], dict[str, Any]],
@@ -612,6 +640,12 @@ def create_dashboard_app(
     @require_login
     def api_tasks():
         return jsonify({"tasks": build_state_payload().get("tasks", [])})
+
+    @app.route("/api/tasks/<task_id>", methods=["DELETE"])
+    @require_login
+    def api_delete_task(task_id: str):
+        ok, message = delete_web_task(task_id)
+        return jsonify({"ok": ok, "message": message}), 200 if ok else 400
 
     @app.route("/api/picker/netdisk")
     @require_login

@@ -237,6 +237,18 @@ class TaskStore:
             ).fetchone()
         return self.row_to_task(row) if row else None
 
+    def delete_task(self, task_id: str) -> tuple[bool, str]:
+        task = self.get_task(task_id)
+        if not task:
+            return False, "任务不存在"
+        if task.get("status") in {"claimed", "running"}:
+            return False, "进行中的任务暂不支持删除，请等待完成或后续增加取消功能"
+        with self.db() as conn:
+            cursor = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        if cursor.rowcount <= 0:
+            return False, "删除失败，任务可能已不存在"
+        return True, "任务已删除"
+
     def claim_next(self, *, worker_id: str, lease_seconds: int = 300) -> dict[str, Any] | None:
         now_epoch = int(time.time())
         lease_until = now_epoch + lease_seconds
